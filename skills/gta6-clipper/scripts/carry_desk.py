@@ -68,6 +68,26 @@ def caption_frame(words, active, yellow, cyan, scale, path):
     im.save(path)
 
 
+def title_frame(text, emo, path):
+    im = Image.new("RGBA", (OW, OH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 92)
+    words = text.upper().split(); lines, cur = [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) > 1900 and cur: lines.append(cur); cur = w
+        else: cur = t
+    lines.append(cur)
+    y = HOOK_Y
+    for i, l in enumerate(lines):
+        tw = d.textlength(l, font=f); x = (OW - tw) / 2
+        d.text((x, y), l, font=f, fill=(255, 214, 10, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        if emo and i == len(lines) - 1:
+            e = emoji_img(emo, 100)
+            if e: im.alpha_composite(e, (int(x + tw + 20), int(y - 4)))
+        y += 112
+    im.save(path)
+
+
 def hook_frame(text, emo, path):
     im = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -128,9 +148,9 @@ def main(spec_path):
 
     # ---------- caption + hook overlay timeline (ffconcat of PNGs)
     blank = work / "blank.png"; Image.new("RGBA", (OW, OH), (0, 0, 0, 0)).save(blank)
-    hook = work / "hook.png"; hook_frame(S["hook"], S.get("hook_emoji"), hook)
+    hook = work / "hook.png"; (title_frame if S.get("title_hook") else hook_frame)(S["hook"], S.get("hook_emoji"), hook)
     events = []  # (out_t0, out_t1, png)
-    HOOK_T = 3.0
+    HOOK_T = dur + 1 if S.get("title_hook") else 3.0
     k = 0
     for ln in S["lines"]:
         t0, t1, text, yel, cyan = ln[:5]
@@ -221,14 +241,14 @@ def main(spec_path):
     sway = S.get("sway", 1.0)
     if D.get("remap"):   # curved front-view monitor: per-pixel maps from desk_bg2.py, stream pre-upscaled 2x (lanczos)
         head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale=3840:2160:flags=lanczos,"
-                f"eq=saturation=1.28:contrast=1.07:gamma=1.04,unsharp=5:5:0.7,format=gbrp[g2x];"
+                f"eq=saturation=1.32:contrast=1.1:gamma=1.06:brightness=0.02,unsharp=5:5:0.8,format=gbrp[g2x];"
                 f"[5:v]format=gray16le[xm];[6:v]format=gray16le[ym];[g2x][xm][ym]remap=fill=black,format=gbrp,split=2[scr][g0];")
     else:
         head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale={OW}:{OH}:flags=bicubic,perspective={persp}:sense=destination:interpolation=cubic,"
                 f"eq=gamma=1.12:saturation=1.08:contrast=1.04,format=gbrp,split=2[scr][g0];")
     rgbl = ""
     if D.get("rgb"):     # animated RGB lights (hue keeps rotating, like a real RGB setup)
-        rgbl = f"[7:v]format=gbrp,hue=h='t*40'[rl];[bgx][rl]blend=all_mode=addition[bgi];"
+        rgbl = f"[7:v]format=gbrp,hue=h='t*10'[rl];[bgx][rl]blend=all_mode=addition[bgi];"
     vf = (
         head +
         f"[g0]scale=135:240:flags=area,boxblur=3:2,scale={OW}:{OH}:flags=bicubic[glow];"
@@ -242,7 +262,7 @@ def main(spec_path):
         f"scale={OW+80}:{OH+142}:flags=bicubic,"
         f"crop={OW}:{OH}:'40+{18*sway:.1f}*sin(t*0.61)+{6*sway:.1f}*sin(t*1.7)':'71+{26*sway:.1f}*sin(t*0.43+1)+{8*sway:.1f}*sin(t*1.3)',"
         f"format=rgba[sw];[1:v]format=rgba[caps];[sw][caps]overlay=0:0:shortest=0:eof_action=pass,"
-        f"drawbox=x=0:y={OH-14}:w='iw*t/{dur:.3f}':h=14:color=0x00e5ff@0.95:t=fill:replace=0,format=yuv420p[v]"
+        f"drawbox=x=0:y={OH-14}:w='iw*t/{dur:.3f}':h=14:color=0x00e5ff@0.95:t=fill:replace=0,noise=alls=4:allf=t,format=yuv420p[v]"
     )
     asel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
     booms = [remap(b) for b in S.get("boom", []) if remap(b) is not None]
