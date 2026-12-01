@@ -268,7 +268,7 @@ def main(spec_path):
         f"scale={OW+80}:{OH+142}:flags=bicubic,"
         f"crop={OW}:{OH}:'40+{18*sway:.1f}*sin(t*0.61)+{6*sway:.1f}*sin(t*1.7)':'71+{26*sway:.1f}*sin(t*0.43+1)+{8*sway:.1f}*sin(t*1.3)',"
         f"format=rgba[sw];[1:v]format=rgba[caps];[sw][caps]overlay=0:0:shortest=0:eof_action=pass,"
-        f"drawbox=x=0:y={OH-14}:w='iw*t/{dur:.3f}':h=14:color=0x00e5ff@0.95:t=fill:replace=0,noise=alls=4:allf=t,format=yuv420p[v]"
+        f"drawbox=x=0:y={OH-14}:w='iw*t/{dur:.3f}':h=14:color=0x00e5ff@0.95:t=fill:replace=0,noise=alls=2:allf=t,format=yuv420p[v]"
     )
     asel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
     booms = [remap(b) for b in S.get("boom", []) if remap(b) is not None]
@@ -298,7 +298,7 @@ def main(spec_path):
         *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "shade.png")),
             "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "glare.png"))] if D.get("real") else []),
         "-filter_complex_script", str(fpath), "-map", "[v]", "-map", "[aout]", "-t", f"{dur:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
     print("done", out, f"{dur:.1f}s")
 
