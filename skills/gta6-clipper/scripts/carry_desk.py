@@ -17,7 +17,7 @@ Captions sit on the lower part of the facecam panel (over the chest, below the f
 """
 import json, subprocess, sys, os, math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 OW, OH, FPS = 2160, 3840, 60
 TOP = OH // 4                      # 960: facecam panel (25%)
@@ -28,6 +28,7 @@ EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 WHITE, YELLOW, CYAN = (255, 255, 255, 255), (255, 214, 10, 255), (0, 229, 255, 255)
 CAP_Y = 0.70
 HOOK_Y = 4
+TITLE_BOX = (0, 2160)
 SK = Path(os.path.expanduser("~/.claude/skills/gta6-clipper/scripts"))
 
 
@@ -74,12 +75,12 @@ def title_frame(text, emo, path):
     words = text.upper().split(); lines, cur = [], ""
     for w in words:
         t = (cur + " " + w).strip()
-        if d.textlength(t, font=f) > 1900 and cur: lines.append(cur); cur = w
+        if d.textlength(t, font=f) > (TITLE_BOX[1] - TITLE_BOX[0] - 120) and cur: lines.append(cur); cur = w
         else: cur = t
     lines.append(cur)
     y = HOOK_Y
     for i, l in enumerate(lines):
-        tw = d.textlength(l, font=f); x = (OW - tw) / 2
+        tw = d.textlength(l, font=f); bx0, bx1 = TITLE_BOX; x = bx0 + (bx1 - bx0 - tw) / 2
         d.text((x, y), l, font=f, fill=(255, 214, 10, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
         if emo and i == len(lines) - 1:
             e = emoji_img(emo, 100)
@@ -129,7 +130,8 @@ def hook_frame(text, emo, path):
 
 def main(spec_path):
     S = json.loads(Path(spec_path).read_text())
-    global CAP_Y, HOOK_Y
+    global CAP_Y, HOOK_Y, TITLE_BOX
+    TITLE_BOX = tuple(S.get("title_box", (0, OW)))
     HOOK_Y = int(S.get("hook_y", 4))
     CAP_Y = S.get("cap_y", 0.976)   # caption height; move up when the car/character sits low in frame
     base = Path(spec_path).resolve().parent
@@ -241,8 +243,11 @@ def main(spec_path):
     sway = S.get("sway", 1.0)
     if D.get("remap"):   # curved front-view monitor: per-pixel maps from desk_bg2.py, stream pre-upscaled 2x (lanczos)
         head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale=3840:2160:flags=lanczos,"
-                f"eq=saturation=1.32:contrast=1.1:gamma=1.06:brightness=0.02,unsharp=5:5:0.8,format=gbrp[g2x];"
-                f"[5:v]format=gray16le[xm];[6:v]format=gray16le[ym];[g2x][xm][ym]remap=fill=black,format=gbrp,split=2[scr][g0];")
+                f"eq=saturation=1.12:contrast=1.02:gamma=1.03:brightness=0.025,gblur=sigma=0.7,format=gbrp[g2x];"
+                f"[5:v]format=gray16le[xm];[6:v]format=gray16le[ym];[g2x][xm][ym]remap=fill=black,format=gbrp[rm];"
+                + (f"[8:v]format=gbrp[shd];[rm][shd]blend=all_mode=multiply[rm1];[9:v]format=gbrp[glr];[rm1][glr]blend=all_mode=addition[rm2];"
+                   if D.get("real") else "[rm]null[rm2];") +
+                f"[rm2]split=2[scr][g0];")
     else:
         head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale={OW}:{OH}:flags=bicubic,perspective={persp}:sense=destination:interpolation=cubic,"
                 f"eq=gamma=1.12:saturation=1.08:contrast=1.04,format=gbrp,split=2[scr][g0];")
@@ -251,12 +256,13 @@ def main(spec_path):
         rgbl = f"[7:v]format=gbrp,hue=h='t*10'[rl];[bgx][rl]blend=all_mode=addition[bgi];"
     vf = (
         head +
-        f"[g0]scale=135:240:flags=area,boxblur=3:2,scale={OW}:{OH}:flags=bicubic[glow];"
+        f"[g0]scale=135:240:flags=area,boxblur=3:2,scale={OW}:{OH}:flags=bicubic,split=2[glow][halo0];"
+        f"[halo0]colorchannelmixer=rr=0.10:gg=0.10:bb=0.10[halo];"
         f"[4:v]format=gbrp[spill];[glow][spill]blend=all_mode=multiply[gs];"
         f"[2:v]format=gbrp[{'bgx' if D.get('rgb') else 'bgi'}];" + rgbl +
         f"[bgi][gs]blend=all_mode=addition,format=rgba[base0];"
         f"[scr]format=rgba[scr2];[3:v]format=gray[qm];[scr2][qm]alphamerge[scra];"
-        f"[base0][scra]overlay=0:0:shortest=1[base];"
+        f"[base0][scra]overlay=0:0:shortest=1,format=gbrp[base1];[base1][halo]blend=all_mode=addition,format=rgba[base];"
         f"color=white:s={OW}x{OH}:r={FPS},format=rgba,colorchannelmixer=aa=0.45[fl];"
         f"[base][fl]overlay=0:0:shortest=1:enable='{flen}',"
         f"scale={OW+80}:{OH+142}:flags=bicubic,"
@@ -289,6 +295,8 @@ def main(spec_path):
         *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "xmap.pgm")),
             "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "ymap.pgm"))] if D.get("remap") else []),
         *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "rgb.png"))] if D.get("rgb") else []),
+        *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "shade.png")),
+            "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "glare.png"))] if D.get("real") else []),
         "-filter_complex_script", str(fpath), "-map", "[v]", "-map", "[aout]", "-t", f"{dur:.3f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
