@@ -109,7 +109,7 @@ sp_=Image.open('/root/desk/assets/sign_avyuktx.png').convert('RGB').crop((82,30,
 SD=620; sp_=sp_.resize((SD,SD),Image.LANCZOS); from PIL import ImageEnhance; sp_=ImageEnhance.Brightness(sp_).enhance(1.15)
 yy2,xx2=np.mgrid[0:SD,0:SD]; rr=np.hypot(xx2-SD/2,yy2-SD/2)/(SD/2)
 fm=np.clip((1.0-rr)/0.22,0,1)**1.2
-sx_,sy_=40,70
+sx_,sy_=40,115
 cvn=np.asarray(canvas).astype(np.float32)
 reg_=cvn[sy_:sy_+SD,sx_:sx_+SD]
 cvn[sy_:sy_+SD,sx_:sx_+SD]=reg_*(1-fm[...,None])+np.asarray(sp_).astype(np.float32)*fm[...,None]
