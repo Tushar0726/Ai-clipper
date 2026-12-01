@@ -231,6 +231,8 @@ def main(spec_path):
     minlo = cx + cw + 4          # keep the stream's own facecam out of the strip (Carry is drawn separately)
     if S.get("stream_cam"):      # alternative: start the strip exactly at the facecam's left edge, so the stream's own
         minlo = cx               # keyed Carry sits bottom-left at the same size as our overlay (no duplicate, no box)
+    if "min_x" in S:             # let the strip start further left (centre a character that sits near the facecam);
+        minlo = int(S["min_x"])  # the stream's own cam pixels there are covered by our cut-out overlay
     clampx = lambda x: int(minlo if S.get("stream_cam") else max(minlo, min(1920 - GW, x - GW / 2)))
     gexpr = str(clampx(pts[0][1]))
     for t, x in pts[1:]:
