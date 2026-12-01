@@ -298,7 +298,7 @@ def main(spec_path):
         *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "shade.png")),
             "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "glare.png"))] if D.get("real") else []),
         "-filter_complex_script", str(fpath), "-map", "[v]", "-map", "[aout]", "-t", f"{dur:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
     print("done", out, f"{dur:.1f}s")
 

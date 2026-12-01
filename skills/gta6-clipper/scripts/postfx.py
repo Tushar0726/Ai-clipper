@@ -45,6 +45,6 @@ for i, (s, d, f) in enumerate(segs):
     last = f"[v{i}]"
 graph = ";".join(filt)
 sh(["ffmpeg", "-nostdin", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", last, "-map", "0:a",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
+    "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
     "-r", "60", "-c:a", "copy", "-movflags", "+faststart", out])
 print("done", out)
