@@ -229,7 +229,9 @@ def main(spec_path):
         return None
     pts = sorted((_first_at(t), x) for t, x in gxs if _first_at(t) is not None)
     minlo = cx + cw + 4          # keep the stream's own facecam out of the strip (Carry is drawn separately)
-    clampx = lambda x: int(max(minlo, min(1920 - GW, x - GW / 2)))
+    if S.get("stream_cam"):      # alternative: start the strip exactly at the facecam's left edge, so the stream's own
+        minlo = cx               # keyed Carry sits bottom-left at the same size as our overlay (no duplicate, no box)
+    clampx = lambda x: int(minlo if S.get("stream_cam") else max(minlo, min(1920 - GW, x - GW / 2)))
     gexpr = str(clampx(pts[0][1]))
     for t, x in pts[1:]:
         gexpr = f"if(gte(t,{t:.3f}),{clampx(x)},{gexpr})"
@@ -252,7 +254,7 @@ def main(spec_path):
         # Carry cut-out, bigger, anchored on his own spot
         f"[b]crop={cw}:{ch}:{cx}:{cy},scale={CW2}:{CH2}:flags=lanczos,unsharp=5:5:0.4,format=rgba[camc];"
         f"[camc][cm]alphamerge[cam];"
-        f"[base0][cam]overlay=x='{ox}':y={oy}:shortest=1[base];"
+        + (f"[cam]nullsink;[base0]null[base];" if S.get("stream_cam") else f"[base0][cam]overlay=x='{ox}':y={oy}:shortest=1[base];") +
         f"[1:v]format=rgba[caps];[base][caps]overlay=0:0:shortest=0:eof_action=pass[v1];"
         f"color=white:s={OW}x{OH}:r={FPS},format=rgba,colorchannelmixer=aa=0.75[fl];"
         f"[v1][fl]overlay=0:0:shortest=1:enable='{flen}',"

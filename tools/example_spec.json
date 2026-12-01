@@ -1,0 +1,16 @@
+{
+ "src": "bank2.mp4", "out": "17_Carry_bank2_safe_code_4K.mp4", "cam_mask": "bank2_mask.mp4", "stream_cam": true,
+ "keep": [[12.0, 20.0], [36.0, 70.0], [72.0, 78.0], [90.0, 94.0]],
+ "cam": [400, 700, 380, 380], "game_x": [[0, 860]],
+ "hook": "60 SECOND MEIN SAFE KHOLNA THA", "hook_emoji": "😰",
+ "lines": [
+  [36.0, 37.8, "BREAK OPEN!", ["break"], [], [36.0, 37.0]],
+  [49.0, 50.4, "WHAT IS THE CODE?", ["code?"], [], [49.0, 49.1, 49.2, 49.4]],
+  [52.4, 55.5, "YE PLANT EXPLOSIVE KYUN?", ["explosive"], [], [52.5, 53.0, 54.0, 54.8]],
+  [62.0, 63.9, "KITNA TIME BACH RAHA HAI?", ["time"], [], [62.0, 62.2, 62.6, 63.0, 63.2]],
+  [64.0, 66.8, "1, 2, 5, 7!", ["7!"], [], [64.0, 64.6, 65.3, 66.0]],
+  [91.0, 92.2, "ITTA PAISA!", ["paisa!"], [], [91.0, 91.3]],
+  [92.3, 93.9, "36,000!", [], ["36,000!"], [92.3]]
+ ],
+ "zooms": [], "flash": [], "boom": [64.0]
+}
