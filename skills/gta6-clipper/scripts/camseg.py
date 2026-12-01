@@ -1,6 +1,6 @@
 """Per-frame person mask of the streamer's facecam region -> grayscale mask video (same fps/length as src).
 usage: camseg.py src.mp4 cx cy cw ch out_mask.mp4"""
-import sys, subprocess, numpy as np, mediapipe as mp
+import sys, os, subprocess, numpy as np, mediapipe as mp
 from mediapipe.tasks import python as mpt
 from mediapipe.tasks.python import vision
 src, cx, cy, cw, ch, out = sys.argv[1], *map(int, sys.argv[2:6]), sys.argv[6]
@@ -9,7 +9,7 @@ rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", f"crop={cw}:{c
 wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{cw}x{ch}", "-r", fps, "-i", "-",
                        "-c:v", "libx264", "-crf", "8", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
-    base_options=mpt.BaseOptions(model_asset_path="/root/.claude/skills/effects/models/selfie_segmenter.tflite"), output_confidence_masks=True))
+    base_options=mpt.BaseOptions(model_asset_path=os.path.expanduser(os.environ.get("FX_DIR", "~/.claude/skills/effects")) + "/models/selfie_segmenter.tflite"), output_confidence_masks=True))
 n = cw * ch * 3; prev = None
 while True:
     b = rd.stdout.read(n)

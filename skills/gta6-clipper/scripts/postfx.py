@@ -10,7 +10,7 @@ result back onto the original at the same time (one final encode, original audio
 import json, subprocess, sys, os
 from pathlib import Path
 
-FX = Path(os.path.expanduser("~/.claude/skills/effects"))
+FX = Path(os.path.expanduser(os.environ.get("FX_DIR", "~/.claude/skills/effects")))
 src, out, planp = sys.argv[1:4]
 plan = json.loads(Path(planp).read_text())
 work = Path(out).with_suffix(".fxwork"); work.mkdir(exist_ok=True)
