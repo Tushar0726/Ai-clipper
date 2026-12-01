@@ -27,6 +27,7 @@ FONT = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 WHITE, YELLOW, CYAN = (255, 255, 255, 255), (255, 214, 10, 255), (0, 229, 255, 255)
 CAP_Y = 0.70
+HOOK_Y = 4
 SK = Path(os.path.expanduser("~/.claude/skills/gta6-clipper/scripts"))
 
 
@@ -94,7 +95,7 @@ def hook_frame(text, emo, path):
     lh = 110
     bh = lh * len(lines) + 60
     bw = max(d.textlength(l, font=f) for l in lines) + 140
-    x0, y0 = (OW - bw) / 2, 4
+    x0, y0 = (OW - bw) / 2, HOOK_Y
     d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=44, fill=(255, 255, 255, 245))
     d.rounded_rectangle((x0, y0 + bh - 16, x0 + bw, y0 + bh), radius=8, fill=(0, 229, 255, 255))
     for i, l in enumerate(lines):
@@ -108,7 +109,8 @@ def hook_frame(text, emo, path):
 
 def main(spec_path):
     S = json.loads(Path(spec_path).read_text())
-    global CAP_Y
+    global CAP_Y, HOOK_Y
+    HOOK_Y = int(S.get("hook_y", 4))
     CAP_Y = S.get("cap_y", 0.976)   # caption height; move up when the car/character sits low in frame
     base = Path(spec_path).resolve().parent
     src = str(base / S["src"])
@@ -211,18 +213,28 @@ def main(spec_path):
     shake = "+".join(f"if(between(t,{z:.3f},{z+0.5:.3f}),14*sin(t*90),0)" for z in zt) or "0"
     # REAL-DESK layout: the stream (gameplay + Carry's own facecam) plays on the monitor of a real desk photo,
     # warped onto the screen in perspective; the screen's light spills onto the room; slow handheld sway.
-    D = json.loads(Path(S["desk"], "desk.json").read_text()); Q = D["quad"]  # TL TR BR BL in output pixels
+    D = json.loads(Path(S["desk"], "desk.json").read_text()); Q = D.get("quad", [[0, 0], [1, 0], [1, 1], [0, 1]])  # TL TR BR BL in output pixels
     order = [Q[0], Q[1], Q[3], Q[2]]                                       # ffmpeg perspective: TL TR BL BR
     persp = ":".join(f"x{i}={p[0]:.1f}:y{i}={p[1]:.1f}" for i, p in enumerate(order))
     fl = [remap(f) for f in S.get("flash", []) if remap(f) is not None] + S["_cuts"]
     flen = "+".join(f"between(t,{f:.3f},{f+0.1:.3f})" for f in fl) or "0"
     sway = S.get("sway", 1.0)
+    if D.get("remap"):   # curved front-view monitor: per-pixel maps from desk_bg2.py, stream pre-upscaled 2x (lanczos)
+        head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale=3840:2160:flags=lanczos,"
+                f"eq=saturation=1.28:contrast=1.07:gamma=1.04,unsharp=5:5:0.7,format=gbrp[g2x];"
+                f"[5:v]format=gray16le[xm];[6:v]format=gray16le[ym];[g2x][xm][ym]remap=fill=black,format=gbrp,split=2[scr][g0];")
+    else:
+        head = (f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale={OW}:{OH}:flags=bicubic,perspective={persp}:sense=destination:interpolation=cubic,"
+                f"eq=gamma=1.12:saturation=1.08:contrast=1.04,format=gbrp,split=2[scr][g0];")
+    rgbl = ""
+    if D.get("rgb"):     # animated RGB lights (hue keeps rotating, like a real RGB setup)
+        rgbl = f"[7:v]format=gbrp,hue=h='t*40'[rl];[bgx][rl]blend=all_mode=addition[bgi];"
     vf = (
-        f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,fps={FPS},scale={OW}:{OH}:flags=bicubic,perspective={persp}:sense=destination:interpolation=cubic,"
-        f"eq=gamma=1.12:saturation=1.08:contrast=1.04,format=gbrp,split=2[scr][g0];"
+        head +
         f"[g0]scale=135:240:flags=area,boxblur=3:2,scale={OW}:{OH}:flags=bicubic[glow];"
         f"[4:v]format=gbrp[spill];[glow][spill]blend=all_mode=multiply[gs];"
-        f"[2:v]format=gbrp[bgi];[bgi][gs]blend=all_mode=addition,format=rgba[base0];"
+        f"[2:v]format=gbrp[{'bgx' if D.get('rgb') else 'bgi'}];" + rgbl +
+        f"[bgi][gs]blend=all_mode=addition,format=rgba[base0];"
         f"[scr]format=rgba[scr2];[3:v]format=gray[qm];[scr2][qm]alphamerge[scra];"
         f"[base0][scra]overlay=0:0:shortest=1[base];"
         f"color=white:s={OW}x{OH}:r={FPS},format=rgba,colorchannelmixer=aa=0.45[fl];"
@@ -254,6 +266,9 @@ def main(spec_path):
         "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "bg.png")),
         "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "quad.png")),
         "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "spill.png")),
+        *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "xmap.pgm")),
+            "-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "ymap.pgm"))] if D.get("remap") else []),
+        *(["-loop", "1", "-framerate", str(FPS), "-i", str(Path(S["desk"], "rgb.png"))] if D.get("rgb") else []),
         "-filter_complex_script", str(fpath), "-map", "[v]", "-map", "[aout]", "-t", f"{dur:.3f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
         "-r", str(FPS), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
