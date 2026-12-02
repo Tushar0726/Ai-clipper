@@ -59,7 +59,11 @@ CUTS = {
     ],
 }
 LEAD = {1: 1.5}
-LEAD_BY_PART = {"hook": {1: 0.5}}
+DEFAULT_LEAD = 1.3
+LEAD_BY_PART = {"hook": {1: 0.5},
+                "part1": {1: 1.5, **{k: 1.0 for k in range(2, 18)}},
+                "part2": {k: 1.0 for k in range(1, 6)},
+                "part4": {18: 1.0}}
 
 MUSIC_DIR = os.path.join(ROOT, "assets", "music")
 # scene ranges (1-based, inclusive) -> (track, start offset in track)
@@ -119,7 +123,7 @@ def music_bed(part, starts, durs, total):
 TEMPO = 0.9  # narration speed (must match script TEMPO)
 
 
-def tighten(v, max_gap=0.55, keep=0.42, thr_db=-40.0):
+def tighten(v, max_gap=0.95, keep=0.8, thr_db=-40.0):
     """Shorten internal silences longer than max_gap seconds down to `keep` seconds."""
     win = int(0.02 * SR)
     n = len(v) // win
@@ -158,8 +162,9 @@ def scene_voice(part, sc):
     return tighten(np.concatenate(parts))
 
 
-TAIL = 1.6        # seconds of breathing room after narration
-MIN_DUR = 7.0
+TAIL = 2.8        # seconds of breathing room after narration
+MIN_DUR = 9.0
+TITLE_MIN = 12.0
 
 
 def plan(part):
@@ -175,8 +180,8 @@ def plan(part):
         if v is None:
             res[sc] = orig
             continue
-        lead = LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
-        res[sc] = round(max(MIN_DUR, lead + len(v) / SR + TAIL), 2)
+        lead = LEAD_BY_PART.get(part, LEAD).get(sc, DEFAULT_LEAD)
+        res[sc] = round(max(TITLE_MIN if sc == 1 else MIN_DUR, lead + len(v) / SR + TAIL), 2)
     json.dump(res, open(os.path.join(ROOT, "out", f"durations_{part}.json"), "w"), indent=1)
     return res
 
@@ -205,7 +210,7 @@ if __name__ == "__main__":
         v = scene_voice(part, sc)
         if v is None:
             continue
-        at = starts[i] + LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
+        at = starts[i] + LEAD_BY_PART.get(part, LEAD).get(sc, DEFAULT_LEAD)
         assert at + len(v) / SR <= starts[i] + durs[i] - 0.3, f"scene {sc} narration too long"
         place(voice, v, at)
         print(f"scene {sc}: {len(v) / SR:.1f}s at {at:.1f}s (scene {durs[i]:.1f}s)")
