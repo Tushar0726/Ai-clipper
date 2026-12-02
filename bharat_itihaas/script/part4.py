@@ -225,17 +225,67 @@ def s17():
     return d, 2024, [Window(tl, 0.0, d + 1, zoom_from=1.5, zoom_to=1.0, cy=520, fade=0.01, drift=-0.04)], "3300 BCE → 2024"
 
 
-SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17]
+# ------------------------------------------------------------------ S18 (Outro)
+def s18():
+    d = 24
+    import cairo
+
+    def button(ctx, x, y, w, h, label, t0, t, fill, fg):
+        from engine.core import ease_back
+        a = ease_back(prog(t, t0, t0 + 0.6))
+        if a <= 0:
+            return
+        ctx.save(); ctx.translate(x, y); ctx.scale(a, a)
+        r = h / 2
+        ctx.new_sub_path()
+        ctx.arc(-w / 2 + r, 0, r, math.pi / 2, 3 * math.pi / 2); ctx.arc(w / 2 - r, 0, r, -math.pi / 2, math.pi / 2)
+        ctx.close_path()
+        ctx.set_source_rgba(*fill, 1); ctx.fill()
+        txt(label, "Montserrat", 40, fg, 800, tracking=2).draw(ctx, 0, -27, 1, anchor="c")
+        ctx.restore()
+
+    def outro(ctx, t, glow):
+        if glow:
+            return
+        # pulse on the follow button after it appears
+        button(ctx, 700, 330, 300, 90, "LIKE", 3.2, t, (0.95, 0.91, 0.82), "#1a1410")
+        pulse = 1 + 0.04 * math.sin(max(0, t - 5) * 6) * (t > 5)
+        ctx.save(); ctx.translate(1180, 330); ctx.scale(pulse, pulse); ctx.translate(-1180, -330)
+        button(ctx, 1180, 330, 460, 90, "FOLLOW  +", 4.4, t, (0.80, 0.12, 0.10), "#FFFFFF")
+        ctx.restore()
+        a = ep(t, 8.9, 9.9)
+        txt("Aap kis kahaani ke baare mein jaanna chahte ho?", "Cinzel", 52, SAFFRON, 700).draw(
+            ctx, 960, 470 + 16 * (1 - a), a, anchor="c")
+        txt("Neeche comment karke batao  ↓", "Montserrat", 40, CREAM, 500).draw(ctx, 960, 555 + 16 * (1 - a), a, anchor="c")
+        b = ep(t, 17.2, 18.2)
+        txt("JAI HIND", "Cinzel", 96, CREAM, 800).draw(ctx, 960, 650, b, anchor="c", scale=1.1 - 0.1 * b)
+        c = ep(t, 11.0, 12.0) * 0.75
+        txt("Music: Kevin MacLeod (incompetech.com) — CC BY 4.0   ·   Maps approximate hain   ·   Visuals: code + AI",
+            "Montserrat", 22, CREAM, 400).draw(ctx, 960, 980, c, anchor="c")
+    m = MapLayer(cam((0, 1.25, 79, 21.5), (d, 1.0, 79, 21.5)),
+                 regions=[dict(geom=region(INDIA, 0.3), origin=(78.5, 22.5), t0=0.3, t1=3.0, color=(1.0, 0.62, 0.2),
+                               alpha=0.12, edge=0.4)])
+    return d, 2024, [m, Fn(lambda ctx, t, glow: (ctx.set_source_rgba(0.06, 0.04, 0.03, 0.55), ctx.paint()) if not glow
+                         else None, overlay=True), Fn(outro, overlay=True)], "Aage ki kahaani..."
+
+
+SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18]
 PREV_PART_LAST_YEAR = 1947
 TEMPO = 0.9
-VOICED = {}
+VOICED = {18: 1.0}
+
+
+def _plan():
+    from engine.plan import make
+    return make("part4", SCENES, VOICED, TEMPO)
 
 
 def build(i, prev_year=None):
-    dur, year, layers, label = SCENES[i]()
-    if (i + 1) in VOICED:
-        return Scene(dur, year, layers, prev_year=prev_year, year_label=label, speed=TEMPO, pivot=VOICED[i + 1])
-    return Scene(dur, year, layers, prev_year=prev_year, year_label=label)
+    return _plan()[0](i, prev_year)
+
+
+def scene_dur(i):
+    return _plan()[1](i)
 
 
 _years = None

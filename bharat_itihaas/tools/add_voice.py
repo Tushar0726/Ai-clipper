@@ -54,6 +54,8 @@ CUTS = {
         (4, "el_07.mp3", 39.96, 56.89), (5, "el_07.mp3", 57.50, 72.63), (6, "el_07.mp3", 73.25, 87.42),
         (7, "el_07.mp3", 88.08, 100.99), (8, "el_08.mp3", 0.00, 11.61), (9, "el_08.mp3", 12.72, 28.37),
         (10, "el_09.mp3", 0.00, 22.57), (11, "el_09.mp3", 24.00, 41.39), (12, "el_09.mp3", 42.81, 55.95),
+        (13, "el_10.mp3", 0.00, 20.02), (14, "el_10.mp3", 21.82, 37.57), (15, "el_10.mp3", 38.48, 65.54),
+        (16, "el_10.mp3", 66.43, 74.27), (17, "el_10.mp3", 75.04, 85.95), (18, "el_10.mp3", 85.98, 104.52),
     ],
 }
 LEAD = {1: 1.5}
@@ -69,7 +71,7 @@ MUSIC = {
               ((19, 19), "Lightless_Dawn", 200), ((20, 20), "Heroic_Age", 0)],
     "part4": [((1, 2), "Heroic_Age", 0), ((3, 5), "Teller_of_the_Tales", 0), ((6, 6), "Five_Armies", 0),
               ((7, 7), "Dhaka", 0), ((8, 9), "Volatile_Reaction", 0), ((10, 12), "Lightless_Dawn", 60),
-              ((13, 15), "Heroic_Age", 40), ((16, 16), "Dhaka", 100), ((17, 17), "Heroic_Age", 0)],
+              ((13, 15), "Heroic_Age", 40), ((16, 16), "Dhaka", 100), ((17, 18), "Heroic_Age", 0)],
     "part2": [((1, 1), "Heroic_Age", 0), ((2, 2), "Dhaka", 60), ((3, 3), "Teller_of_the_Tales", 0),
               ((4, 6), "Five_Armies", 0), ((7, 8), "Volatile_Reaction", 0), ((9, 9), "Dhaka", 0),
               ((10, 10), "Meditation_Impromptu_02", 0), ((11, 13), "Heroic_Age", 0), ((14, 14), "Teller_of_the_Tales", 60),
@@ -117,6 +119,68 @@ def music_bed(part, starts, durs, total):
 TEMPO = 0.9  # narration speed (must match script TEMPO)
 
 
+def tighten(v, max_gap=0.55, keep=0.42, thr_db=-40.0):
+    """Shorten internal silences longer than max_gap seconds down to `keep` seconds."""
+    win = int(0.02 * SR)
+    n = len(v) // win
+    if n == 0:
+        return v
+    rms = np.sqrt(np.mean(v[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
+    quiet = 20 * np.log10(rms) < thr_db
+    out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j] == quiet[i]:
+            j += 1
+        seg = v[i * win: j * win]
+        if quiet[i] and (j - i) * 0.02 > max_gap and i > 0 and j < n:
+            k = int(keep * SR)
+            seg = np.concatenate([seg[: k // 2], seg[-(k - k // 2):]])
+        out.append(seg)
+        i = j
+    out.append(v[n * win:])
+    return np.concatenate(out)
+
+
+def scene_voice(part, sc):
+    """Concatenate this scene's narration cuts (with gaps), tightened. Returns float array or None."""
+    parts = []
+    for cut in CUTS.get(part, []):
+        if cut[0] != sc:
+            continue
+        v = load(os.path.join(VO, cut[1]), cut[2], cut[3])
+        v = v / (np.max(np.abs(v)) + 1e-9) * 0.9
+        if parts and len(cut) > 4:
+            parts.append(np.zeros(int(cut[4] * SR)))
+        parts.append(v)
+    if not parts:
+        return None
+    return tighten(np.concatenate(parts))
+
+
+TAIL = 1.6        # seconds of breathing room after narration
+MIN_DUR = 7.0
+
+
+def plan(part):
+    """Write out/durations_<part>.json: tightened scene durations based on narration length."""
+    import importlib
+    import json
+    m = importlib.import_module(f"script.{part}")
+    res = {}
+    for i in range(len(m.SCENES)):
+        sc = i + 1
+        orig = m.SCENES[i]()[0]
+        v = scene_voice(part, sc)
+        if v is None:
+            res[sc] = orig
+            continue
+        lead = LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
+        res[sc] = round(max(MIN_DUR, lead + len(v) / SR + TAIL), 2)
+    json.dump(res, open(os.path.join(ROOT, "out", f"durations_{part}.json"), "w"), indent=1)
+    return res
+
+
 def load(path, start, end, tempo=TEMPO):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-to", str(end), "-i", path,
                           "-af", f"afade=t=in:d=0.04,areverse,afade=t=in:d=0.08,areverse,atempo={tempo}",
@@ -129,24 +193,25 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.join(ROOT, "script"))
     import importlib
     m = importlib.import_module(f"script.{part}")
-    durs = [m.SCENES[i]()[0] for i in range(len(m.SCENES))]
+    if "--plan" in sys.argv:
+        print(plan(part))
+        sys.exit(0)
+    durs = [m.scene_dur(i) for i in range(len(m.SCENES))]
     starts = np.concatenate([[0], np.cumsum(durs)[:-1]])
     total = float(sum(durs))
     voice = np.zeros(int(total * SR) + SR)
-    cursor = {}
-    for cut in CUTS[part]:
-        sc, f, a, b = cut[:4]
-        gap = cut[4] if len(cut) > 4 else None
-        v = load(os.path.join(VO, f), a, b)
-        v = v / (np.max(np.abs(v)) + 1e-9) * 0.9
-        at = cursor[sc] + gap if (gap is not None and sc in cursor) else starts[sc - 1] + LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
-        assert at + len(v) / SR <= starts[sc - 1] + durs[sc - 1] - 0.4, f"scene {sc} narration too long"
+    for i in range(len(m.SCENES)):
+        sc = i + 1
+        v = scene_voice(part, sc)
+        if v is None:
+            continue
+        at = starts[i] + LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
+        assert at + len(v) / SR <= starts[i] + durs[i] - 0.3, f"scene {sc} narration too long"
         place(voice, v, at)
-        cursor[sc] = at + len(v) / SR
-        print(f"scene {sc}: {len(v) / SR:.1f}s at {at:.1f}s")
+        print(f"scene {sc}: {len(v) / SR:.1f}s at {at:.1f}s (scene {durs[i]:.1f}s)")
     music = music_bed(part, starts, durs, total)
     voice = voice[: len(music)]
     out = os.path.join(ROOT, "out", f"{part}_voice.mp4")
     mix_and_mux(os.path.join(ROOT, "out", f"{part}.mp4"), out, total, voice, music, music_db=-16, voice_db=-1, duck_depth=0.82,
-                lufs=-16 if CUTS[part] else -27)
+                lufs=-16 if CUTS.get(part) else -27)
     print(out)

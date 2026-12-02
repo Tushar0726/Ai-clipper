@@ -305,11 +305,17 @@ TEMPO = 0.9
 VOICED = {}
 
 
+def _plan():
+    from engine.plan import make
+    return make("part3", SCENES, VOICED, TEMPO)
+
+
 def build(i, prev_year=None):
-    dur, year, layers, label = SCENES[i]()
-    if (i + 1) in VOICED:
-        return Scene(dur, year, layers, prev_year=prev_year, year_label=label, speed=TEMPO, pivot=VOICED[i + 1])
-    return Scene(dur, year, layers, prev_year=prev_year, year_label=label)
+    return _plan()[0](i, prev_year)
+
+
+def scene_dur(i):
+    return _plan()[1](i)
 
 
 _years = None
