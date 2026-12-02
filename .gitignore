@@ -1,2 +1,3 @@
 bharat_itihaas/out/
 __pycache__/
+bharat_itihaas/assets/voices/*.onnx

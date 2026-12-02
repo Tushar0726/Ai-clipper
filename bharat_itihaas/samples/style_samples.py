@@ -15,7 +15,7 @@ from engine.core import (FPS, H, W, Proj, VideoWriter, blur_array, clamp, ease, 
                          fractal_noise, geom_rings, hexc, load_geo, partial_polyline, path_rings, prog,
                          surf_array, surface_from_rgba, txt, vignette)
 
-DUR = 13.0
+DUR = float(os.environ.get("SAMPLE_DUR", 13.0))
 SAFFRON, RED, TEAL, CREAM, DARK = "#E8A33D", "#B23A2E", "#2E7D7A", "#F3E9D2", "#1a1410"
 PATALIPUTRA = (85.14, 25.61)
 
@@ -56,9 +56,9 @@ def empire_R(t):
 
 def camera(t):
     """zoom, focus for the map phase."""
-    z = 1.06 - 0.06 * ep(t, 5.0, 6.4) + 0.09 * ease(prog(t, 6.4, 13.0))
-    fx = 1260 + (PX - 1260) * 0.5 * ease(prog(t, 6.4, 13.0))
-    fy = 540 + (PY - 540) * 0.5 * ease(prog(t, 6.4, 13.0))
+    z = 1.06 - 0.06 * ep(t, 5.0, 6.4) + 0.09 * ease(prog(t, 6.4, DUR))
+    fx = 1260 + (PX - 1260) * 0.5 * ease(prog(t, 6.4, DUR))
+    fy = 540 + (PY - 540) * 0.5 * ease(prog(t, 6.4, DUR))
     return z, fx, fy
 
 
