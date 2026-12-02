@@ -64,9 +64,7 @@ def s3():
     m = MapLayer(cam((0, 1.0, 79, 21.5)),
                  cities=[city("Hyderabad", 78.48, 17.39, 14.0, big=True, dx=16, dy=-4),
                          city("Junagadh", 70.46, 21.52, 15.0, anchor="r", dx=-16, dy=-4),
-                         city("Kashmir", 74.8, 34.08, 24.0, dx=16, dy=-4)],
-                 regions=[dict(geom=region(INDIA, 0.3), origin=(78.5, 22.5), t0=6.5, t1=10.0, color=(1.0, 0.62, 0.2),
-                               alpha=0.25, edge=0.8)])
+                         city("Kashmir", 74.8, 34.08, 24.0, dx=16, dy=-4)])
     return d, 1947, [m, ic3.Converge(targets, 1.0, 7.0), LeftShade(0.3),
                      Number(560, "+", "riyasatein Bharat mein mili", t0=1.0, t1=6.0, y=140, size=150, x=440, cap_size=36,
                             cap_width=700),
@@ -206,9 +204,7 @@ def s16():
             y += 6 * math.sin(t * 0.9 + i)
             txt(g, "FreeSerif", 54, SAFFRON if not glow else "#FFD58A", 700).draw(ctx, x, y - 30, a * (0.95 if not glow else 0.5),
                                                                                   anchor="c")
-    m = MapLayer(cam((0, 1.0, 79, 21.5), (d, 1.08, 79, 21.5)), extra=glyphs,
-                 regions=[dict(geom=region(INDIA, 0.3), origin=(78.5, 22.5), t0=0.5, t1=4.0, color=(1.0, 0.62, 0.2),
-                               alpha=0.18, edge=0.6)])
+    m = MapLayer(cam((0, 1.0, 79, 21.5), (d, 1.08, 79, 21.5)), extra=glyphs)
     return d, 2024, [m, LeftShade(0.3),
                      map_text(["22 anusuchit bhashayein, anek dharm aur sanskritiyan", "Duniya ka sabse bada loktantra",
                                "Anekta mein Ekta"], d, times=[2.0, 11.0, 20.0]), Note()], None
@@ -262,9 +258,7 @@ def s18():
         c = ep(t, 11.0, 12.0) * 0.75
         txt("Music: Kevin MacLeod (incompetech.com) — CC BY 4.0   ·   Maps approximate hain   ·   Visuals: code + AI",
             "Montserrat", 22, CREAM, 400).draw(ctx, 960, 980, c, anchor="c")
-    m = MapLayer(cam((0, 1.25, 79, 21.5), (d, 1.0, 79, 21.5)),
-                 regions=[dict(geom=region(INDIA, 0.3), origin=(78.5, 22.5), t0=0.3, t1=3.0, color=(1.0, 0.62, 0.2),
-                               alpha=0.12, edge=0.4)])
+    m = MapLayer(cam((0, 1.25, 79, 21.5), (d, 1.0, 79, 21.5)))
     return d, 2024, [m, Fn(lambda ctx, t, glow: (ctx.set_source_rgba(0.06, 0.04, 0.03, 0.55), ctx.paint()) if not glow
                          else None, overlay=True), Fn(outro, overlay=True)], "Aage ki kahaani..."
 
