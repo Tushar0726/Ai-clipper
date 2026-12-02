@@ -99,6 +99,19 @@ def shimmer(dur=3.0, f=SA * 4):
     return out * (1 - np.exp(-t / 0.002)) * np.exp(-t / 1.2) * 0.5
 
 
+def fftconv(x, h, block=1 << 20):
+    """Overlap-add FFT convolution (memory-safe for long signals). Output has len(x)."""
+    L = len(h)
+    N = 1 << (block + L - 1).bit_length()
+    H = np.fft.rfft(h, N)
+    y = np.zeros(len(x) + L)
+    for i in range(0, len(x), block):
+        seg = x[i:i + block]
+        out = np.fft.irfft(np.fft.rfft(seg, N) * H, N)[: len(seg) + L - 1]
+        y[i:i + len(out)] += out
+    return y[: len(x)]
+
+
 def reverb(x, seconds=2.8, wet=0.35, seed=5):
     rng = np.random.default_rng(seed)
     n = int(seconds * SR)
@@ -106,19 +119,23 @@ def reverb(x, seconds=2.8, wet=0.35, seed=5):
     ir = rng.normal(0, 1, n) * np.exp(-t / (seconds / 6.9))
     ir[: int(0.015 * SR)] = 0
     ir /= np.sqrt(np.sum(ir ** 2))
-    L = len(x) + n - 1
-    N = 1 << (L - 1).bit_length()
-    y = np.fft.irfft(np.fft.rfft(x, N) * np.fft.rfft(ir, N), N)[: len(x)]
-    return (1 - wet) * x + wet * y * 0.6
+    return (1 - wet) * x + wet * fftconv(x, ir) * 0.6
 
 
-def lowpass(x, cutoff):
-    """one-pole lowpass (vectorised via exponential filter in FFT domain)."""
-    N = 1 << (len(x) - 1).bit_length()
-    X = np.fft.rfft(x, N)
-    f = np.fft.rfftfreq(N, 1 / SR)
-    H = 1 / np.sqrt(1 + (f / cutoff) ** 4)
-    return np.fft.irfft(X * H, N)[: len(x)]
+def lowpass(x, cutoff, taps=1023):
+    """Linear-phase windowed-sinc FIR lowpass (delay compensated)."""
+    m = np.arange(taps) - (taps - 1) / 2
+    h = np.sinc(2 * cutoff / SR * m) * np.hamming(taps)
+    h /= h.sum()
+    y = fftconv(np.concatenate([x, np.zeros(taps // 2)]), h)
+    return y[taps // 2: taps // 2 + len(x)]
+
+
+def movavg(x, k):
+    c = np.cumsum(np.concatenate([[0.0], x]))
+    out = (c[k:] - c[:-k]) / k
+    pad = k // 2
+    return np.concatenate([np.full(pad, out[0]), out, np.full(len(x) - len(out) - pad, out[-1])])
 
 
 def score(duration, hits=(), chimes=(), seed=1):
@@ -174,12 +191,10 @@ def place(track, clip, at):
 
 
 def duck(music, voice, depth=0.6, thr=0.02):
-    env = np.abs(voice)
     k = int(0.25 * SR)
-    env = np.convolve(env, np.ones(k) / k, mode="same")
+    env = movavg(np.abs(voice), k)
     g = 1 - depth * np.clip(env / thr, 0, 1)
-    # smooth gain
-    g = np.convolve(g, np.ones(k) / k, mode="same")
+    g = movavg(g, k)
     return music * g
 
 
