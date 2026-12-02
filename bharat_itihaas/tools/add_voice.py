@@ -28,6 +28,8 @@ CUTS = {
         (17, "el_03.mp3", 126.06, 151.30),
     ],
     # Adhyay 2 (partial): scene 4 start to be refined when its visuals are built
+    "part3": [],
+    "part4": [],
     "part2": [
         (1, "el_03.mp3", 159.70, 170.85), (2, "el_03.mp3", 173.16, 189.00), (3, "el_03.mp3", 191.42, 206.20),
         (4, "el_03.mp3", 208.80, 223.10), (5, "el_03.mp3", 225.56, 238.40),
@@ -40,6 +42,13 @@ MUSIC_DIR = os.path.join(ROOT, "assets", "music")
 # scene ranges (1-based, inclusive) -> (track, start offset in track)
 MUSIC = {
     "hook": [((1, 1), "Curse_of_the_Scarab", 20)],
+    "part3": [((1, 1), "Heroic_Age", 0), ((2, 3), "Curse_of_the_Scarab", 60), ((4, 5), "Lightless_Dawn", 0),
+              ((6, 6), "Teller_of_the_Tales", 0), ((7, 7), "Five_Armies", 0), ((8, 10), "Volatile_Reaction", 30),
+              ((11, 11), "Lightless_Dawn", 120), ((12, 15), "Heroic_Age", 20), ((16, 18), "Five_Armies", 60),
+              ((19, 19), "Lightless_Dawn", 200), ((20, 20), "Heroic_Age", 0)],
+    "part4": [((1, 2), "Heroic_Age", 0), ((3, 5), "Teller_of_the_Tales", 0), ((6, 6), "Five_Armies", 0),
+              ((7, 7), "Dhaka", 0), ((8, 9), "Volatile_Reaction", 0), ((10, 12), "Lightless_Dawn", 60),
+              ((13, 15), "Heroic_Age", 40), ((16, 16), "Dhaka", 100), ((17, 17), "Heroic_Age", 0)],
     "part2": [((1, 1), "Heroic_Age", 0), ((2, 2), "Dhaka", 60), ((3, 3), "Teller_of_the_Tales", 0),
               ((4, 6), "Five_Armies", 0), ((7, 8), "Volatile_Reaction", 0), ((9, 9), "Dhaka", 0),
               ((10, 10), "Meditation_Impromptu_02", 0), ((11, 13), "Heroic_Age", 0), ((14, 14), "Teller_of_the_Tales", 60),
@@ -117,5 +126,6 @@ if __name__ == "__main__":
     music = music_bed(part, starts, durs, total)
     voice = voice[: len(music)]
     out = os.path.join(ROOT, "out", f"{part}_voice.mp4")
-    mix_and_mux(os.path.join(ROOT, "out", f"{part}.mp4"), out, total, voice, music, music_db=-16, voice_db=-1, duck_depth=0.82)
+    mix_and_mux(os.path.join(ROOT, "out", f"{part}.mp4"), out, total, voice, music, music_db=-16, voice_db=-1, duck_depth=0.82,
+                lufs=-16 if CUTS[part] else -27)
     print(out)

@@ -208,7 +208,8 @@ def write_wav(path, x):
         w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 
-def mix_and_mux(video_path, out_path, duration, voice_track, music_track, music_db=-17, voice_db=-2, duck_depth=0.6):
+def mix_and_mux(video_path, out_path, duration, voice_track, music_track, music_db=-17, voice_db=-2, duck_depth=0.6,
+                lufs=-16):
     m = music_track * 10 ** (music_db / 20)
     v = voice_track * 10 ** (voice_db / 20)
     m = duck(m, v, depth=duck_depth)
@@ -218,6 +219,6 @@ def mix_and_mux(video_path, out_path, duration, voice_track, music_track, music_
         write_wav(wav, mix / max(1.0, np.max(np.abs(mix)) / 0.97))
         tmp = out_path[:-4] + ".tmp.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-i", wav, "-map", "0:v", "-map", "1:a",
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11",
                         "-shortest", "-movflags", "+faststart", tmp], check=True)
         os.replace(tmp, out_path)
