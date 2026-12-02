@@ -856,3 +856,14 @@ class Number:
         s.draw(ctx, 960, self.y, a, anchor="c", scale=0.9 + 0.1 * ease_out(prog(t, self.t0, self.t0 + 1)))
         ca = ep(t, self.t1 - 0.5, self.t1 + 0.6)
         txt(self.caption, BODY_FONT, 46, CREAM, 400).draw(ctx, 960, self.y + self.size * 1.25, ca, anchor="c")
+
+
+class Shift:
+    """Play a layer delayed by dt seconds."""
+
+    def __init__(self, layer, dt):
+        self.layer, self.dt = layer, dt
+        self.overlay = getattr(layer, "overlay", False)
+
+    def draw(self, ctx, t, glow):
+        self.layer.draw(ctx, t - self.dt, glow)

@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from engine.cine import (CREAM, GOLD_HI, RED, SAFFRON, TEAL_HI, BODY_FONT, Border, Compare, Fn, Icon, LeftShade,  # noqa
+from engine.cine import (Shift, CREAM, GOLD_HI, RED, SAFFRON, TEAL_HI, BODY_FONT, Border, Compare, Fn, Icon, LeftShade,  # noqa
                          MapLayer, Note, Scene, TextBlock, Timeline, Title, region, rgb, xform)
 from engine.core import ep, txt, wrap, ease, prog  # noqa: E402
 from engine import icons as ic  # noqa: E402
@@ -25,12 +25,12 @@ def city(name, lon, lat, t, **kw):
     return d
 
 
-def map_text(items, dur, heading=None, times=None):
-    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=760)
+def map_text(items, dur, heading=None, times=None, start=0.8):
+    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=760, start=start)
 
 
-def side_text(items, dur, heading=None, times=None, width=900):
-    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=width)
+def side_text(items, dur, heading=None, times=None, width=900, start=0.8):
+    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=width, start=start)
 
 
 def centered_lines(lines, x, y, t0, size=40, width=700, color=CREAM, wght=400, gap=1.4):
@@ -51,16 +51,16 @@ def centered_lines(lines, x, y, t0, size=40, width=700, color=CREAM, wght=400, g
 
 # ------------------------------------------------------------------ S1
 def s1():
-    return 25, -3000, [Border(0.2, 3.2),
-                       Title("BHARAT KA ITIHAAS", "Part 1: Pracheen Bharat — Pashaan Yug se Harsha tak", label="PART 1",
-                             y=390, size=96, dur=25)], None
+    return 25, -3000, [Border(0.3, 9.5),
+                       Shift(Title("BHARAT KA ITIHAAS", "Part 1: Pracheen Bharat — Pashaan Yug se Harsha tak", label="PART 1",
+                             y=390, size=96, dur=25), 10.3)], None
 
 
 # ------------------------------------------------------------------ S2
 def s2():
     d = 35
     def leader(ctx, t, glow):
-        a = ep(t, 5.0, 6.0) * (1 - ep(t, 17.0, 17.8))
+        a = ep(t, 4.0, 5.0) * (1 - ep(t, 9.6, 10.2))
         if a <= 0 or glow:
             return
         # Bhimbetka at zoom 1.5, focus (76,24)
@@ -71,41 +71,41 @@ def s2():
         ctx.line_to(1500, 420)
         ctx.stroke()
         ctx.set_dash([])
-    m = MapLayer(cam((0, 1.0, 79, 21.5), (3.5, 1.5, 76, 24), (16.5, 1.5, 76, 24), (19.5, 1.5, 71.5, 27)),
-                 cities=[city("Bhimbetka", 77.61, 22.94, 2.6, big=True),
-                         city("Mehrgarh", 67.62, 29.39, 17.6, big=True)],
+    m = MapLayer(cam((0, 1.0, 79, 21.5), (3.0, 1.5, 76, 24), (9.5, 1.5, 76, 24), (12.0, 1.5, 71.5, 27)),
+                 cities=[city("Bhimbetka", 77.61, 22.94, 3.0, big=True),
+                         city("Mehrgarh", 67.62, 29.39, 11.0, big=True)],
                  river_t=(0.8, 3.0))
-    return d, -7000, [m, Fn(leader), ic.RockArt(1580, 255, 560, 320, 5.5, 14.5, t_out=17.0), LeftShade(0.4),
+    return d, -7000, [m, Fn(leader), ic.RockArt(1580, 255, 560, 320, 4.0, 9.5, t_out=24.0), LeftShade(0.4),
                       map_text(["Bhimbetka ki gufaon mein hazaaron saal purani chitrakari milti hai",
                                 "Mehrgarh (~7000 BCE): South Asia mein kheti ke sabse purane saboot mein se ek"],
-                               d, times=[2.0, 18.0]),
+                               d, times=[3.4, 11.5]),
                       Note()], "~7000 BCE"
 
 
 # ------------------------------------------------------------------ S3
 def s3():
     d = 40
-    m = MapLayer(cam((0, 1.0, 79, 21.5), (4.0, 1.7, 71.5, 27)),
-                 cities=[city("Harappa", 72.86, 30.63, 6.0, dy=-50),
-                         city("Mohenjo-daro", 68.14, 27.32, 7.2, anchor="r", dx=-16),
-                         city("Kalibangan", 74.13, 29.47, 8.4, anchor="r", dx=-14, dy=4),
-                         city("Rakhigarhi", 76.11, 29.29, 9.6),
-                         city("Dholavira", 70.21, 23.89, 10.8, anchor="r", dx=-16),
-                         city("Lothal", 72.25, 22.52, 12.0)],
+    m = MapLayer(cam((0, 1.0, 79, 21.5), (1.5, 1.0, 79, 21.5), (6.0, 1.7, 71.5, 27)),
+                 cities=[city("Harappa", 72.86, 30.63, 10.6, dy=-50),
+                         city("Mohenjo-daro", 68.14, 27.32, 11.4, anchor="r", dx=-16),
+                         city("Kalibangan", 74.13, 29.47, 13.4, anchor="r", dx=-14, dy=4),
+                         city("Rakhigarhi", 76.11, 29.29, 14.2),
+                         city("Dholavira", 70.21, 23.89, 12.8, anchor="r", dx=-16),
+                         city("Lothal", 72.25, 22.52, 12.1)],
                  rivers=("Indus", "Sutlej", "Chenab", "Ganges", "Yamuna", "Narmada"), highlight=("Indus",),
                  river_t=(1.5, 5.5))
     return d, -3300, [m, LeftShade(0.4),
                       map_text(["Sabse vikasit daur: ~2600–1900 BCE",
                                 "Duniya ki sabse puraani shehri sabhyataon mein se ek"],
-                               d, heading="Sindhu Ghati Sabhyata (~3300–1300 BCE)", times=[12.0, 24.0]),
+                               d, heading="Sindhu Ghati Sabhyata (~3300–1300 BCE)", times=[17.0, 21.2], start=6.4),
                       Note()], None
 
 
 # ------------------------------------------------------------------ S4
 def s4():
     d = 40
-    times = [2.0, 10.0, 18.0, 26.0]
-    return d, -2600, [ic.CityPlan(1330, 470, 540, 2.3, 10.3, 18.3, 26.3),
+    times = [3.2, 5.5, 10.8, 15.6]
+    return d, -2600, [ic.CityPlan(1330, 470, 540, 2.8, 5.5, 10.8, 15.6),
                       side_text(["Grid jaisi seedhi sadkein", "Dhaki hui naaliyan (drainage)",
                                  "Mohenjo-daro ka 'Great Bath'", "Lothal mein dockyard"], d, times=times, width=760)], None
 
@@ -115,13 +115,13 @@ def s5():
     d = 30
     st = ic.seal_strokes()
     sq = [[(-1, -1), (1, -1), (1, 1), (-1, 1)]]
-    seal = Icon(xform(st, 1450, 450, 250), 1.5, 9.0, color=GOLD_HI, width=3.2,
+    seal = Icon(xform(st, 1450, 450, 250), 1.0, 7.5, color=GOLD_HI, width=3.2,
                 fills=xform(sq, 1450, 450, 250), fill_color=(0.55, 0.40, 0.26), fill_alpha=0.55, fill_t=0.8)
     return d, -2600, [seal,
-                      Fn(ic.caption("Sindhu lipi — ab tak anpadhi", 1450, 740, 10.0, size=28, color=SAFFRON), overlay=True),
+                      Fn(ic.caption("Sindhu lipi — ab tak anpadhi", 1450, 740, 8.1, size=28, color=SAFFRON), overlay=True),
                       side_text(["Mitti ki muhrein (seals) aur ek lipi...", "...jo aaj tak padhi nahi ja saki",
                                  "Khoj: Harappa 1921 (Daya Ram Sahni), Mohenjo-daro 1922 (R.D. Banerji)"], d,
-                                times=[2.0, 8.0, 15.0], width=900)], None
+                                times=[1.2, 8.1, 10.5], width=900)], None
 
 
 # ------------------------------------------------------------------ S6
@@ -130,7 +130,7 @@ def s6():
     return d, -1900, [Compare("Patan kyon hua? (~1900 BCE ke baad)",
                               "Prakriti", ["Mausam badla, baarish kam hui", "Nadiyon ne raasta badla (Ghaggar-Hakra)"],
                               "Samaj", ["Vyapaar ghata", "Itihaaskaar abhi bhi bahas karte hain"], d,
-                              times=[2.5, 7.5, 13.0, 18.5])], None
+                              times=[5.4, 8.9, 12.3, 14.7])], None
 
 
 # ------------------------------------------------------------------ S7
@@ -143,7 +143,7 @@ def s7():
               fill_color=(0.62, 0.46, 0.26), fill_alpha=0.35, fill_t=0.6)
     return d, -1500, [ms, side_text(["Rigveda: sabse puraana Ved", "Sabha aur Samiti: shuruaati sabhayein",
                                      "Baad mein Upanishad: atma, brahman par darshan"], d,
-                                    heading="Vedic Kaal (~1500–500 BCE)", times=[6.0, 13.0, 22.0], width=860)], None
+                                    heading="Vedic Kaal (~1500–500 BCE)", times=[6.3, 12.0, 16.2], width=860, start=1.0)], None
 
 
 # ------------------------------------------------------------------ S8
@@ -164,22 +164,22 @@ def s8():
     import math as _m
     mag = region([(85.4 + 1.25 * _m.cos(a / 12 * 2 * _m.pi), 24.95 + 0.85 * _m.sin(a / 12 * 2 * _m.pi)) for a in range(12)],
                  smooth=0.2)
-    cities.append(city("MAGADHA", 85.4, 24.95, 8.5, big=True, size=11, dx=0, dy=22, anchor="c", font=32))
+    cities.append(city("MAGADHA", 85.4, 24.95, 9.0, big=True, size=11, dx=0, dy=22, anchor="c", font=32))
     m = MapLayer(cam((0, 1.0, 79, 21.5), (3.5, 1.55, 79.5, 27.5), (d, 1.7, 81, 26.5)), cities=cities,
-                 regions=[dict(geom=mag, origin=(85.4, 24.95), t0=8.5, t1=11, color=GOLD_HI, alpha=0.45)],
+                 regions=[dict(geom=mag, origin=(85.4, 24.95), t0=9.2, t1=11.5, color=GOLD_HI, alpha=0.45)],
                  river_t=(0.5, 2.5))
     return d, -600, [m, LeftShade(0.4),
                      map_text(["Sabse taakatwar bana: Magadha", "Raja: Bimbisara, Ajatashatru → Nanda vansh"], d,
-                              heading="16 Mahajanapada (~600 BCE)", times=[9.0, 17.0]), Note()], None
+                              heading="16 Mahajanapada (~600 BCE)", times=[9.2, 12.2], start=1.0), Note()], None
 
 
 # ------------------------------------------------------------------ S9
 def s9():
     d = 40
-    med = Icon(xform(ic.meditator(), 1360, 400, 210), 9.0, 15.0, color=GOLD_HI, width=3.0)
+    med = Icon(xform(ic.meditator(), 1360, 400, 210), 13.0, 18.0, color=GOLD_HI, width=3.0)
 
     def halo(ctx, t, glow):
-        a = ep(t, 14, 16)
+        a = ep(t, 17, 19)
         if a <= 0:
             return
         import cairo
@@ -193,9 +193,9 @@ def s9():
         ctx.set_source_rgba(*rgb(SAFFRON), 0.5 * a); ctx.set_line_width(2)
         ctx.move_to(960, 200); ctx.line_to(960, 200 + 560 * a); ctx.stroke()
     return d, -500, [Fn(divider), Fn(halo), ic.Wheel(560, 400, 170, 1.5, 7.0), med,
-                     centered_lines(["Gautam Buddha: Bauddh dharm — dukh, ashtangik marg"], 560, 650, 5.0, width=720),
-                     centered_lines(["Mahavira: Jain dharm ke 24ve Tirthankar — ahimsa"], 1360, 650, 13.5, width=720),
-                     centered_lines(["Dono ~6th–5th sadi BCE"], 960, 900, 22.0, size=40, color=SAFFRON, wght=600)], None
+                     centered_lines(["Gautam Buddha: Bauddh dharm — dukh, ashtangik marg"], 560, 650, 5.7, width=720),
+                     centered_lines(["Mahavira: Jain dharm ke 24ve Tirthankar — ahimsa"], 1360, 650, 14.8, width=720),
+                     centered_lines(["Dono ~6th–5th sadi BCE"], 960, 900, 20.0, size=40, color=SAFFRON, wght=600)], None
 
 
 # ------------------------------------------------------------------ S10
@@ -203,8 +203,8 @@ def s10():
     d = 30
 
     def clash(ctx, t, glow, mp, lw):
-        t0 = 10.5
-        a = ep(t, t0, t0 + 0.4) * (1 - ep(t, 20, 21))
+        t0 = 11.0
+        a = ep(t, t0, t0 + 0.4) * (1 - ep(t, 16, 17))
         if a <= 0:
             return
         x, y = mp.proj(73.7, 32.9)
@@ -217,15 +217,15 @@ def s10():
         s = 16 * lw
         ctx.move_to(x - s, y - s); ctx.line_to(x + s, y + s); ctx.move_to(x + s, y - s); ctx.line_to(x - s, y + s); ctx.stroke()
     m = MapLayer(cam((0, 1.0, 79, 21.5), (3.0, 1.6, 70, 30.5)),
-                 cities=[city("Jhelum (Hydaspes)", 73.7, 32.9, 8.0, big=True, dx=18, dy=8)],
-                 arrows=[dict(pts=[(60.5, 36.8), (65.5, 35.2), (69.2, 34.6), (71.2, 34.0), (73.3, 33.1)], t0=2.5, t1=8.5,
+                 cities=[city("Jhelum (Hydaspes)", 73.7, 32.9, 6.6, big=True, dx=18, dy=8)],
+                 arrows=[dict(pts=[(60.5, 36.8), (65.5, 35.2), (69.2, 34.6), (71.2, 34.0), (73.3, 33.1)], t0=1.4, t1=6.6,
                               color=(0.95, 0.4, 0.3)),
                          dict(pts=[(73.4, 32.5), (71.5, 30.2), (69.5, 27.5), (68.2, 25.2), (65, 25.6), (61.5, 26.6)],
-                              t0=19.5, t1=26.0, color=(0.9, 0.6, 0.5), dashed=True)],
+                              t0=15.0, t1=22.0, color=(0.9, 0.6, 0.5), dashed=True)],
                  rivers=("Indus", "Sutlej", "Chenab", "Ganges", "Yamuna"), highlight=("Indus", "Chenab"), extra=clash)
     return d, -326, [m, LeftShade(0.4),
                      map_text(["326 BCE: Sikandar (Alexander) Bharat aaya", "Jhelum (Hydaspes) ki ladai: Raja Porus",
-                               "Sena aage badhne se mana kar deti hai, Sikandar laut jaata hai"], d, times=[2.5, 10.5, 19.0]),
+                               "Sena aage badhne se mana kar deti hai, Sikandar laut jaata hai"], d, times=[1.1, 7.5, 13.3]),
                      Note()], None
 
 
