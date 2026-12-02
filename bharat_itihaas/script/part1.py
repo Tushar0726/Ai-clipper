@@ -344,8 +344,15 @@ def s17():
 SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17]
 
 
+# narration-synced scenes play 10% slower (voice is slowed to 0.9x to match); pivot = narration start
+TEMPO = 0.9
+VOICED = {1: 1.5, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0}
+
+
 def build(i, prev_year=None):
     dur, year, layers, label = SCENES[i]()
+    if (i + 1) in VOICED:
+        return Scene(dur, year, layers, prev_year=prev_year, year_label=label, speed=TEMPO, pivot=VOICED[i + 1])
     return Scene(dur, year, layers, prev_year=prev_year, year_label=label)
 
 

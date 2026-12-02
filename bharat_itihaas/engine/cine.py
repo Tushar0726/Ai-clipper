@@ -108,7 +108,8 @@ def timeline_bar(ctx, year, prev_year, t, label=None):
 
 # ================================================================== scene
 class Scene:
-    def __init__(self, dur, year, layers, prev_year=None, year_label=None, beam=True):
+    def __init__(self, dur, year, layers, prev_year=None, year_label=None, beam=True, speed=1.0, pivot=1.0):
+        self.speed, self.pivot = speed, pivot  # animation clock runs at `speed` after `pivot` seconds
         self.dur = dur
         self.year = year
         self.prev_year = year if prev_year is None else prev_year
@@ -116,8 +117,12 @@ class Scene:
         self.layers = layers
         self.beam = beam
 
-    def frame(self, t):
+    def warp(self, t):
+        return t if t <= self.pivot else self.pivot + (t - self.pivot) * self.speed
+
+    def frame(self, t_real):
         th = Theme.get()
+        t = self.warp(t_real)
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         ctx = cairo.Context(surf)
         ctx.set_source_surface(th.bg); ctx.paint()
@@ -142,7 +147,7 @@ class Scene:
         for l in over:
             l.draw(ctx, t, False)
         timeline_bar(ctx, self.year, self.prev_year, t, self.year_label)
-        fa = 1 - min(prog(t, 0, FADE), 1 - prog(t, self.dur - FADE, self.dur))
+        fa = 1 - min(prog(t_real, 0, FADE), 1 - prog(t_real, self.dur - FADE, self.dur))
         if fa > 0.002:
             ctx.set_source_rgba(0, 0, 0, fa); ctx.paint()
         return surf

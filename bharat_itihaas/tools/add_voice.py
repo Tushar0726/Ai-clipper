@@ -27,9 +27,12 @@ CUTS = {
 LEAD = {1: 1.5}  # seconds into the scene before narration starts (default 1.0)
 
 
-def load(path, start, end):
+TEMPO = 0.9  # narration speed (must match script TEMPO)
+
+
+def load(path, start, end, tempo=TEMPO):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-to", str(end), "-i", path,
-                          "-af", "afade=t=in:d=0.04,areverse,afade=t=in:d=0.08,areverse",
+                          "-af", f"afade=t=in:d=0.04,areverse,afade=t=in:d=0.08,areverse,atempo={tempo}",
                           "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float64) / 32768
 
