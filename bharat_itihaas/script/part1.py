@@ -29,8 +29,8 @@ def map_text(items, dur, heading=None, times=None, start=0.8):
     return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=760, start=start)
 
 
-def side_text(items, dur, heading=None, times=None, width=900, start=0.8):
-    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=width, start=start)
+def side_text(items, dur, heading=None, times=None, width=900, start=0.8, center_y=520):
+    return TextBlock(items, heading=heading, dur=dur, times=times, x=110, width=width, start=start, center_y=center_y)
 
 
 def centered_lines(lines, x, y, t0, size=40, width=700, color=CREAM, wght=400, gap=1.4):

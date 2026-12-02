@@ -485,7 +485,7 @@ def blob_path(ctx, cx, cy, R, seed=0.0):
 
 def region(poly_lonlat, smooth=0.8):
     from shapely.geometry import Polygon
-    g = Polygon(poly_lonlat)
+    g = Polygon(poly_lonlat).buffer(0)
     if smooth:
         g = g.buffer(smooth, quad_segs=16).buffer(-2 * smooth, quad_segs=16).buffer(smooth, quad_segs=16)
     return g.intersection(geo()["land"])
@@ -861,13 +861,22 @@ class Compare:
 class Quote:
     overlay = True
 
-    def __init__(self, text, attribution, t0=0.8, size=64, width=1400, y=None):
+    def __init__(self, text, attribution, t0=0.8, size=64, width=1400, y=None, t_out=None):
         self.lines = wrap(text, HEAD_FONT, size, 600, width)
-        self.attr, self.t0, self.size = attribution, t0, size
+        self.attr, self.t0, self.size, self.t_out = attribution, t0, size, t_out
         h = len(self.lines) * size * 1.35
         self.y = y if y is not None else 470 - h / 2
 
     def draw(self, ctx, t, glow):
+        if self.t_out is not None and t > self.t_out:
+            ctx.push_group()
+            self._draw(ctx, t)
+            ctx.pop_group_to_source()
+            ctx.paint_with_alpha(1 - ep(t, self.t_out, self.t_out + 0.8))
+            return
+        self._draw(ctx, t)
+
+    def _draw(self, ctx, t):
         a = ep(t, self.t0 - 0.4, self.t0 + 0.6)
         txt("“", "Cinzel", 220, SAFFRON, 700).draw(ctx, 960, self.y - 210, a * 0.5, anchor="c")
         y = self.y
@@ -885,17 +894,23 @@ class Quote:
 class Number:
     overlay = True
 
-    def __init__(self, value, suffix, caption, t0=0.8, t1=3.5, y=330, size=200):
+    def __init__(self, value, suffix, caption, t0=0.8, t1=3.5, y=330, size=200, x=960, cap_size=46, cap_width=1500):
         self.value, self.suffix, self.caption, self.t0, self.t1, self.y, self.size = value, suffix, caption, t0, t1, y, size
+        self.x = x
+        self.cap_size = cap_size
+        self.cap_lines = wrap(caption, BODY_FONT, cap_size, 400, cap_width)
 
     def draw(self, ctx, t, glow):
         p = ease_out(prog(t, self.t0, self.t1))
         a = ep(t, self.t0 - 0.3, self.t0 + 0.5)
         v = int(round(self.value * p))
         s = txt(f"{v}{self.suffix}", HEAD_FONT, self.size, SAFFRON, 800)
-        s.draw(ctx, 960, self.y, a, anchor="c", scale=0.9 + 0.1 * ease_out(prog(t, self.t0, self.t0 + 1)))
+        s.draw(ctx, self.x, self.y, a, anchor="c", scale=0.9 + 0.1 * ease_out(prog(t, self.t0, self.t0 + 1)))
         ca = ep(t, self.t1 - 0.5, self.t1 + 0.6)
-        txt(self.caption, BODY_FONT, 46, CREAM, 400).draw(ctx, 960, self.y + self.size * 1.25, ca, anchor="c")
+        yy = self.y + self.size * 1.25
+        for l in self.cap_lines:
+            txt(l, BODY_FONT, self.cap_size, CREAM, 400).draw(ctx, self.x, yy, ca, anchor="c")
+            yy += self.cap_size * 1.35
 
 
 class Shift:

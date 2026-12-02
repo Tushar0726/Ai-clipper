@@ -30,7 +30,7 @@ CUTS = {
     # Adhyay 2 (partial): scene 4 start to be refined when its visuals are built
     "part2": [
         (1, "el_03.mp3", 159.70, 170.85), (2, "el_03.mp3", 173.16, 189.00), (3, "el_03.mp3", 191.42, 206.20),
-        (5, "el_03.mp3", 225.56, 238.40),
+        (4, "el_03.mp3", 208.80, 223.10), (5, "el_03.mp3", 225.56, 238.40),
     ],
 }
 LEAD = {1: 1.5}
@@ -40,6 +40,10 @@ MUSIC_DIR = os.path.join(ROOT, "assets", "music")
 # scene ranges (1-based, inclusive) -> (track, start offset in track)
 MUSIC = {
     "hook": [((1, 1), "Curse_of_the_Scarab", 20)],
+    "part2": [((1, 1), "Heroic_Age", 0), ((2, 2), "Dhaka", 60), ((3, 3), "Teller_of_the_Tales", 0),
+              ((4, 6), "Five_Armies", 0), ((7, 8), "Volatile_Reaction", 0), ((9, 9), "Dhaka", 0),
+              ((10, 10), "Meditation_Impromptu_02", 0), ((11, 13), "Heroic_Age", 0), ((14, 14), "Teller_of_the_Tales", 60),
+              ((15, 16), "Five_Armies", 40), ((17, 17), "Lightless_Dawn", 0)],
     "part1": [((1, 1), "Heroic_Age", 0), ((2, 4), "Dhaka", 0), ((5, 6), "Curse_of_the_Scarab", 20),
               ((7, 9), "Meditation_Impromptu_02", 0), ((10, 11), "Heroic_Age", 0), ((12, 12), "Lightless_Dawn", 0),
               ((13, 16), "Teller_of_the_Tales", 0), ((17, 17), "Heroic_Age", 30)],
