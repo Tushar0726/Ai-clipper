@@ -108,14 +108,55 @@ def timeline_bar(ctx, year, prev_year, t, label=None):
 
 # ================================================================== scene
 class Scene:
-    def __init__(self, dur, year, layers, prev_year=None, year_label=None, beam=True, speed=1.0, pivot=1.0):
+    def __init__(self, dur, year, layers, prev_year=None, year_label=None, beam=True, speed=1.0, pivot=1.0,
+                 plate=None, plate_mode="full", plate_dark=0.35, seed=0):
         self.speed, self.pivot = speed, pivot  # animation clock runs at `speed` after `pivot` seconds
+        self.plate_path, self.plate_mode, self.plate_dark, self.seed = plate, plate_mode, plate_dark, seed
+        self._plate = None
         self.dur = dur
         self.year = year
         self.prev_year = year if prev_year is None else prev_year
         self.year_label = year_label
         self.layers = layers
         self.beam = beam
+
+    def plate_alpha(self, t):
+        if self.plate_mode == "intro":
+            sw = min(8.0, self.dur * 0.38)
+            return 1 - ep(t, sw, sw + 1.2)
+        return 1.0
+
+    def draw_plate(self, ctx, t):
+        if not self.plate_path:
+            return
+        a = self.plate_alpha(t)
+        if a <= 0.002:
+            return
+        if self._plate is None:
+            from .parallax import Plate
+            self._plate = Plate(self.plate_path, over=1.2)
+        u = ease(prog(t, 0, self.dur))
+        sgn = 1 if self.seed % 2 == 0 else -1
+        z = 1.02 + 0.12 * u if self.seed % 3 != 1 else 1.14 - 0.10 * u
+        bgra = self._plate.render(zoom=z, pan=(sgn * (-40 + 80 * u), 10 - 20 * u), dolly=0.10 + 0.06 * u,
+                                  sway=(sgn * 70 * (u - 0.5), 0))
+        from .parallax import to_surface
+        bgra[..., 3] = 255
+        ps = to_surface(bgra)
+        ctx.save()
+        ctx.set_source_surface(ps, 0, 0)
+        ctx.paint_with_alpha(a)
+        # readability: darken overall + stronger on the left where text sits
+        g = cairo.LinearGradient(0, 0, W, 0)
+        d = self.plate_dark
+        g.add_color_stop_rgba(0, 0.03, 0.02, 0.02, min(0.9, d + 0.42) * a)
+        g.add_color_stop_rgba(0.55, 0.03, 0.02, 0.02, d * a)
+        g.add_color_stop_rgba(1, 0.03, 0.02, 0.02, max(0.0, d - 0.15) * a)
+        ctx.set_source(g); ctx.paint()
+        gb = cairo.LinearGradient(0, H * 0.75, 0, H)
+        gb.add_color_stop_rgba(0, 0, 0, 0, 0); gb.add_color_stop_rgba(1, 0, 0, 0, 0.55 * a)
+        ctx.set_source(gb); ctx.paint()
+        ctx.restore()
 
     def warp(self, t):
         return t if t <= self.pivot else self.pivot + (t - self.pivot) * self.speed
@@ -128,6 +169,7 @@ class Scene:
         ctx.set_source_surface(th.bg); ctx.paint()
         if self.beam:
             ctx.set_source_surface(th.beam); ctx.paint_with_alpha(0.7 + 0.3 * math.sin(t * 0.5))
+        self.draw_plate(ctx, t_real)
         main = [l for l in self.layers if not getattr(l, "overlay", False)]
         over = [l for l in self.layers if getattr(l, "overlay", False)]
         for l in main:
