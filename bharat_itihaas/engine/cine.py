@@ -164,11 +164,23 @@ class LeftShade:
 class Note:
     overlay = True
 
-    def __init__(self, s="Map approximate hai", x=112, y=975, t0=1.0):
+    def __init__(self, s="Map approximate hai", x=1840, y=34, t0=1.0):
         self.s, self.x, self.y, self.t0 = s, x, y, t0
 
     def draw(self, ctx, t, glow):
-        txt(self.s, BODY_FONT, 22, CREAM, 400).draw(ctx, self.x, self.y, ep(t, self.t0, self.t0 + 1) * 0.55)
+        txt(self.s, BODY_FONT, 22, CREAM, 400).draw(ctx, self.x, self.y, ep(t, self.t0, self.t0 + 1) * 0.6, anchor="r")
+
+
+def head_wrap(heading, size, width):
+    """Wrap a heading, preferring to break before a '(' date part."""
+    lines = wrap(heading, HEAD_FONT, size, 700, width)
+    if len(lines) > 1 and " (" in heading:
+        a, b = heading.split(" (", 1)
+        b = "(" + b
+        la, lb = wrap(a, HEAD_FONT, size, 700, width), wrap(b, HEAD_FONT, size, 700, width)
+        if len(la) + len(lb) <= len(lines):
+            return la + lb
+    return lines
 
 
 class TextBlock:
@@ -184,9 +196,14 @@ class TextBlock:
         self.x, self.width, self.align, self.bullets = x, width, align, bullets
         self.head_size, self.body_size = head_size, body_size
         bw = width - (40 if bullets else 0)
-        self.head = wrap(heading, HEAD_FONT, head_size, 700, width) if heading else []
         self.items = [wrap(s, BODY_FONT, body_size, 400, bw) for s in items]
-        cap = max_lines - len(self.head)
+        # heading: try 72px, step down (never below 60) until every item fits on a page
+        for hs in (head_size, 66, 60):
+            self.head = head_wrap(heading, hs, width) if heading else []
+            cap = max_lines - len(self.head)
+            if cap >= 1 and all(len(it) <= cap for it in self.items):
+                break
+        self.head_size = head_size = hs
         assert cap >= 1, f"heading too long: {heading}"
         pages, cur, n = [], [], 0
         for i, it in enumerate(self.items):
@@ -453,7 +470,7 @@ def region(poly_lonlat, smooth=0.8):
     from shapely.geometry import Polygon
     g = Polygon(poly_lonlat)
     if smooth:
-        g = g.buffer(smooth).buffer(-smooth * 1.3)
+        g = g.buffer(smooth, quad_segs=16).buffer(-2 * smooth, quad_segs=16).buffer(smooth, quad_segs=16)
     return g.intersection(geo()["land"])
 
 
