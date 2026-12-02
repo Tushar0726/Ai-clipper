@@ -74,6 +74,10 @@ if __name__ == "__main__":
     idx = list(range(n))
     if "--scenes" in sys.argv:
         idx = [int(x) - 1 for x in sys.argv[sys.argv.index("--scenes") + 1].split(",")]
+    # resume: skip scenes already rendered (pass --force to re-render)
+    if "--force" not in sys.argv and "--scenes" not in sys.argv:
+        idx = [i for i in idx if not os.path.exists(os.path.join(ROOT, "out", part, f"s{i + 1:02d}.mp4"))]
+        print("to render:", [i + 1 for i in idx], flush=True)
     # longest first for better load balance
     durs = {i: m.SCENES[i]()[0] for i in idx}
     idx.sort(key=lambda i: -durs[i])
