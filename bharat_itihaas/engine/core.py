@@ -111,8 +111,44 @@ def font(name, size, wght=None):
     return _font_cache[key]
 
 
+_cmaps = {}
+
+
+def has_glyph(name, ch):
+    if name not in _cmaps:
+        from fontTools.ttLib import TTFont
+        _cmaps[name] = set(TTFont(os.path.join(FONTS, name + ".ttf")).getBestCmap().keys())
+    return ord(ch) in _cmaps[name] or ch in " \n"
+
+
+def _fallback(size, wght):
+    path = "/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if (wght or 400) >= 600 else "")
+    key = ("__dv", size, path)
+    if key not in _font_cache:
+        _font_cache[key] = ImageFont.truetype(path, size)
+    return _font_cache[key]
+
+
+def runs(s, fname, size, wght):
+    """Split s into (text, font) runs, using DejaVu for glyphs the primary font lacks."""
+    prim, fb = font(fname, size, wght), _fallback(size, wght)
+    out = []
+    for ch in s:
+        f = prim if has_glyph(fname, ch) else fb
+        if out and out[-1][1] is f:
+            out[-1][0] += ch
+        else:
+            out.append([ch, f])
+    return out
+
+
+def text_width(s, fname, size, wght=None, tracking=0):
+    w = sum(f.getlength(r) for r, f in runs(s, fname, size, wght))
+    return w + tracking * max(0, len(s) - 1)
+
+
 class Txt:
-    """Pre-rendered text sprite. (x,y) passed to draw() is the left baseline-top of the line box."""
+    """Pre-rendered text sprite. (x,y) passed to draw() is the top-left of the line box."""
 
     def __init__(self, s, fname, size, color, wght=None, tracking=0):
         f = font(fname, size, wght)
@@ -120,21 +156,22 @@ class Txt:
         self.size = size
         self.asc, self.desc = asc, desc
         pad = int(size * 0.35)
+        rs = runs(s, fname, size, wght)
         if tracking:
-            widths = [f.getlength(ch) for ch in s]
-            self.w = sum(widths) + tracking * (len(s) - 1)
+            items = [(ch, fo, fo.getlength(ch)) for r, fo in rs for ch in r]
+            self.w = sum(i[2] for i in items) + tracking * (len(items) - 1)
         else:
-            self.w = f.getlength(s)
+            items = [(r, fo, fo.getlength(r)) for r, fo in rs]
+            self.w = sum(i[2] for i in items)
         self.h = asc + desc
         img = Image.new("L", (int(self.w) + 2 * pad + 2, self.h + 2 * pad), 0)
         d = ImageDraw.Draw(img)
-        if tracking:
-            x = pad
-            for ch, cw in zip(s, widths):
-                d.text((x, pad), ch, font=f, fill=255)
-                x += cw + tracking
-        else:
-            d.text((pad, pad), s, font=f, fill=255)
+        x = pad
+        for r, fo, cw in items:
+            # align fallback glyph baselines with the primary font
+            dy = asc - fo.getmetrics()[0]
+            d.text((x, pad + dy), r, font=fo, fill=255)
+            x += cw + tracking
         m = np.array(img)
         rgba = np.zeros(m.shape + (4,), np.uint8)
         c = hexc(color) if isinstance(color, str) else color
@@ -169,11 +206,10 @@ def txt(s, fname, size, color, wght=None, tracking=0):
 
 
 def wrap(s, fname, size, wght, max_w):
-    f = font(fname, size, wght)
     words, lines, cur = s.split(), [], ""
     for wd in words:
         t = (cur + " " + wd).strip()
-        if f.getlength(t) <= max_w or not cur:
+        if text_width(t, fname, size, wght) <= max_w or not cur:
             cur = t
         else:
             lines.append(cur)
