@@ -239,23 +239,23 @@ MAURYA = [(62, 31), (64.5, 34.5), (69, 35.8), (73.5, 35.5), (76.5, 33.6), (79.5,
 def s11():
     d = 40
     m = MapLayer(cam((0, 1.05, 79, 21.5), (d, 1.12, 80.5, 23.5)),
-                 cities=[city("Pataliputra", 85.14, 25.61, 2.0, big=True, dx=18, dy=6)],
+                 cities=[city("Pataliputra", 85.14, 25.61, 1.8, big=True, dx=18, dy=6)],
                  regions=[dict(geom=region(MAURYA, 1.2), origin=(85.14, 25.61), t0=3.0, t1=12.0, color=GOLD_HI,
                                alpha=0.30)])
     return d, -321, [m, LeftShade(0.4),
                      map_text(["Chandragupta Maurya + Chanakya (Arthashastra)", "Yunani doot Megasthenes ne 'Indica' likhi"],
-                              d, heading="Maurya Samrajya (~321 BCE)", times=[8.0, 18.0]), Note()], None
+                              d, heading="Maurya Samrajya (~321 BCE)", times=[8.4, 14.5], start=4.4), Note()], None
 
 
 # ------------------------------------------------------------------ S12
 def s12():
     d = 45
     lc = Icon(xform(ic.lion_capital(), 1480, 520, 400), 2.0, 12.0, color=GOLD_HI, width=3.0)
-    tk = 9.0
+    tk = 6.2
     return d, -268, [lc, Fn(ic.red_flash(tk, strength=0.5), overlay=True),
                      side_text(["Kalinga yuddh (~261 BCE) ke khoon-kharabe ke baad yuddh chhoda",
                                 "Dhamma: ahimsa, sahishnuta", "Sarnath ka Singh Stambh = aaj ka Rashtriya Chinh"], d,
-                               heading="Samrat Ashoka (~268–232 BCE)", times=[tk, 20.0, 30.0], width=880)], None
+                               heading="Samrat Ashoka (~268–232 BCE)", times=[tk, 13.0, 17.7], width=880)], None
 
 
 # ------------------------------------------------------------------ S13
@@ -268,36 +268,36 @@ def s13():
         if t_out:
             r["t_out"] = t_out
         R.append(r)
-    rg([(76.5, 28), (81, 28.5), (86.5, 26.5), (87, 24), (82, 23), (77, 23.5)], (83, 25.5), 1.5, 5.0, GOLD_HI, "SHUNGA",
+    rg([(76.5, 28), (81, 28.5), (86.5, 26.5), (87, 24), (82, 23), (77, 23.5)], (83, 25.5), 2.6, 5.2, GOLD_HI, "SHUNGA",
        (82.5, 25.4))
-    rg([(72.8, 21), (77, 22), (81.5, 19.5), (82, 16), (77.5, 14.5), (73.6, 16.5)], (77, 18.5), 3.5, 7.0, TEALC,
+    rg([(72.8, 21), (77, 22), (81.5, 19.5), (82, 16), (77.5, 14.5), (73.6, 16.5)], (77, 18.5), 3.4, 6.0, TEALC,
        "SATAVAHANA", (77.2, 18.3))
-    rg([(67, 32), (70, 35.5), (74.5, 34.5), (75, 31), (72, 29), (68, 29.5)], (71, 32), 5.5, 8.5, CREAMC, "INDO-GREEK",
-       (71.3, 32.0), t_out=12.0)
+    rg([(67, 32), (70, 35.5), (74.5, 34.5), (75, 31), (72, 29), (68, 29.5)], (71, 32), 4.2, 6.0, CREAMC, "INDO-GREEK",
+       (71.3, 32.0), t_out=6.4)
     rg([(64, 33), (67, 37), (73, 37), (78, 33), (81, 28.5), (83, 26), (79, 25.5), (75, 27), (70, 27.5), (65, 29.5)],
-       (71, 32), 13.0, 17.0, REDC, "KUSHAN", (72.5, 31.0))
-    rg([(75.2, 12.6), (76.8, 12.4), (77.2, 9.2), (76.2, 8.6)], (76.2, 10.6), 22.0, 24.0, TEALC, "CHERA", (76.0, 11.2),
+       (71, 32), 6.6, 9.5, REDC, "KUSHAN", (72.5, 31.0))
+    rg([(75.2, 12.6), (76.8, 12.4), (77.2, 9.2), (76.2, 8.6)], (76.2, 10.6), 11.8, 13.4, TEALC, "CHERA", (76.0, 11.2),
        sm=0.2, alpha=0.4)
-    rg([(78.6, 13.2), (80.3, 13.2), (80.0, 10.2), (78.6, 10.4)], (79.4, 11.6), 23.0, 25.0, GOLD_HI, "CHOLA",
+    rg([(78.6, 13.2), (80.3, 13.2), (80.0, 10.2), (78.6, 10.4)], (79.4, 11.6), 12.4, 14.0, GOLD_HI, "CHOLA",
        (79.4, 11.9), sm=0.2, alpha=0.4)
-    rg([(77.4, 10.2), (79.4, 10.2), (79.0, 8.2), (77.6, 8.2)], (78.3, 9.3), 24.0, 26.0, REDC, "PANDYA", (78.4, 9.1),
+    rg([(77.4, 10.2), (79.4, 10.2), (79.0, 8.2), (77.6, 8.2)], (78.3, 9.3), 13.0, 14.6, REDC, "PANDYA", (78.4, 9.1),
        sm=0.2, alpha=0.4)
-    m = MapLayer(cam((0, 1.0, 79, 21.5), (20.0, 1.0, 79, 21.5), (24.0, 1.15, 79.5, 19.5)), regions=R,
-                 cities=[city("Mathura", 77.67, 27.49, 13.5, size=5, font=22, dx=-14, anchor="r", dy=-30),
-                         city("Gandhara", 71.5, 34.0, 13.8, size=5, font=22, dy=-40)])
+    m = MapLayer(cam((0, 1.0, 79, 21.5), (10.0, 1.0, 79, 21.5), (13.5, 1.15, 79.5, 19.5)), regions=R,
+                 cities=[city("Mathura", 77.67, 27.49, 7.0, size=5, font=22, dx=-14, anchor="r", dy=-30),
+                         city("Gandhara", 71.5, 34.0, 7.3, size=5, font=22, dy=-40)])
     return d, -185, [m, LeftShade(0.4),
                      map_text(["Maurya ke baad: Shunga, Satavahana, Indo-Greek, Kushan",
                                "Kanishka: Gandhara aur Mathura kala", "Dakshin: Sangam yug — Chera, Chola, Pandya"], d,
-                              times=[1.5, 12.5, 21.5]), Note()], "~185 BCE"
+                              times=[1.0, 6.8, 11.4]), Note()], "~185 BCE"
 
 
 # ------------------------------------------------------------------ S14
 def s14():
     d = 45
-    return d, 320, [ic.ZeroDigits(1450, 420, 2.0, 30.0, r=170),
+    return d, 320, [ic.ZeroDigits(1450, 420, 17.5, 20.5, r=170),
                     side_text(["Samudragupta, Chandragupta II (Vikramaditya)", "Kalidasa ka sahitya, Ajanta ki chitrakari",
                                "Aryabhata (499 CE) aur shunya + dashamlav pranali ka vikas"], d,
-                              heading="Gupta Samrajya (~320–550 CE): 'Swarn Yug'", times=[6.0, 15.0, 29.0], width=880)], None
+                              heading="Gupta Samrajya (~320–550 CE): 'Swarn Yug'", times=[9.0, 13.9, 17.2], width=880)], None
 
 
 # ------------------------------------------------------------------ S15
@@ -306,7 +306,7 @@ def s15():
     return d, 450, [ic.BrickBuilding(1450, 780, 600, 15, 1.0, 9.0),
                     side_text(["Duniya ke sabse purane awasiya vishwavidyalayon mein se ek",
                                "Door-door ke deshon se vidyarthi aate the"], d, heading="Nalanda Mahavihara",
-                              times=[4.0, 12.0], width=820)], "~5th sadi CE"
+                              times=[2.5, 6.4], width=820)], "~5th sadi CE"
 
 
 # ------------------------------------------------------------------ S16
@@ -315,20 +315,20 @@ def s16():
     harsha = region([(74, 31), (78, 31.5), (84, 28), (88.5, 26.5), (88, 23.5), (83, 23.5), (78, 24), (74.5, 26.5)], 0.8)
     pallava = region([(77.5, 14.5), (80.3, 15.5), (80.3, 10.5), (78.5, 10.8)], 0.4)
     chalukya = region([(73.2, 18.5), (77.5, 19.5), (80.5, 17), (79, 14.5), (74.5, 14.2), (73.6, 16)], 0.6)
-    m = MapLayer(cam((0, 1.0, 79, 21.5), (12, 1.0, 79, 21.5), (16, 1.1, 79, 19)),
-                 cities=[city("Kannauj", 79.92, 27.05, 2.0, big=True, anchor="r", dx=-18, dy=4),
-                         city("Mahabalipuram", 80.19, 12.62, 19.5, dx=16, dy=-8),
-                         city("Badami", 75.68, 15.92, 21.5, anchor="r", dx=-16, dy=-30)],
-                 regions=[dict(geom=harsha, origin=(79.92, 27.05), t0=2.5, t1=8.0, color=GOLD_HI, label="HARSHA",
+    m = MapLayer(cam((0, 1.0, 79, 21.5), (9.5, 1.0, 79, 21.5), (12.5, 1.1, 79, 19)),
+                 cities=[city("Kannauj", 79.92, 27.05, 1.5, big=True, anchor="r", dx=-18, dy=4),
+                         city("Mahabalipuram", 80.19, 12.62, 11.3, dx=16, dy=-8),
+                         city("Badami", 75.68, 15.92, 14.3, anchor="r", dx=-16, dy=-30)],
+                 regions=[dict(geom=harsha, origin=(79.92, 27.05), t0=2.0, t1=7.0, color=GOLD_HI, label="HARSHA",
                                label_at=(83.6, 25.2), label_size=28),
-                          dict(geom=pallava, origin=(79.7, 12.8), t0=19.0, t1=22.0, color=TEALC, label="PALLAVA",
+                          dict(geom=pallava, origin=(79.7, 12.8), t0=10.8, t1=13.5, color=TEALC, label="PALLAVA",
                                label_at=(78.7, 14.3), label_size=24),
-                          dict(geom=chalukya, origin=(75.68, 15.92), t0=21.0, t1=24.0, color=REDC, label="CHALUKYA",
+                          dict(geom=chalukya, origin=(75.68, 15.92), t0=13.3, t1=15.8, color=REDC, label="CHALUKYA",
                                label_at=(77.6, 18.0), label_size=24)])
     return d, 606, [m, LeftShade(0.4),
                     map_text(["Harshavardhana (606–647 CE), rajdhani Kannauj", "Chini yatri Hiuen Tsang aaya",
                               "Dakshin: Pallava (Mahabalipuram) aur Chalukya (Pulakeshin II)"], d,
-                             times=[2.0, 10.0, 19.0]), Note()], None
+                             times=[1.0, 7.7, 10.8]), Note()], None
 
 
 # ------------------------------------------------------------------ S17
@@ -337,7 +337,7 @@ def s17():
     ev = [(-3300, "3300 BCE", "Sindhu Ghati"), (-1500, "1500 BCE", "Vedic Kaal"), (-600, "600 BCE", "Mahajanapada"),
           (-321, "321 BCE", "Maurya"), (320, "320 CE", "Gupta"), (606, "606 CE", "Harsha")]
     tl = Timeline(ev, t0=1.0, t1=18.0, y=520, x0=180, x1=1740, y_range=(-3400, 700), dur=d,
-                  footer="Aage: Madhyakaleen Bharat", footer_t=23.0)
+                  footer="Aage: Madhyakaleen Bharat", footer_t=21.5, times=[3.1, 5.5, 7.9, 10.6, 13.5, 16.1])
     return d, 606, [tl], None
 
 
@@ -346,7 +346,7 @@ SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16,
 
 # narration-synced scenes play 10% slower (voice is slowed to 0.9x to match); pivot = narration start
 TEMPO = 0.9
-VOICED = {1: 1.5, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0, 8: 1.0, 9: 1.0, 10: 1.0}
+VOICED = {1: 1.5, **{k: 1.0 for k in range(2, 18)}}
 
 
 def build(i, prev_year=None):

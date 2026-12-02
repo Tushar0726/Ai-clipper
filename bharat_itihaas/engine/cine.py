@@ -210,15 +210,21 @@ class TextBlock:
                 break
         self.head_size = head_size = hs
         assert cap >= 1, f"heading too long: {heading}"
-        pages, cur, n = [], [], 0
+        # pages; an item too tall to share the screen with the heading gets its own page without heading
+        pages, heads, cur, n = [], [], [], 0
         for i, it in enumerate(self.items):
-            assert len(it) <= cap, f"item too long for page: {items[i]}"
+            assert len(it) <= max_lines, f"item too long: {items[i]}"
+            if len(it) > cap:
+                if cur:
+                    pages.append(cur); heads.append(True); cur, n = [], 0
+                pages.append([i]); heads.append(False)
+                continue
             if n + len(it) > cap and cur:
-                pages.append(cur); cur, n = [], 0
+                pages.append(cur); heads.append(True); cur, n = [], 0
             cur.append(i); n += len(it)
         if cur:
-            pages.append(cur)
-        self.pages = pages
+            pages.append(cur); heads.append(True)
+        self.pages, self.page_head = pages, heads
         k = len(items)
         if times is None:
             span = (dur - start - 3.0) if len(pages) > 1 else min(dur * 0.55, 3.2 * k)
@@ -233,8 +239,9 @@ class TextBlock:
         lh_h, lh_b = int(head_size * 1.25), int(body_size * 1.45)
         self.lh_h, self.lh_b = lh_h, lh_b
         self.ys = []
-        for p in pages:
-            hgt = len(self.head) * lh_h + (24 if self.head else 0) + sum(len(self.items[i]) * lh_b + 14 for i in p)
+        for p, hd in zip(pages, heads):
+            hh = self.head if hd else []
+            hgt = len(hh) * lh_h + (24 if hh else 0) + sum(len(self.items[i]) * lh_b + 14 for i in p)
             self.ys.append(y if y is not None else int(center_y - hgt / 2))
 
     def _x(self, w, indent=0):
@@ -251,12 +258,17 @@ class TextBlock:
                 continue
             y = self.ys[pi]
             # heading (only fades with the whole block on page 0, otherwise stays)
-            if self.head:
+            if self.head and self.page_head[pi]:
                 ha = ep(t, self.head_t, self.head_t + 1.0)
-                if pi > 0:
+                if pi > 0 and self.page_head[pi - 1]:
                     ha = 1.0 if t >= self.page_start[pi] - 0.5 else 0
+                elif pi > 0:
+                    ha = ep(t, self.page_start[pi] - 0.4, self.page_start[pi] + 0.6)
                 if len(self.pages) > 1 and pi < len(self.pages) - 1:
-                    ha = ha if t < self.page_end[pi] else 0  # next page redraws heading
+                    nxt = self.page_head[pi + 1]
+                    ha = ha if (t < self.page_end[pi] or not nxt) else 0  # next page redraws heading
+                    if not nxt:
+                        ha *= pa
                 for li, line in enumerate(self.head):
                     s = txt(line, HEAD_FONT, self.head_size, SAFFRON, 700)
                     s.draw(ctx, self._x(s.w), y + 24 * (1 - ep(t, self.head_t, self.head_t + 1.0)), ha)
@@ -682,8 +694,10 @@ class Timeline:
     """Horizontal line draws L->R; event dots pop with year + label, alternating above/below."""
 
     def __init__(self, events, t0=0.8, t1=None, y=500, x0=170, x1=1750, y_range=None, dur=35, footer=None,
-                 footer_t=None, finale=None):
+                 footer_t=None, finale=None, times=None, even=False, header=None):
         self.events = events
+        self.times = times
+        self.header = header
         ys = [e[0] for e in events]
         lo, hi = y_range or (min(ys), max(ys))
         pad = (hi - lo) * 0.06 or 1
@@ -694,16 +708,32 @@ class Timeline:
         self.dur, self.footer = dur, footer
         self.footer_t = footer_t or (self.t1 + 1.0)
         self.finale = finale
-        # x positions, nudged apart so labels do not collide
-        xs = [x0 + (e[0] - self.lo) / (self.hi - self.lo) * (x1 - x0) for e in events]
+        # x positions (even=True spaces events evenly, for clustered dates)
+        if even:
+            n = len(events)
+            xs = [x0 + (x1 - x0) * (0.08 + 0.84 * i / max(1, n - 1)) for i in range(n)]
+        else:
+            xs = [x0 + (e[0] - self.lo) / (self.hi - self.lo) * (x1 - x0) for e in events]
         self.xs = xs
 
     def ex_t(self, i):
         f = (self.xs[i] - self.x0) / (self.x1 - self.x0)
         return self.t0 + (self.t1 - self.t0) * f
 
+    def progress(self, t):
+        if not self.times:
+            return ease(prog(t, self.t0, self.t1))
+        fr = [(x - self.x0) / (self.x1 - self.x0) for x in self.xs]
+        ks = [(self.t0, 0.0)] + list(zip(self.times, fr)) + [(max(self.t1, self.times[-1] + 1.5), 1.0)]
+        if t <= ks[0][0]:
+            return 0.0
+        for (ta, fa), (tb, fb) in zip(ks, ks[1:]):
+            if t <= tb:
+                return fa + (fb - fa) * ease(prog(t, ta, tb))
+        return 1.0
+
     def draw(self, ctx, t, glow):
-        p = ease(prog(t, self.t0, self.t1))
+        p = self.progress(t)
         ctx.set_source_rgba(*rgb(SAFFRON), 0.9)
         ctx.set_line_width(5 if glow else 3)
         ctx.move_to(self.x0, self.y); ctx.line_to(self.x0 + (self.x1 - self.x0) * p, self.y); ctx.stroke()
@@ -749,6 +779,9 @@ class Timeline:
                 yy += yr.h + 2
                 for l in lab:
                     l.draw(ctx, xc, yy, a * 0.9, anchor="c"); yy += 38
+        if self.header and not glow:
+            ha = ep(t, 0.4, 1.4)
+            txt(self.header, HEAD_FONT, 64, SAFFRON, 700).draw(ctx, 960, 150 + 20 * (1 - ha), ha, anchor="c")
         if self.footer and not glow:
             fa = ep(t, self.footer_t, self.footer_t + 1.2)
             lines = self.footer if isinstance(self.footer, (list, tuple)) else [self.footer]
@@ -760,6 +793,8 @@ class Timeline:
                 yy += 58
 
     def _reach_time(self, i, t):
+        if self.times:
+            return self.times[i]
         # solve ease(prog(t)) * span >= xs[i]-x0 by bisection over [t0, t1]
         target = (self.xs[i] - self.x0) / (self.x1 - self.x0)
         a, b = self.t0, self.t1
@@ -895,3 +930,16 @@ class Window:
         self.layer.draw(ctx, t - self.a, glow)
         ctx.pop_group_to_source()
         ctx.paint_with_alpha(a)
+
+
+class Watermark:
+    """Huge faint text (e.g. a year) drifting slowly — adds depth to text-only scenes."""
+
+    def __init__(self, s, x=1450, y=330, size=300, t0=0.3, alpha=0.08):
+        self.s, self.x, self.y, self.size, self.t0, self.alpha = s, x, y, size, t0, alpha
+
+    def draw(self, ctx, t, glow):
+        if glow:
+            return
+        a = ep(t, self.t0, self.t0 + 2.0) * self.alpha
+        txt(self.s, HEAD_FONT, self.size, SAFFRON, 800).draw(ctx, self.x - 6 * t, self.y, a, anchor="c")

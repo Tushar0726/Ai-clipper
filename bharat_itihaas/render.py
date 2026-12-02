@@ -23,7 +23,7 @@ def mod(part):
 
 def prev_years(m):
     ys = m.years()
-    return [ys[0]] + ys[:-1]
+    return [getattr(m, "PREV_PART_LAST_YEAR", ys[0])] + ys[:-1]
 
 
 def render_scene(args):
