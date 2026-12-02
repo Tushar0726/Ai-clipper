@@ -59,7 +59,7 @@ CUTS = {
     ],
 }
 LEAD = {1: 1.5}
-DEFAULT_LEAD = 1.3
+DEFAULT_LEAD = 1.1
 LEAD_BY_PART = {"hook": {1: 0.5},
                 "part1": {1: 1.5, **{k: 1.0 for k in range(2, 18)}},
                 "part2": {k: 1.0 for k in range(1, 6)},
@@ -162,7 +162,7 @@ def scene_voice(part, sc):
     return tighten(np.concatenate(parts))
 
 
-TAIL = 2.8        # seconds of breathing room after narration
+TAIL = 2.1        # seconds of breathing room after narration
 MIN_DUR = 9.0
 TITLE_MIN = 12.0
 
