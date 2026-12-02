@@ -322,7 +322,7 @@ PREV_PART_LAST_YEAR = 606
 
 # scenes with narration placed (pivot = narration start); filled as voice arrives
 TEMPO = 0.9
-VOICED = {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+VOICED = {k: 1.0 for k in range(1, 6)}
 
 
 def build(i, prev_year=None):
