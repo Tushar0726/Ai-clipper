@@ -9,8 +9,11 @@ from diffusers import DiffusionPipeline, LCMScheduler
 torch.set_num_threads(4)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out", "ukiyo")
-STYLE = ("ukiyo-e japanese woodblock print, hokusai style, bold black ink outlines, flat colors, prussian blue, vermilion red, "
+STYLE_UKIYO = ("ukiyo-e japanese woodblock print, hokusai style, bold black ink outlines, flat colors, prussian blue, vermilion red, "
          "ochre, aged washi paper texture, stylized clouds, highly detailed, masterpiece")
+STYLE_CINE = ("epic cinematic digital painting, movie poster, dramatic rim lighting, volumetric light, golden hour, "
+              "highly detailed, sharp focus, artstation, concept art, rich colors")
+STYLE = STYLE_CINE if os.environ.get("IMG_STYLE") == "cine" else STYLE_UKIYO
 NEG = ("photo, photorealistic, 3d render, blurry, text, watermark, signature, deformed, extra limbs, modern clothes, "
        "japanese pagoda, mount fuji, samurai, kimono, japanese architecture, chinese architecture")
 
