@@ -15,7 +15,7 @@ clip, sc, mfile, off, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], float(sy
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip],
                            capture_output=True, text=True).stdout)
 voice = np.zeros(int(dur * SR))
-for s_, f, a, b in CUTS["part1"]:
+for s_, f, a, b, *_ in CUTS["part1"]:
     if s_ == sc:
         v = load(os.path.join(VO, f), a, b)
         place(voice, v / (np.max(np.abs(v)) + 1e-9) * 0.9, LEAD.get(sc, 1.0))

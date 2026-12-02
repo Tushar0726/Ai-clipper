@@ -52,7 +52,7 @@ def centered_lines(lines, x, y, t0, size=40, width=700, color=CREAM, wght=400, g
 # ------------------------------------------------------------------ S1
 def s1():
     return 25, -3000, [Border(0.3, 9.5),
-                       Shift(Title("BHARAT KA ITIHAAS", "Part 1: Pracheen Bharat — Pashaan Yug se Harsha tak", label="PART 1",
+                       Shift(Title("BHARAT KA ITIHAAS", "Adhyay 1: Pracheen Bharat — Pashaan Yug se Harsha tak", label="ADHYAY 1",
                              y=390, size=96, dur=25), 10.3)], None
 
 
@@ -337,7 +337,7 @@ def s17():
     ev = [(-3300, "3300 BCE", "Sindhu Ghati"), (-1500, "1500 BCE", "Vedic Kaal"), (-600, "600 BCE", "Mahajanapada"),
           (-321, "321 BCE", "Maurya"), (320, "320 CE", "Gupta"), (606, "606 CE", "Harsha")]
     tl = Timeline(ev, t0=1.0, t1=18.0, y=520, x0=180, x1=1740, y_range=(-3400, 700), dur=d,
-                  footer="Agle part mein: Madhyakaleen Bharat", footer_t=23.0)
+                  footer="Aage: Madhyakaleen Bharat", footer_t=23.0)
     return d, 606, [tl], None
 
 

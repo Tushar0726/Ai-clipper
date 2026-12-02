@@ -35,7 +35,7 @@ for f in range(n):
 vw.close()
 dur = t1 - t0
 voice = np.zeros(int(dur * SR) + SR)
-for s_, f, a, b in CUTS[part]:
+for s_, f, a, b, *_ in CUTS[part]:
     if s_ == sc:
         v = load(os.path.join(VO, f), a, b)
         v = v / (np.max(np.abs(v)) + 1e-9) * 0.9
