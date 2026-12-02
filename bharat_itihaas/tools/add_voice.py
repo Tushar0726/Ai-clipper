@@ -17,6 +17,7 @@ VO = os.path.join(ROOT, "assets", "voiceover")
 
 # (scene number, source file, start s, end s) — spoken "Scene N, title" headers are excluded.
 CUTS = {
+    "hook": [(1, "el_02.mp3", 1.30, 20.69)],
     "part1": [
         (1, "el_01.mp3", 1.68, 15.05), (1, "el_01.mp3", 15.90, 19.30, 0.35), (2, "el_01.mp3", 22.22, 42.30), (3, "el_01.mp3", 45.12, 68.90),
         (4, "el_01.mp3", 71.40, 89.30), (5, "el_01.mp3", 91.70, 109.42), (6, "el_01.mp3", 111.90, 129.10),
@@ -25,10 +26,12 @@ CUTS = {
     ],
 }
 LEAD = {1: 1.5}
+LEAD_BY_PART = {"hook": {1: 0.5}}
 
 MUSIC_DIR = os.path.join(ROOT, "assets", "music")
 # scene ranges (1-based, inclusive) -> (track, start offset in track)
 MUSIC = {
+    "hook": [((1, 1), "Curse_of_the_Scarab", 20)],
     "part1": [((1, 1), "Heroic_Age", 0), ((2, 4), "Dhaka", 0), ((5, 6), "Curse_of_the_Scarab", 20),
               ((7, 9), "Meditation_Impromptu_02", 0), ((10, 11), "Heroic_Age", 0), ((12, 12), "Lightless_Dawn", 0),
               ((13, 16), "Teller_of_the_Tales", 0), ((17, 17), "Heroic_Age", 30)],
@@ -94,7 +97,7 @@ if __name__ == "__main__":
         gap = cut[4] if len(cut) > 4 else None
         v = load(os.path.join(VO, f), a, b)
         v = v / (np.max(np.abs(v)) + 1e-9) * 0.9
-        at = cursor[sc] + gap if (gap is not None and sc in cursor) else starts[sc - 1] + LEAD.get(sc, 1.0)
+        at = cursor[sc] + gap if (gap is not None and sc in cursor) else starts[sc - 1] + LEAD_BY_PART.get(part, LEAD).get(sc, 1.0)
         assert at + len(v) / SR <= starts[sc - 1] + durs[sc - 1] - 0.4, f"scene {sc} narration too long"
         place(voice, v, at)
         cursor[sc] = at + len(v) / SR
@@ -102,5 +105,5 @@ if __name__ == "__main__":
     music = music_bed(part, starts, durs, total)
     voice = voice[: len(music)]
     out = os.path.join(ROOT, "out", f"{part}_voice.mp4")
-    mix_and_mux(os.path.join(ROOT, "out", f"{part}.mp4"), out, total, voice, music, music_db=-21, voice_db=-1)
+    mix_and_mux(os.path.join(ROOT, "out", f"{part}.mp4"), out, total, voice, music, music_db=-16, voice_db=-1, duck_depth=0.82)
     print(out)

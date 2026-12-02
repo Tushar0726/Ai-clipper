@@ -872,3 +872,26 @@ class Shift:
 
     def draw(self, ctx, t, glow):
         self.layer.draw(ctx, t - self.dt, glow)
+
+
+class Window:
+    """Show `layer` only during [a, b] (local time t-a), with a quick zoom-in/fade transition at both ends."""
+
+    def __init__(self, layer, a, b, zoom_from=1.18, zoom_to=1.0, cx=960, cy=520, fade=0.35, drift=0.04):
+        self.layer, self.a, self.b = layer, a, b
+        self.z0, self.z1, self.cx, self.cy, self.fade, self.drift = zoom_from, zoom_to, cx, cy, fade, drift
+        self.overlay = getattr(layer, "overlay", False)
+
+    def draw(self, ctx, t, glow):
+        if t < self.a or t > self.b:
+            return
+        a = min(ep(t, self.a, self.a + self.fade), 1 - ep(t, self.b - self.fade, self.b))
+        if a <= 0:
+            return
+        z = self.z0 + (self.z1 - self.z0) * ease_out(prog(t, self.a, self.a + 0.8))
+        z *= 1 + self.drift * prog(t, self.a, self.b)
+        ctx.push_group()
+        ctx.translate(self.cx, self.cy); ctx.scale(z, z); ctx.translate(-self.cx, -self.cy)
+        self.layer.draw(ctx, t - self.a, glow)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(a)

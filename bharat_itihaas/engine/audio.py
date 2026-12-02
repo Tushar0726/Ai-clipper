@@ -208,10 +208,10 @@ def write_wav(path, x):
         w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 
-def mix_and_mux(video_path, out_path, duration, voice_track, music_track, music_db=-17, voice_db=-2):
+def mix_and_mux(video_path, out_path, duration, voice_track, music_track, music_db=-17, voice_db=-2, duck_depth=0.6):
     m = music_track * 10 ** (music_db / 20)
     v = voice_track * 10 ** (voice_db / 20)
-    m = duck(m, v)
+    m = duck(m, v, depth=duck_depth)
     mix = m + v
     with tempfile.TemporaryDirectory() as d:
         wav = os.path.join(d, "mix.wav")
