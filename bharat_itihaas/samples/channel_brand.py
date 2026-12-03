@@ -92,7 +92,7 @@ def banner():
     gold_text(img, (W / 2, 668), "TY CHRONICLES", F("Cinzel.ttf", 170, 900), depth=9, glow=34)
     d = ImageDraw.Draw(img)
     d.line((W / 2 - 520, 770, W / 2 + 520, 770), fill=(232, 170, 60), width=4)
-    d.text((W / 2, 828), "Itihaas ki asli kahaniyan  •  Hinglish mein", font=F("Montserrat.ttf", 54, 600),
+    d.text((W / 2, 828), "Real Stories From History  •  India & The World", font=F("Montserrat.ttf", 54, 600),
            fill=(245, 235, 215), anchor="mm")
     img.convert("RGB").save(os.path.join(OUT, "TY_Chronicles_banner_2560x1440.jpg"), quality=93)
 
