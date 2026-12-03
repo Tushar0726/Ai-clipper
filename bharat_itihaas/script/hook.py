@@ -57,3 +57,7 @@ def build(i, prev_year=None):
 
 def years():
     return [-3000]
+
+
+def scene_dur(i):
+    return SCENES[i]()[0]
