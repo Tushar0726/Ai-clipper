@@ -76,11 +76,11 @@ def banner():
     W, H = 2560, 1440
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     # three-image blend across the width
-    srcs = ["part1_s03", "part2_s14", "part4_s14"]
+    srcs = ["w_pyramids", "w_colosseum", "w_war"]
     acc = np.zeros((H, W, 3), np.float32); wsum = np.zeros((H, W, 1), np.float32)
     xs = np.arange(W, dtype=np.float32) / W
     for p, cx in zip(srcs, (0.15, 0.5, 0.85)):
-        a = np.asarray(bg_photo(os.path.join(PL, p + ".png"), W, H, 0.45).convert("RGB"), np.float32)
+        a = np.asarray(bg_photo(os.path.join(ROOT, "out", "ukiyo", p + ".png"), W, H, 0.45).convert("RGB"), np.float32)
         wgt = np.exp(-((xs - cx) / 0.2) ** 2)[None, :, None]
         acc += a * wgt; wsum += wgt
     img = Image.fromarray((acc / wsum).astype(np.uint8)).convert("RGBA")
@@ -92,7 +92,7 @@ def banner():
     gold_text(img, (W / 2, 668), "TY CHRONICLES", F("Cinzel.ttf", 170, 900), depth=9, glow=34)
     d = ImageDraw.Draw(img)
     d.line((W / 2 - 520, 770, W / 2 + 520, 770), fill=(232, 170, 60), width=4)
-    d.text((W / 2, 828), "Real Stories From History  •  India & The World", font=F("Montserrat.ttf", 54, 600),
+    d.text((W / 2, 828), "Real Stories From History  •  Wars  •  Empires  •  Mysteries", font=F("Montserrat.ttf", 54, 600),
            fill=(245, 235, 215), anchor="mm")
     img.convert("RGB").save(os.path.join(OUT, "TY_Chronicles_banner_2560x1440.jpg"), quality=93)
 
