@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      code,
+      pre,
+      .monospace {
+        font-family: "JetBrains Mono", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+    >
+      
+      <audio
+        id="a-roll-audio"
+        src="line.wav"
+        data-start="1.5"
+        data-duration="6.74"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+
+      <div id="bg" class="clip" data-start="0" data-duration="10" data-track-index="0"
+           style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#3a2410 0%,#120a05 60%,#050302 100%)"></div>
+      <div id="card" class="clip" data-start="0" data-duration="10" data-track-index="1"
+           style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3e9d2;font-family:Georgia,serif">
+        <div id="kicker" style="font-size:34px;letter-spacing:14px;color:#e8a33d">A HISTORY DOCUMENTARY</div>
+        <div id="title" style="font-size:150px;font-weight:700;margin:24px 0;text-shadow:0 0 40px rgba(232,163,61,.45)">The Studio Test</div>
+        <div id="rule" style="width:620px;height:3px;background:#e8a33d"></div>
+        <div id="sub" style="font-size:40px;margin-top:28px;opacity:.85">Every empire begins with a single story</div>
+      </div>
+      <!--
+        Add your clips here. Example:
+        <div id="title" class="clip" data-start="0" data-duration="5" data-track-index="1"
+             style="font-size: 64px; color: #fff; padding: 40px">
+          Hello World
+        </div>
+      -->
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#kicker", { opacity: 0, y: -30, duration: 1 }, 0.2)
+        .from("#title", { opacity: 0, scale: 1.15, letterSpacing: "30px", duration: 1.6, ease: "power3.out" }, 0.4)
+        .from("#rule", { scaleX: 0, duration: 1.2, ease: "power2.inOut" }, 1.2)
+        .from("#sub", { opacity: 0, y: 30, duration: 1 }, 1.8)
+        .to("#card", { opacity: 0, duration: 0.8 }, 9.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

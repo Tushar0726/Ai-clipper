@@ -1,0 +1,90 @@
+{
+ "language": "en",
+ "words": [
+  {
+   "text": "Welcome",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "to",
+   "start": 0.32,
+   "end": 0.58
+  },
+  {
+   "text": "the",
+   "start": 0.58,
+   "end": 0.7
+  },
+  {
+   "text": "studio.",
+   "start": 0.7,
+   "end": 1.22
+  },
+  {
+   "text": "Every",
+   "start": 1.76,
+   "end": 2.02
+  },
+  {
+   "text": "empire",
+   "start": 2.02,
+   "end": 2.46
+  },
+  {
+   "text": "begins",
+   "start": 2.46,
+   "end": 2.92
+  },
+  {
+   "text": "with",
+   "start": 2.92,
+   "end": 3.18
+  },
+  {
+   "text": "a",
+   "start": 3.18,
+   "end": 3.3
+  },
+  {
+   "text": "single",
+   "start": 3.3,
+   "end": 3.58
+  },
+  {
+   "text": "story",
+   "start": 3.58,
+   "end": 4.08
+  },
+  {
+   "text": "and",
+   "start": 4.08,
+   "end": 4.64
+  },
+  {
+   "text": "this",
+   "start": 4.64,
+   "end": 4.9
+  },
+  {
+   "text": "is",
+   "start": 4.9,
+   "end": 5.34
+  },
+  {
+   "text": "where",
+   "start": 5.34,
+   "end": 5.54
+  },
+  {
+   "text": "ours",
+   "start": 5.54,
+   "end": 5.92
+  },
+  {
+   "text": "begins.",
+   "start": 5.92,
+   "end": 6.32
+  }
+ ]
+}

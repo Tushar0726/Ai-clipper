@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "historyId": "837c93ae-404c-435b-bd6b-fa7ed8bd9466",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "def4ccac14f790ba95e3b34ecb75524c56270906cb5e9b9dae3a6febe332227d",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/de/def4ccac14f790ba95e3b34ecb75524c56270906cb5e9b9dae3a6febe332227d"
+    },
+    "line.wav": {
+      "hash": "6f40dceee68c27c120893182c9b98f884785797553b65fb0e3ba0525a083bd30",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/6f/6f40dceee68c27c120893182c9b98f884785797553b65fb0e3ba0525a083bd30"
+    },
+    "meta.json": {
+      "hash": "b55b609e807c9c4cec2bd638f6540250d94719f66aca0c4b1d0a83d3d7834278",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/b5/b55b609e807c9c4cec2bd638f6540250d94719f66aca0c4b1d0a83d3d7834278"
+    },
+    "package.json": {
+      "hash": "70762816a8cf8a71139c505a2e9339423e8683e75c00ac9ad2f0424d905c05b2",
+      "content": "/root/.cache/hyperframes/history/837c93ae-404c-435b-bd6b-fa7ed8bd9466/blobs/70/70762816a8cf8a71139c505a2e9339423e8683e75c00ac9ad2f0424d905c05b2"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "6aae845f-e831-46a2-8bb0-f102a5d979f2",
+      "completedAt": 1796266568118,
+      "output": "/home/user/Ai-clipper/studio/test/studio_test.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
