@@ -89,10 +89,10 @@ def banner():
     bd = ImageDraw.Draw(band)
     bd.rectangle((0, 520, W, 920), fill=(5, 3, 2, 150))
     img.alpha_composite(band.filter(ImageFilter.GaussianBlur(40)))
-    gold_text(img, (W / 2, 668), "TY CHRONICLES", F("Cinzel.ttf", 170, 900), depth=9, glow=34)
+    gold_text(img, (W / 2, 668), "TY CHRONICLES", F("Cinzel.ttf", 148, 900), depth=8, glow=30)
     d = ImageDraw.Draw(img)
-    d.line((W / 2 - 520, 770, W / 2 + 520, 770), fill=(232, 170, 60), width=4)
-    d.text((W / 2, 828), "Real Stories From History  •  Wars  •  Empires  •  Mysteries", font=F("Montserrat.ttf", 54, 600),
+    d.line((W / 2 - 460, 765, W / 2 + 460, 765), fill=(232, 170, 60), width=4)
+    d.text((W / 2, 818), "Real Stories From History  •  Wars  •  Empires  •  Mysteries", font=F("Montserrat.ttf", 46, 600),
            fill=(245, 235, 215), anchor="mm")
     img.convert("RGB").save(os.path.join(OUT, "TY_Chronicles_banner_2560x1440.jpg"), quality=93)
 
