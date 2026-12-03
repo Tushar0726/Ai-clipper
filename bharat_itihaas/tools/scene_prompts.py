@@ -4,7 +4,7 @@ P = {
   "panoramic view of ancient india, sacred river at sunrise with ancient stone temples and ghats, misty mountains, epic",
   "prehistoric cave paintings on sandstone rock shelter in central india, red ochre figures of hunters and deer on rock wall, sunlight entering cave",
   "aerial view of ancient indus valley city mohenjo-daro, mud brick houses and straight streets, river indus, bronze age, sunset",
-  "ancient mohenjo-daro great bath, large brick water tank with steps, covered brick drainage channels along a street, bronze age city",
+  "ancient mohenjo-daro great bath seen from above, rectangular sunken tank built of plain burnt mud bricks with brick steps, plain brick walls, no columns, no pillars, no arches, covered brick drains, bronze age indus city",
   "close-up of an ancient indus valley steatite seal carved with a bull and unknown script symbols, museum spotlight, stone texture",
   "ruins of an abandoned ancient brick city in a dry desert, dried riverbed, dust in the air, melancholy evening",
   "vedic sages chanting around a sacred fire in a forest hermitage, ancient india, smoke and golden light, palm leaf manuscripts",

@@ -52,7 +52,7 @@ SCENES = [hook]
 
 def build(i, prev_year=None):
     dur, year, layers, label = SCENES[i]()
-    return Scene(dur, year, layers, prev_year=prev_year, year_label=label)
+    return Scene(dur, year, layers, prev_year=prev_year, year_label=label, start_black=(i == 0))
 
 
 def years():

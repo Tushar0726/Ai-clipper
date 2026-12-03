@@ -21,12 +21,17 @@ pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5")
 pipe.fuse_lora()
 pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
 os.makedirs(OUT, exist_ok=True)
+import ast
+SKIP = ast.literal_eval(open(os.path.join(ROOT, "out", "map_scenes.txt")).read()) if os.path.exists(
+    os.path.join(ROOT, "out", "map_scenes.txt")) else {}
 order = sys.argv[1:] or ["part1", "part2", "part3", "part4"]
 only = os.environ.get("ONLY")  # e.g. "2,3,4,5"
 only = {int(x) for x in only.split(",")} if only else None
 for part in order:
     for i, prompt in enumerate(P[part]):
         if only and (i + 1) not in only:
+            continue
+        if not only and (i + 1) in SKIP.get(part, []):
             continue
         name = f"{part}_s{i + 1:02d}.png"
         path = os.path.join(OUT, name)

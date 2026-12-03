@@ -11,7 +11,7 @@ from .core import surf_array
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "assets", "relief", "india_gray_hr.png")
 CACHE = os.path.join(ROOT, "assets", "relief", "terrain_world.png")
-RAW_BOX = (50.0, 45.0, 110.0, -5.0)   # lon0, lat0(top), lon1, lat1(bottom)
+RAW_BOX = (40.0, 55.0, 125.0, -15.0)   # lon0, lat0(top), lon1, lat1(bottom)
 F = 2.0                               # texture px per world px
 
 _tex = {}

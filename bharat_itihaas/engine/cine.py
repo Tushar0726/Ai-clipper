@@ -109,7 +109,9 @@ def timeline_bar(ctx, year, prev_year, t, label=None):
 # ================================================================== scene
 class Scene:
     def __init__(self, dur, year, layers, prev_year=None, year_label=None, beam=True, speed=1.0, pivot=1.0,
-                 plate=None, plate_mode="full", plate_dark=0.35, seed=0):
+                 plate=None, plate_mode="full", plate_dark=0.35, seed=0, tilt=0.0, caption=None, end_black=False,
+                 start_black=False):
+        self.tilt, self.caption, self.end_black, self.start_black = tilt, caption, end_black, start_black
         self.speed, self.pivot = speed, pivot  # animation clock runs at `speed` after `pivot` seconds
         self.plate_path, self.plate_mode, self.plate_dark, self.seed = plate, plate_mode, plate_dark, seed
         self._plate = None
@@ -161,23 +163,11 @@ class Scene:
     def warp(self, t):
         return t if t <= self.pivot else self.pivot + (t - self.pivot) * self.speed
 
-    def frame(self, t_real):
-        th = Theme.get()
-        t = self.warp(t_real)
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-        ctx = cairo.Context(surf)
-        ctx.set_source_surface(th.bg); ctx.paint()
-        if self.beam:
-            ctx.set_source_surface(th.beam); ctx.paint_with_alpha(0.7 + 0.3 * math.sin(t * 0.5))
-        self.draw_plate(ctx, t_real)
-        main = [l for l in self.layers if not getattr(l, "overlay", False)]
-        over = [l for l in self.layers if getattr(l, "overlay", False)]
-        for l in main:
-            l.draw(ctx, t, False)
+    def _glow(self, ctx, layers, t):
         gs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 4, H // 4)
         g = cairo.Context(gs)
         g.scale(0.25, 0.25)
-        for l in main:
+        for l in layers:
             l.draw(g, t, True)
         a = surf_array(gs)
         a[...] = np.clip(blur_array(a, 5) * 1.25, 0, 255).astype(np.uint8)
@@ -185,11 +175,79 @@ class Scene:
         ctx.save(); ctx.scale(4, 4)
         ctx.set_source_surface(gs, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR)
         ctx.set_operator(cairo.OPERATOR_ADD); ctx.paint(); ctx.restore()
+
+    def _map_tilted(self, ctx, maps, t, t_real):
+        """Render map layers on their own surface, then tilt them in perspective (3D table-top look)."""
+        import cv2
+        ms = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        m = cairo.Context(ms)
+        m.set_source_rgb(0.024, 0.07, 0.15); m.paint()
+        for l in maps:
+            l.draw(m, t, False)
+        self._glow(m, maps, t)
+        ms.flush()
+        a = surf_array(ms).copy()
+        tilt = self.tilt * (0.75 + 0.25 * ease(prog(t_real, 0, self.dur)))
+        src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+        dx, dy = W * 0.15 * tilt, H * 0.07 * tilt
+        dst = np.float32([[-dx * 0.3, 0], [W + dx * 0.3, 0], [W + dx * 1.7, H + dy], [-dx * 1.7, H + dy]])
+        M = cv2.getPerspectiveTransform(src, dst)
+        a = cv2.warpPerspective(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        haze = np.clip(1 - np.arange(H, dtype=np.float32) / (H * 0.5), 0, 1)[:, None, None] * 0.6 * tilt
+        a[..., :3] = (a[..., :3] * (1 - haze) + np.array([70, 45, 32], np.float32) * haze).astype(np.uint8)
+        a[..., 3] = 255
+        ms2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        surf_array(ms2)[...] = a
+        ms2.mark_dirty()
+        ctx.set_source_surface(ms2, 0, 0); ctx.paint()
+
+    def frame(self, t_real):
+        from . import docu
+        th = Theme.get()
+        t = self.warp(t_real)
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        ctx = cairo.Context(surf)
+        ctx.set_source_surface(th.bg); ctx.paint()
+        if self.beam:
+            ctx.set_source_surface(th.beam); ctx.paint_with_alpha(0.7 + 0.3 * math.sin(t * 0.5))
+        main = [l for l in self.layers if not getattr(l, "overlay", False)]
+        over = [l for l in self.layers if getattr(l, "overlay", False)]
+        maps = [l for l in main if isinstance(l, MapLayer)] if self.tilt > 0 else []
+        if maps:
+            self._map_tilted(ctx, maps, t, t_real)
+            main = [l for l in main if l not in maps]
+        self.draw_plate(ctx, t_real)
+        for l in main:
+            l.draw(ctx, t, False)
+        if main:
+            self._glow(ctx, main, t)
         th.particles(ctx, t)
+        if self.caption:
+            t0 = 0.5 if not maps else 0.9
+            docu.draw_caption(ctx, self.caption, 1330, 118, t_real, t0, size=88, t_out=min(7.0, self.dur - 1.5))
         for l in over:
             l.draw(ctx, t, False)
+        # cinematic finish: grade + grain + light-leak / zoom-blur at the cuts
+        surf.flush()
+        a = surf_array(surf)
+        g = docu.grade(a, warm=0.04, vig=0.32)
+        TR = 0.42
+        if t_real < TR and not self.start_black:
+            u = 0.5 + 0.5 * t_real / TR
+            g = docu.light_leak(docu.zoom_blur(g, 1 - abs(u - 0.5) * 2), u)
+        elif t_real > self.dur - TR and not self.end_black:
+            u = 0.5 * (t_real - (self.dur - TR)) / TR
+            g = docu.light_leak(docu.zoom_blur(g, 1 - abs(u - 0.5) * 2), u)
+        g = docu.film_grain(g, t_real, 5.0)
+        a[...] = g
+        surf.mark_dirty()
+        ctx = cairo.Context(surf)
         timeline_bar(ctx, self.year, self.prev_year, t, self.year_label)
-        fa = 1 - min(prog(t_real, 0, FADE), 1 - prog(t_real, self.dur - FADE, self.dur))
+        fa = 0.0
+        if self.start_black:
+            fa = max(fa, 1 - prog(t_real, 0, 0.8))
+        if self.end_black:
+            fa = max(fa, prog(t_real, self.dur - 1.2, self.dur))
         if fa > 0.002:
             ctx.set_source_rgba(0, 0, 0, fa); ctx.paint()
         return surf
@@ -587,9 +645,8 @@ class MapLayer:
         lw = 1 / z ** 0.6
         cf = ease(prog(t, *self.land_t))
         if not glow:
-            path_rings(ctx, G["rings"], self.proj)
-            ctx.set_source_rgba(0.20, 0.155, 0.11, 0.85 * cf)
-            ctx.fill()
+            from . import terrain
+            terrain.paint(ctx, self.proj, cf)
         ctx.set_source_rgba(*rgb(SAFFRON), 0.5 if glow else 0.55)
         ctx.set_line_width((2.5 if glow else 1.4) * lw)
         for r in G["rings_px"]:
