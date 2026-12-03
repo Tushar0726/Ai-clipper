@@ -60,33 +60,33 @@ place("part2_s14", (-60, 600, 820, 1120), fy=0.6, feather=90)  # Taj
 place("part3_s18", (380, 700, 980, 1120), feather=80)         # Red Fort
 place("part4_s01", (700, 640, 1300, 1120), feather=90)        # flag silhouette
 place("part4_s15", (1150, 620, 1980, 1120), feather=90)       # modern skyline
-place("part4_s14", (1360, 230, 1900, 800), feather=80)        # rocket
+place("part4_s14", (1220, 300, 1640, 860), feather=70)        # rocket
 img_a = canvas / np.maximum(weight, 1e-6)
 canvas[...] = img_a; weight[...] = 1
 # hero figures on top
-place("t_king1", (-40, 160, 560, 760), fx=0.45, feather=70, over=True)
-place("t_king2", (150, 420, 640, 1000), fx=0.5, feather=70, over=True)
-place("t_lion", (1600, 380, 1960, 760), feather=60, over=True)
-place("t_astro", (1480, 560, 1960, 1100), fx=0.5, feather=70, over=True)
+place("t_king1", (-20, 130, 560, 680), fx=0.0, feather=60, over=True)
+place("t_king2", (110, 470, 640, 960), fx=0.28, feather=60, over=True)
+place("t_lion", (1560, 300, 1960, 640), fx=0.5, feather=55, over=True)
+place("t_astro", (1560, 600, 1960, 1100), fx=0.55, feather=60, over=True)
 a = np.clip(canvas / 255, 0, 1)
 # centre darkening for the title
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-c = np.exp(-(((xx - W / 2) / 560) ** 2 + ((yy - H * 0.48) / 360) ** 2))[..., None]
+c = np.exp(-(((xx - W / 2) / 470) ** 2 + ((yy - H * 0.48) / 360) ** 2))[..., None]
 a = a * (1 - 0.72 * c)
 v = 1 - 0.4 * np.clip(np.sqrt(((xx - W / 2) / (W * 0.6)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2), 0, 1) ** 2
 a = a * v[..., None]
 img = Image.fromarray((a * 255).astype(np.uint8)).convert("RGBA")
 
-FT = T.F("Khand-Bold.ttf", 300)
-T.title3d(img, W / 2, 95, "BHARAT", FT, depth=16)
+FT = T.F("Khand-Bold.ttf", 235)
+T.title3d(img, W / 2, 150, "BHARAT", FT, depth=16)
 d = ImageDraw.Draw(img)
-d.text((W / 2, 520), "KA POORA", font=T.F("Khand-Bold.ttf", 120), fill=(255, 255, 255), anchor="mm",
+d.text((W / 2, 505), "KA POORA", font=T.F("Khand-Bold.ttf", 100), fill=(255, 255, 255), anchor="mm",
        stroke_width=8, stroke_fill=(0, 0, 0))
 for sx in (-1, 1):
-    x_in, x_out = W / 2 + sx * 300, W / 2 + sx * 560
-    d.line((x_in, 520, x_out, 520), fill=(240, 185, 60), width=6)
-    d.ellipse((x_in - 10 if sx > 0 else x_in - 10, 510, x_in + 10, 530), fill=(240, 185, 60))
-T.title3d(img, W / 2, 575, "ITIHAAS", FT, depth=16)
+    x_in, x_out = W / 2 + sx * 250, W / 2 + sx * 430
+    d.line((x_in, 505, x_out, 505), fill=(240, 185, 60), width=6)
+    d.ellipse((x_in - 10 if sx > 0 else x_in - 10, 495, x_in + 10, 515), fill=(240, 185, 60))
+T.title3d(img, W / 2, 560, "ITIHAAS", FT, depth=16)
 # red banner
 f = T.F("Mukta-ExtraBold.ttf", 60); s = "Sindhu Ghati se Chandrayaan tak"
 tw = f.getlength(s); x0, y0 = W / 2 - tw / 2 - 60, 935
