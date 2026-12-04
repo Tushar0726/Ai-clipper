@@ -28,10 +28,15 @@ def overlay(path, l1, l2):
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
     d.rectangle((0, 0, W, VY - 10), fill=(0, 0, 0, 120)); d.rectangle((0, VY + VH + 10, W, H), fill=(0, 0, 0, 120))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)))
-    size = 96 if len(l1) <= 16 else 78
-    cb.gold_text(img, (W / 2, 330), l1, cb.F("Montserrat.ttf", size, 900), depth=6, glow=22)
+    size = 100   # shrink until the hook fits inside 900 px (safe from phone edges and UI)
+    while cb.F("Montserrat.ttf", size, 900).getlength(l1) > 900:
+        size -= 2
+    cb.gold_text(img, (W / 2, 380), l1, cb.F("Montserrat.ttf", size, 900), depth=5, glow=20)
     d = ImageDraw.Draw(img)
-    d.text((W / 2, 460), l2, font=cb.F("Montserrat.ttf", 52, 700), fill=(255, 255, 255), anchor="mm",
+    s2 = 54
+    while cb.F("Montserrat.ttf", s2, 700).getlength(l2) > 900:
+        s2 -= 2
+    d.text((W / 2, 500), l2, font=cb.F("Montserrat.ttf", s2, 700), fill=(255, 255, 255), anchor="mm",
            stroke_width=4, stroke_fill=(0, 0, 0))
     # gold frame around the clip
     d.rectangle((0, VY - 6, W, VY), fill=(232, 170, 60)); d.rectangle((0, VY + VH, W, VY + VH + 6), fill=(232, 170, 60))
