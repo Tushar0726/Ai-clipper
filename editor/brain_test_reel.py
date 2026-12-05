@@ -224,7 +224,7 @@ def project_quad(w, h, cx, cy, scale, rx, ry, rz, z=0.0, focal=1900.0):
     return out.astype(np.float32)
 
 
-CARD = 980
+CARD = 1040
 _mask = None
 
 
@@ -365,46 +365,48 @@ class Confetti:
 # ---------------------------------------------------------------- timeline
 # (out_start, out_end, source, src_start, speed, zoom_from, zoom_to, focus_x, focus_y)
 # source 0 = rules video (teacher explains, original voice), 1 = activity video
-RULES_END = 18.0
+RULES_END = 15.4  # teacher clip is 15.07 s: keep every word, hold last frame briefly
+# zoom kept at ~1.0 so nobody at the frame edges gets cropped
 SEGMENTS = [
-    (3.0, RULES_END, 0, 0.0, 1.0, 1.00, 1.15, 0.45, 0.45),
-    (18.0, 25.0, 1, 0.0, 1.0, 1.00, 1.12, 0.50, 0.42),
-    (25.0, 36.5, 1, 7.0, 2.0, 1.12, 1.20, 0.58, 0.45),
-    (36.5, 42.0, 1, 30.0, 2.0, 1.05, 1.18, 0.55, 0.45),
-    (42.0, 52.0, 1, 43.0, 1.25, 1.05, 1.42, 0.55, 0.48),
-    (52.0, 55.9, 1, 55.6, 0.6, 1.25, 1.0, 0.50, 0.50),
+    (0.0, RULES_END, 0, 0.0, 1.0, 1.00, 1.00, 0.50, 0.50),
+    (15.4, 20.0, 1, 0.0, 1.5, 1.00, 1.00, 0.50, 0.50),
+    (20.0, 31.0, 1, 7.5, 2.0, 1.00, 1.00, 0.50, 0.50),
+    (31.0, 36.5, 1, 30.0, 2.0, 1.00, 1.00, 0.50, 0.50),
+    (36.5, 46.5, 1, 43.0, 1.25, 1.00, 1.06, 0.50, 0.50),
+    (46.5, 50.4, 1, 55.6, 0.6, 1.06, 1.00, 0.50, 0.50),
 ]
-INTRO_END = 3.0
-SOLVED = 52.0
-OUTRO_START = 55.9
-TOTAL = 59.5
+INTRO_END = 0.0   # no separate intro: the video plays from the first frame
+HOOK_END = 1.6    # hook sticker over the opening seconds
+SOLVED = 46.5
+OUTRO_START = 50.4
+TOTAL = 54.0
 TRANS = 0.36  # half-length of a 3D transition
 # transition kind at each boundary between segments
-TRANSITIONS = {18.0: "flip", 25.0: "tilt", 36.5: "spin", 42.0: "flip", 52.0: "punch"}
+TRANSITIONS = {15.4: "flip", 20.0: "tilt", 31.0: "spin", 36.5: "flip", 46.5: "punch"}
 
 # captions: (start, end, text, style, y)
 CAPTIONS = [
-    (18.3, 21.8, "Attempt #1 🤔", "white", 1630),
-    (21.8, 24.8, "Let's see…", "white", 1630),
-    (25.3, 30.5, "Thinking hard…", "white", 1630),
-    (30.5, 36.3, "Hmm… 🧐", "white", 1630),
-    (36.8, 41.8, "Not so easy, right? 😅", "yellow", 1630),
-    (42.3, 46.5, "New challenger! 💪", "cyan", 1630),
-    (46.5, 51.8, "Almost there…", "white", 1630),
+    (15.7, 17.6, "Attempt #1 🤔", "white", 1630),
+    (17.6, 19.8, "Let's see…", "white", 1630),
+    (20.3, 25.5, "Thinking hard…", "white", 1630),
+    (25.5, 30.8, "Hmm… 🧐", "white", 1630),
+    (31.3, 36.3, "Not so easy, right? 😅", "yellow", 1630),
+    (36.8, 41.0, "New challenger! 💪", "cyan", 1630),
+    (41.0, 46.3, "Almost there…", "white", 1630),
 ]
 # teacher's own words (rules video), shown as subtitles: (start, end, text, highlight)
 SUBTITLES = [
-    (3.0, 4.4, "Pata hai kya karna hai?", False),
-    (4.5, 6.4, "A ko A se milana hai,", True),
-    (6.4, 7.6, "B ko B se,", True),
-    (7.6, 9.3, "aur C ko C se!", True),
-    (9.4, 10.9, "Lekin shart ye hai…", False),
-    (10.9, 12.6, "Line cross nahi honi chahiye!", True),
-    (13.1, 15.8, "Touch bhi nahi honi chahiye!", True),
-    (16.0, 17.8, "Start karein? 🚀", False),
+    (0.0, 1.4, "Pata hai kya karna hai?", False),
+    (1.5, 3.4, "A ko A se milana hai,", True),
+    (3.4, 4.6, "B ko B se,", True),
+    (4.6, 6.3, "aur C ko C se!", True),
+    (6.4, 7.9, "Lekin shart ye hai…", False),
+    (7.9, 9.6, "Line cross nahi honi chahiye!", True),
+    (10.1, 12.8, "Touch bhi nahi honi chahiye!", True),
+    (12.9, 15.2, "Start karein? 🚀", False),
 ]
-SPEED_BADGES = [(25.0, 42.0, "2X"), (42.0, 52.0, "1.25X"), (52.0, 55.9, "SLOW-MO")]
-RULES_BADGE = (3.3, 17.8)
+SPEED_BADGES = [(15.4, 20.0, "1.5X"), (20.0, 36.5, "2X"), (36.5, 46.5, "1.25X"), (46.5, 50.4, "SLOW-MO")]
+RULES_BADGE = (1.8, 15.2)
 
 
 def seg_at(t):
@@ -459,11 +461,11 @@ def render_frame(src, t, confetti, sprites):
     vignette(canvas)
 
     # ---------------- floating 3D card
-    float_rx = 4.0 * math.sin(t * 1.1)
-    float_ry = 6.0 * math.sin(t * 0.7 + 0.5)
-    float_rz = 0.8 * math.sin(t * 0.5)
-    cy = 900 + 10 * math.sin(t * 1.3)
-    if INTRO_END - 0.7 <= t < OUTRO_START:
+    float_rx = 2.5 * math.sin(t * 1.1)
+    float_ry = 3.5 * math.sin(t * 0.7 + 0.5)
+    float_rz = 0.5 * math.sin(t * 0.5)
+    cy = 880 + 8 * math.sin(t * 1.3)
+    if t < OUTRO_START:
         if s is not None:
             img, zoom, fx, fy = seg_frame(src, s, t)
         else:
@@ -478,15 +480,15 @@ def render_frame(src, t, confetti, sprites):
         scale = 1.0 * mod.get("smul", 1.0)
         z = mod.get("z", 0)
         alpha = 1.0
-        if t < INTRO_END:  # fly-in from deep space with a big 3D swing
-            u = ease_out_cubic((t - (INTRO_END - 0.7)) / 0.7)
-            z += 4000 * (1 - u)
-            ry += -75 * (1 - u)
-            rx += 25 * (1 - u)
-            alpha = clamp(u * 2.5)
+        if t < 0.45:  # quick 3D swing-in on the very first frames
+            u = ease_out_cubic(t / 0.45)
+            z += 1500 * (1 - u)
+            ry += -35 * (1 - u)
+            rx += 12 * (1 - u)
+            alpha = clamp(0.35 + u)
         glow = 0.0
         if SOLVED <= t < OUTRO_START:
-            glow = 0.6 + 0.4 * math.sin((t - 37) * 8)
+            glow = 0.6 + 0.4 * math.sin((t - SOLVED) * 8)
         draw_card(canvas, card_img, W / 2, cy, scale, rx, ry, rz, z, alpha, glow)
     elif t >= OUTRO_START:
         u = ease_in_out((t - OUTRO_START) / 1.0)
@@ -495,41 +497,29 @@ def render_frame(src, t, confetti, sprites):
                   float_rx + 18 * u, float_ry - 22 * u, float_rz, 0, 1.0, 0.3 * u)
 
     # ---------------- header bar (persistent after intro)
-    if t >= INTRO_END - 0.3:
-        u = ease_out_back((t - (INTRO_END - 0.3)) / 0.6)
+    if True:
+        u = ease_out_back(t / 0.5)
         hy = -120 + (215 + 120) * u
         paste_rgba(canvas, sprites["hdr_small"], W / 2, hy - 62)
         paste_rgba(canvas, sprites["hdr_big"], W / 2, hy + 18)
 
-    # ---------------- intro title
-    if t < INTRO_END + 0.2:
-        a_out = 1 - clamp((t - 2.0) / 0.4)
-        u1 = ease_out_cubic(t / 0.5)
-        paste_rgba(canvas, sprites["intro_small"], W / 2, 700 - 80 * (1 - u1), alpha=u1 * a_out)
-        # big "BRAIN TEST" flips down in 3D, letter by letter feel via scale pop
-        u2 = (t - 0.35) / 0.7
-        if u2 > 0:
-            sc = ease_out_back(u2, 2.4)
-            paste_rgba(canvas, sprites["intro_big"], W / 2, 860, scale=sc,
-                       alpha=clamp(u2 * 3) * a_out, rot=(1 - ease_out_cubic(u2)) * -18)
-        u3 = (t - 0.9) / 0.5
-        if u3 > 0:
-            paste_rgba(canvas, sprites["intro_brain"], W / 2, 1080,
-                       scale=ease_out_back(u3, 3.0), alpha=clamp(u3 * 3) * a_out,
-                       rot=10 * math.sin(t * 6))
-        u4 = (t - 1.3) / 0.5
-        if u4 > 0:
-            paste_rgba(canvas, sprites["intro_sub"], W / 2 + 300 * (1 - ease_out_cubic(u4)), 1250,
-                       alpha=clamp(u4 * 2) * a_out)
+    # ---------------- hook sticker (opening seconds)
+    if t < HOOK_END:
+        u = (t - 0.15) / 0.35
+        if u > 0:
+            out = ease_in_cubic((t - (HOOK_END - 0.3)) / 0.3)
+            paste_rgba(canvas, sprites["hook"], W / 2, 880 - 380 * out,
+                       scale=ease_out_back(u, 2.6) * (1 - 0.6 * out) * (1 + 0.03 * math.sin(t * 14)),
+                       rot=(1 - ease_out_cubic(u)) * -14 + 4, alpha=clamp(u * 3) * (1 - out))
 
     # ---------------- lower third: teacher name
-    if 3.6 <= t < 9.0:
-        lt = t - 3.6
+    if 1.6 <= t < 7.0:
+        lt = t - 1.6
         u = ease_out_back(lt / 0.5)
-        uo = ease_in_cubic((t - 8.4) / 0.6)
+        uo = ease_in_cubic((t - 6.4) / 0.6)
         x = -500 + (500 + 330) * u - 900 * uo
-        paste_rgba(canvas, sprites["name_bar"], x, 1450)
-        paste_rgba(canvas, sprites["name_sub"], x - 32, 1520, alpha=clamp(lt * 2))
+        paste_rgba(canvas, sprites["name_bar"], x, 1480)
+        paste_rgba(canvas, sprites["name_sub"], x - 32, 1550, alpha=clamp(lt * 2))
 
     # ---------------- teacher subtitles (word pop) + "RULES" badge
     for (a, b, txt, hi) in SUBTITLES:
@@ -586,8 +576,6 @@ def render_frame(src, t, confetti, sprites):
     fl = mod.get("flash", 0)
     if fl > 0:
         canvas[:] = canvas * (1 - fl * 0.85) + 255 * fl * 0.85
-    if t < 0.25:
-        canvas *= clamp(t / 0.25)
     if t > TOTAL - 0.5:
         canvas *= clamp((TOTAL - t) / 0.5)
 
@@ -622,6 +610,8 @@ def build_sprites():
         sp[("sub", txt)] = text_sprite(txt, 62, FONT_BLACK, ACCENT if hi else (255, 255, 255),
                                        stroke=6, stroke_fill=(15, 15, 15))
     sp["rules_badge"] = text_sprite("RULES 📢", 38, FONT_BLACK, (255, 255, 255), pill=(230, 40, 80), pad=(24, 10))
+    sp["hook"] = text_sprite("CAN YOU SOLVE THIS? 🤯", 72, FONT_BLACK, (20, 20, 20), pill=ACCENT,
+                             pad=(44, 24), radius=26)
     sp["solved"] = text_sprite("SOLVED! 👏", 120, FONT_BLACK, ACCENT, stroke=7, stroke_fill=(20, 20, 20))
     sp["out1"] = text_sprite("Can YOU solve it?", 88, FONT_BLACK, (255, 255, 255), stroke=5,
                              stroke_fill=(20, 20, 20))
@@ -743,8 +733,8 @@ def add_sfx(out, total):
         whoosh(b, 0.6)
     for (a, _, _, _, _) in CAPTIONS:
         pop(a)
-    pop(0.4, 500, 0.35)
-    pop(3.6, 700)
+    pop(0.15, 500, 0.35)
+    pop(1.6, 700)
     ding(SOLVED)
     applause(SOLVED)
     pop(OUTRO_START + 0.3, 600, 0.3)
@@ -752,10 +742,10 @@ def add_sfx(out, total):
 
 
 def write_audio(path, total):
-    music = synth_music(total) * 0.8
+    music = synth_music(total) * 0.5
     # duck music under the teacher's voice
     tt = np.arange(len(music)) / SR
-    duck = 1 - 0.78 * np.clip(np.minimum((tt - (INTRO_END - 0.2)) / 0.4, (RULES_END - tt) / 0.4), 0, 1)
+    duck = 1 - 0.88 * np.clip(np.minimum((tt - (INTRO_END - 0.2)) / 0.4, (RULES_END - tt) / 0.4), 0, 1)
     music *= duck.astype(np.float32)
     music = add_sfx(music, total)
     # fade in/out
@@ -792,7 +782,7 @@ def main():
     voice = outp + ".voice.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", rules, "-t", str(RULES_END - INTRO_END), "-vn",
                     "-af", f"highpass=f=90,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5,"
-                           f"afade=t=out:st={RULES_END - INTRO_END - 0.4}:d=0.4,adelay={int(INTRO_END * 1000)}:all=1",
+                           "afade=t=out:st=14.97:d=0.1",
                     "-ac", "1", "-ar", str(SR), voice], check=True)
     mixed = outp + ".mix.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-i", voice, "-filter_complex",
