@@ -789,7 +789,7 @@ def main():
     write_audio(wav, TOTAL)
     # teacher's voice: cleaned, normalised, placed at the start of the rules segment
     voice = outp + ".voice.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", rules, "-t", "15.07", "-vn",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "15.07", "-i", rules, "-vn",
                     "-af", f"highpass=f=90,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5,"
                            f"afade=t=out:st=14.97:d=0.1,adelay={int(INTRO_END * 1000)}:all=1",
                     "-ac", "1", "-ar", str(SR), voice], check=True)
