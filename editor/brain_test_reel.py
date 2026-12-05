@@ -1,7 +1,9 @@
 """Brain Test reel: renders a 9:16 edit of a classroom clip with 3D card motion,
 3D flip transitions, animated captions, speed ramps, confetti and a music bed.
 
-Usage: python3 brain_test_reel.py <input video> <output.mp4>
+Usage: python3 brain_test_reel.py <rules video> <activity video> <output.mp4>
+The rules video (teacher explaining, with her voice) plays first, then the
+activity video (students solving) with speed ramps and the SOLVED moment.
 """
 import math
 import subprocess
@@ -361,32 +363,48 @@ class Confetti:
 
 
 # ---------------------------------------------------------------- timeline
-# (out_start, out_end, src_start, speed, zoom_from, zoom_to, focus_x, focus_y)
+# (out_start, out_end, source, src_start, speed, zoom_from, zoom_to, focus_x, focus_y)
+# source 0 = rules video (teacher explains, original voice), 1 = activity video
+RULES_END = 18.0
 SEGMENTS = [
-    (3.0, 10.0, 0.0, 1.0, 1.00, 1.12, 0.50, 0.42),
-    (10.0, 21.5, 7.0, 2.0, 1.12, 1.20, 0.58, 0.45),
-    (21.5, 27.0, 30.0, 2.0, 1.05, 1.18, 0.55, 0.45),
-    (27.0, 37.0, 43.0, 1.25, 1.05, 1.42, 0.55, 0.48),
-    (37.0, 40.9, 55.6, 0.6, 1.25, 1.0, 0.50, 0.50),
+    (3.0, RULES_END, 0, 0.0, 1.0, 1.00, 1.15, 0.45, 0.45),
+    (18.0, 25.0, 1, 0.0, 1.0, 1.00, 1.12, 0.50, 0.42),
+    (25.0, 36.5, 1, 7.0, 2.0, 1.12, 1.20, 0.58, 0.45),
+    (36.5, 42.0, 1, 30.0, 2.0, 1.05, 1.18, 0.55, 0.45),
+    (42.0, 52.0, 1, 43.0, 1.25, 1.05, 1.42, 0.55, 0.48),
+    (52.0, 55.9, 1, 55.6, 0.6, 1.25, 1.0, 0.50, 0.50),
 ]
 INTRO_END = 3.0
-OUTRO_START = 40.9
-TOTAL = 44.5
+SOLVED = 52.0
+OUTRO_START = 55.9
+TOTAL = 59.5
 TRANS = 0.36  # half-length of a 3D transition
 # transition kind at each boundary between segments
-TRANSITIONS = {10.0: "flip", 21.5: "tilt", 27.0: "spin", 37.0: "punch"}
+TRANSITIONS = {18.0: "flip", 25.0: "tilt", 36.5: "spin", 42.0: "flip", 52.0: "punch"}
 
 # captions: (start, end, text, style, y)
 CAPTIONS = [
-    (3.4, 6.6, "Connect the same letters", "white", 1630),
-    (6.6, 9.9, "…without crossing lines!", "yellow", 1630),
-    (10.3, 15.5, "Attempt #1 🤔", "white", 1630),
-    (15.5, 21.3, "Thinking hard…", "white", 1630),
-    (21.8, 26.8, "Not so easy, right? 😅", "yellow", 1630),
-    (27.3, 31.5, "New challenger! 💪", "cyan", 1630),
-    (31.5, 36.8, "Almost there…", "white", 1630),
+    (18.3, 21.8, "Attempt #1 🤔", "white", 1630),
+    (21.8, 24.8, "Let's see…", "white", 1630),
+    (25.3, 30.5, "Thinking hard…", "white", 1630),
+    (30.5, 36.3, "Hmm… 🧐", "white", 1630),
+    (36.8, 41.8, "Not so easy, right? 😅", "yellow", 1630),
+    (42.3, 46.5, "New challenger! 💪", "cyan", 1630),
+    (46.5, 51.8, "Almost there…", "white", 1630),
 ]
-SPEED_BADGES = [(10.0, 27.0, "2X"), (27.0, 37.0, "1.25X"), (37.0, 40.9, "SLOW-MO")]
+# teacher's own words (rules video), shown as subtitles: (start, end, text, highlight)
+SUBTITLES = [
+    (3.0, 4.4, "Pata hai kya karna hai?", False),
+    (4.5, 6.4, "A ko A se milana hai,", True),
+    (6.4, 7.6, "B ko B se,", True),
+    (7.6, 9.3, "aur C ko C se!", True),
+    (9.4, 10.9, "Lekin shart ye hai…", False),
+    (10.9, 12.6, "Line cross nahi honi chahiye!", True),
+    (13.1, 15.8, "Touch bhi nahi honi chahiye!", True),
+    (16.0, 17.8, "Start karein? 🚀", False),
+]
+SPEED_BADGES = [(25.0, 42.0, "2X"), (42.0, 52.0, "1.25X"), (52.0, 55.9, "SLOW-MO")]
+RULES_BADGE = (3.3, 17.8)
 
 
 def seg_at(t):
@@ -396,13 +414,13 @@ def seg_at(t):
     return None
 
 
-def seg_frame(src, s, t):
-    o0, o1, s0, spd, z0, z1, fx, fy = s
+def seg_frame(srcs, s, t):
+    o0, o1, si, s0, spd, z0, z1, fx, fy = s
     lt = t - o0
     st = s0 + lt * spd
     u = ease_in_out(lt / (o1 - o0))
     zoom = z0 + (z1 - z0) * u
-    return src.get(st), zoom, fx, fy
+    return srcs[si].get(st), zoom, fx, fy
 
 
 def transition_mod(t):
@@ -431,9 +449,9 @@ def render_frame(src, t, confetti, sprites):
     # which source frame feeds the background
     s = seg_at(t)
     if t < INTRO_END:
-        bg_src = src.get(0.0)
+        bg_src = src[0].get(0.0)
     elif s is None:
-        bg_src = src.get(57.7)
+        bg_src = src[1].get(57.7)
     else:
         bg_src = seg_frame(src, s, t)[0]
     mod = transition_mod(t)
@@ -449,7 +467,7 @@ def render_frame(src, t, confetti, sprites):
         if s is not None:
             img, zoom, fx, fy = seg_frame(src, s, t)
         else:
-            img, zoom, fx, fy = src.get(0), 1.0, 0.5, 0.5
+            img, zoom, fx, fy = src[0].get(0), 1.0, 0.5, 0.5
         card_img = crop_zoom(img, zoom, fx, fy)
         if mod.get("blur", 0) > 0.05:
             k = int(1 + 30 * mod["blur"]) | 1
@@ -467,12 +485,12 @@ def render_frame(src, t, confetti, sprites):
             rx += 25 * (1 - u)
             alpha = clamp(u * 2.5)
         glow = 0.0
-        if 37.0 <= t < 40.9:
+        if SOLVED <= t < OUTRO_START:
             glow = 0.6 + 0.4 * math.sin((t - 37) * 8)
         draw_card(canvas, card_img, W / 2, cy, scale, rx, ry, rz, z, alpha, glow)
     elif t >= OUTRO_START:
         u = ease_in_out((t - OUTRO_START) / 1.0)
-        card_img = crop_zoom(src.get(57.7), 1.0, 0.5, 0.5)
+        card_img = crop_zoom(src[1].get(57.7), 1.0, 0.5, 0.5)
         draw_card(canvas, card_img, W / 2, cy - 140 * u, 1.0 - 0.36 * u,
                   float_rx + 18 * u, float_ry - 22 * u, float_rz, 0, 1.0, 0.3 * u)
 
@@ -505,13 +523,26 @@ def render_frame(src, t, confetti, sprites):
                        alpha=clamp(u4 * 2) * a_out)
 
     # ---------------- lower third: teacher name
-    if 3.8 <= t < 9.2:
-        lt = t - 3.8
+    if 3.6 <= t < 9.0:
+        lt = t - 3.6
         u = ease_out_back(lt / 0.5)
-        uo = ease_in_cubic((t - 8.6) / 0.6)
+        uo = ease_in_cubic((t - 8.4) / 0.6)
         x = -500 + (500 + 330) * u - 900 * uo
-        paste_rgba(canvas, sprites["name_bar"], x, 1440)
-        paste_rgba(canvas, sprites["name_sub"], x - 32, 1510, alpha=clamp(lt * 2))
+        paste_rgba(canvas, sprites["name_bar"], x, 1450)
+        paste_rgba(canvas, sprites["name_sub"], x - 32, 1520, alpha=clamp(lt * 2))
+
+    # ---------------- teacher subtitles (word pop) + "RULES" badge
+    for (a, b, txt, hi) in SUBTITLES:
+        if a <= t < b:
+            lt = t - a
+            sc = ease_out_back(lt / 0.25, 2.2)
+            fade = 1 - clamp((t - (b - 0.12)) / 0.12)
+            paste_rgba(canvas, sprites[("sub", txt)], W / 2, 1640, scale=sc, alpha=fade)
+    if RULES_BADGE[0] <= t < RULES_BADGE[1]:
+        u = ease_out_back((t - RULES_BADGE[0]) / 0.35)
+        uo = ease_in_cubic((t - (RULES_BADGE[1] - 0.3)) / 0.3)
+        paste_rgba(canvas, sprites["rules_badge"], W - 150 - (1 - u) * 320 + uo * 340, 425,
+                   alpha=clamp(u), scale=1 + 0.04 * math.sin(t * 8))
 
     # ---------------- captions (pop in, slight bounce)
     for (a, b, txt, style, y) in CAPTIONS:
@@ -530,11 +561,11 @@ def render_frame(src, t, confetti, sprites):
                        alpha=clamp(u), scale=1 + 0.04 * math.sin(t * 8))
 
     # ---------------- SOLVED moment
-    if 37.0 <= t < 40.9:
-        lt = t - 37.0
+    if SOLVED <= t < OUTRO_START:
+        lt = t - SOLVED
         sc = ease_out_back(lt / 0.45, 3.0)
         paste_rgba(canvas, sprites["solved"], W / 2, 1600, scale=sc * (1 + 0.04 * math.sin(lt * 10)),
-                   rot=(1 - ease_out_cubic(lt / 0.5)) * 25, alpha=clamp(lt * 4) * (1 - clamp((t - 40.5) / 0.4)))
+                   rot=(1 - ease_out_cubic(lt / 0.5)) * 25, alpha=clamp(lt * 4) * (1 - clamp((t - (OUTRO_START - 0.4)) / 0.4)))
     confetti.draw(canvas, t)
 
     # ---------------- outro
@@ -585,8 +616,12 @@ def build_sprites():
         fg, bgc = styles[style]
         sp[("cap", txt)] = text_sprite(txt, 58, FONT_BLACK, fg, pill=bgc, pad=(40, 20))
     for (_, _, lab) in SPEED_BADGES:
-        sp[("badge", lab)] = text_sprite(lab + " SPEED" if lab != "SLOW-MO" else lab, 38,
+        sp[("badge", lab)] = text_sprite(lab + " SPEED" if "X" in lab and lab != "SLOW-MO" else lab, 38,
                                          FONT_BLACK, (255, 255, 255), pill=(230, 40, 80), pad=(24, 10))
+    for (_, _, txt, hi) in SUBTITLES:
+        sp[("sub", txt)] = text_sprite(txt, 62, FONT_BLACK, ACCENT if hi else (255, 255, 255),
+                                       stroke=6, stroke_fill=(15, 15, 15))
+    sp["rules_badge"] = text_sprite("RULES 📢", 38, FONT_BLACK, (255, 255, 255), pill=(230, 40, 80), pad=(24, 10))
     sp["solved"] = text_sprite("SOLVED! 👏", 120, FONT_BLACK, ACCENT, stroke=7, stroke_fill=(20, 20, 20))
     sp["out1"] = text_sprite("Can YOU solve it?", 88, FONT_BLACK, (255, 255, 255), stroke=5,
                              stroke_fill=(20, 20, 20))
@@ -709,15 +744,19 @@ def add_sfx(out, total):
     for (a, _, _, _, _) in CAPTIONS:
         pop(a)
     pop(0.4, 500, 0.35)
-    pop(3.8, 700)
-    ding(37.0)
-    applause(37.0)
+    pop(3.6, 700)
+    ding(SOLVED)
+    applause(SOLVED)
     pop(OUTRO_START + 0.3, 600, 0.3)
     return out
 
 
 def write_audio(path, total):
     music = synth_music(total) * 0.8
+    # duck music under the teacher's voice
+    tt = np.arange(len(music)) / SR
+    duck = 1 - 0.78 * np.clip(np.minimum((tt - (INTRO_END - 0.2)) / 0.4, (RULES_END - tt) / 0.4), 0, 1)
+    music *= duck.astype(np.float32)
     music = add_sfx(music, total)
     # fade in/out
     n = len(music)
@@ -737,18 +776,28 @@ def write_audio(path, total):
 
 # ---------------------------------------------------------------- main
 def main():
-    inp, outp = sys.argv[1], sys.argv[2]
-    preview = len(sys.argv) > 3 and sys.argv[3] == "--stills"
-    src = Source(inp)
+    rules, inp, outp = sys.argv[1], sys.argv[2], sys.argv[3]
+    preview = len(sys.argv) > 4 and sys.argv[4] == "--stills"
+    src = [Source(rules), Source(inp)]
     sprites = build_sprites()
-    confetti = Confetti(t0=37.0)
+    confetti = Confetti(t0=SOLVED)
     if preview:
-        for ts in map(float, sys.argv[4].split(",")):
+        for ts in map(float, sys.argv[5].split(",")):
             fr = render_frame(src, ts, confetti, sprites)
             cv2.imwrite(f"{outp}_{ts:05.2f}.jpg", fr, [cv2.IMWRITE_JPEG_QUALITY, 85])
         return
     wav = outp + ".wav"
     write_audio(wav, TOTAL)
+    # teacher's voice: cleaned, normalised, placed at the start of the rules segment
+    voice = outp + ".voice.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", rules, "-t", str(RULES_END - INTRO_END), "-vn",
+                    "-af", f"highpass=f=90,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5,"
+                           f"afade=t=out:st={RULES_END - INTRO_END - 0.4}:d=0.4,adelay={int(INTRO_END * 1000)}:all=1",
+                    "-ac", "1", "-ar", str(SR), voice], check=True)
+    mixed = outp + ".mix.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-i", voice, "-filter_complex",
+                    "[0][1]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95", mixed], check=True)
+    wav = mixed
     nframes = int(TOTAL * FPS)
     ff = subprocess.Popen([
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
