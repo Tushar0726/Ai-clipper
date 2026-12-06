@@ -1,7 +1,7 @@
 # Maharana Pratap: Ek Raja, Jo Kabhi Nahi Jhuka (TY Chronicles)
 ### Poori kahani, A to Z
 
-- **Length:** lagbhag 22–25 minute (0.9x speed par).
+- **Length:** lagbhag 19–22 minute (~2,800 shabd, 0.9x speed par). Part ke saamne likhe time andaaze hain.
 - **Voice:** ElevenLabs "Bunty – Angry Young Man", 0.9x.
 - **Parts:** script 9 parts mein hai. Har part ElevenLabs mein alag se generate karo. Har part 4,500 characters se chhota hai.
 - **Tags:** [ ] wale tags ElevenLabs v3 ke audio tags hain, unhe text ke saath hi rehne do.
