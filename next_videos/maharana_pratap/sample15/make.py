@@ -11,7 +11,7 @@ TITLE = os.path.join(BI, "assets/fonts/Cinzel.ttf")
 SHOTS = [  # img, dur, cam, subtitle
     (sys.argv[1], 5.0, "push", "Haldighati, 1576. Saamne Akbar ki vishaal Mughal sena thi..."),
     (sys.argv[2], 5.0, "charge", "...aur Maharana Pratap ke paas usse kahin kam yoddha."),
-    (sys.argv[3], 5.0, "strike", "Par Mewar ne jhukna nahi seekha tha."),
+    (sys.argv[3], 5.0, "strike", "Aur Chetak... jo apne swami ke liye aakhri saans tak dauda."),
 ]
 rng = np.random.default_rng(7)
 
@@ -170,8 +170,8 @@ def main():
             fr = fr * (1 - a) + rgb * a
             if cam == "strike" and t > 1.9:
                 tp = min(1, (t - 1.9) / 0.6)
-                rgb, a = text_layer("MAHARANA PRATAP", 92, TITLE, 330, 1.0, (255, 196, 90), 4)
-                rgb2, a2 = text_layer("Mewar ka Sher", 58, FONT, 450, 1.0, (255, 255, 255), 4)
+                rgb, a = text_layer("MAHARANA PRATAP", 76, TITLE, 300, 1.0, (255, 196, 90), 4)
+                rgb2, a2 = text_layer("Mewar ka Sher", 58, FONT, 410, 1.0, (255, 255, 255), 4)
                 fr = fr * (1 - a * tp) + rgb * a * tp
                 fr = fr * (1 - a2 * tp) + rgb2 * a2 * tp
             # cut transition: white flash + quick zoom between shots
