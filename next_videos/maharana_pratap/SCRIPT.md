@@ -1,6 +1,6 @@
 # Maharana Pratap: Shuru Se Ant Tak (TY Chronicles)
 
-**Length:** ~16–18 minute (lagbhag 2,500 shabd, 0.9x speed par)
+**Length:** ~11–13 minute (lagbhag 1,600 shabd, 0.9x speed par)
 **Voice:** ElevenLabs "Bunty – Angry Young Man", 0.9x speed
 **ElevenLabs mein kaise daalein:** har PART alag se generate karo (har part 5,000 characters se chhota hai). [ ] wale tags (jaise [pause], [whispers]) ElevenLabs v3 ke audio tags hain, unhe text ke saath hi rehne do.
 **Saal shabdon mein likhe hain** (jaise "pandrah sau chhihattar"), taaki voice galat number na bole. Neeche fact-table mein digits mein hain.
