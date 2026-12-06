@@ -34,7 +34,7 @@ Ek aise raja ki kahani se, jisne pachchees saal tak duniya ke sabse taakatwar ba
 
 ## PART 2: MEWAR: JHUKNA JISKE KHOON MEIN NAHI THA
 
-[calm] Pratap ko samajhne ke liye pehle Mewar ko samajhna hoga.
+[calm] Maharana Pratap ko samajhne ke liye pehle Mewar ko samajhna hoga.
 Rajasthan ke dakshin mein, Aravalli ke oonche-neeche pahadon ke beech ek rajya tha: Mewar.
 Yahan raaj karta tha Guhil vansh, jise baad mein Sisodia kaha gaya.
 [pause]
@@ -49,16 +49,16 @@ Ek aankh yuddh mein chali gayi. Ek haath kat gaya. Ek pair zakhmi ho gaya. Share
 Phir bhi Rana Sanga ne Rajputon ko ekjut kiya, aur Khanwa ke maidan mein Babur se takkar li.
 [pause]
 [serious] Khanwa mein Sanga haar gaye. Lekin unki kahani Mewar ke har bachche ko sunayi jaati thi.
-Aur unhi Rana Sanga ke pote the... Pratap.
+Aur unhi Rana Sanga ke pote the... Maharana Pratap.
 
 ---
 
 ## PART 3: PANNA DAI: EK MAA KI SABSE BADI QURBANI
 
-[serious] Lekin Pratap ka janm hi nahi hota... agar ek aurat ne itihaas ki sabse badi qurbani na di hoti.
+[serious] Lekin Maharana Pratap ka janm hi nahi hota... agar ek aurat ne itihaas ki sabse badi qurbani na di hoti.
 [pause]
 Rana Sanga ki maut ke baad Mewar mein uthal-puthal mach gayi.
-Gaddi ka asli waaris tha ek chhota bachcha: Udai Singh. Pratap ke hone wale pita.
+Gaddi ka asli waaris tha ek chhota bachcha: Udai Singh. Maharana Pratap ke hone wale pita.
 Aur us bachche ki dekhbhaal karti thi ek daai: Panna.
 [pause]
 [whispers] Ek raat, Banveer naam ka ek mahatvakanshi aadmi, gaddi hadapne ke liye, nangi talwar lekar mehal mein ghus aaya.
@@ -76,8 +76,8 @@ Panna ne kaanpti ungli se... apne bete ki taraf ishaara kar diya.
 [sad] Aur apni aankhon ke saamne, ek maa ne apne bete ko marte dekha. Bina ek aansu bahaye. Kyunki ek aansu bhi sab kuch khatam kar deta.
 [pause]
 [slowly] Udai Singh bach gaye. Bade hue. Mewar ke Maharana bane.
-Aur unke ghar mein janm liya... Pratap ne.
-Yaani Pratap ki kahani shuru hi hoti hai ek qurbani se.
+Aur unke ghar mein janm liya... Maharana Pratap ne.
+Yaani Maharana Pratap ki kahani shuru hi hoti hai ek qurbani se.
 
 ---
 
@@ -89,17 +89,17 @@ Naam rakha gaya: Pratap.
 [warm] Lekin ghar mein, aur Bhil saathiyon ke beech, unhe pyaar se bulaya jaata tha: "Kika."
 [pause]
 Ek rajkumar ka bachpan, sone-chaandi ke khilonon aur naukaron ke beech beetna chahiye tha.
-Lekin Pratap ki kismat alag thi.
+Lekin Maharana Pratap ki kismat alag thi.
 [pause]
 [serious] Udai Singh ki kai raniyan thi. Aur unki sabse priya thi Rani Dheer Bai Bhatiyani.
 Mehal mein unka bol-bala tha. Aur woh chahti thi ki Mewar ka agla Maharana unka beta Jagmal bane.
 [pause]
-Isliye Pratap aur unki maa Jaiwanta Bai ko aksar mehal ki rajneeti se door rakha gaya.
+Isliye Maharana Pratap aur unki maa Jaiwanta Bai ko aksar mehal ki rajneeti se door rakha gaya.
 [pause]
 [warm] Lekin jo cheez mehal ne chheeni, woh jungle ne lauta di.
-Pratap ka bachpan Aravalli ke jungle mein Bhil bachchon ke saath beeta.
+Maharana Pratap ka bachpan Aravalli ke jungle mein Bhil bachchon ke saath beeta.
 Bhil, yaani tribal yoddha, jinke teer kabhi nishana nahi chookte the.
-Unke saath Pratap ne teer-kamaan chalana seekha. Bina kathi ke ghode par baithna seekha. Raat ke andhere mein jungle mein raasta dhundhna seekha.
+Unke saath Maharana Pratap ne teer-kamaan chalana seekha. Bina kathi ke ghode par baithna seekha. Raat ke andhere mein jungle mein raasta dhundhna seekha.
 [pause]
 Bhil unhe rajkumar nahi maante the. Woh unke liye bas "Kika" tha. Unka apna.
 [serious] Aur yahi rishta, aage chalkar, Mughal samrajya ki sabse badi sir-dard banne wala tha.
@@ -108,35 +108,35 @@ Bhil unhe rajkumar nahi maante the. Woh unke liye bas "Kika" tha. Unka apna.
 
 ## PART 5: AJABDE: RANI NAHI, SAATHI
 
-[warm] Lagbhag satrah saal ki umar mein Pratap ka vivaah hua.
+[warm] Lagbhag satrah saal ki umar mein Maharana Pratap ka vivaah hua.
 Dulhan thi Bijolia ke Parmar parivaar ki beti: Ajabde.
 [pause]
-Ajabde, Pratap ki pehli rani bani. Aur unki sabse kareebi bhi.
-Kehte hain, Ajabde sirf mehal ki rani nahi thi. Woh Pratap ki salahkaar thi. Unka hausla thi.
+Ajabde, Maharana Pratap ki pehli rani bani. Aur unki sabse kareebi bhi.
+Kehte hain, Ajabde sirf mehal ki rani nahi thi. Woh Maharana Pratap ki salahkaar thi. Unka hausla thi.
 Jab baad mein saalon tak jungle mein rehna pada, tab bhi Ajabde ne kabhi shikayat nahi ki.
 [pause]
-Ajabde se Pratap ke sabse bade bete ka janm hua: Amar Singh.
+Ajabde se Maharana Pratap ke sabse bade bete ka janm hua: Amar Singh.
 Woh beta, jo baap ke saath har yuddh mein khada raha, aur aage chalkar Mewar ka Maharana bana.
 [pause]
-[calm] Rajput parampara ke hisaab se Pratap ke aur bhi vivaah hue. Itihaas mein unki gyarah raniyan batayi jaati hain, aur kai bete-betiyan.
+[calm] Rajput parampara ke hisaab se Maharana Pratap ke aur bhi vivaah hue. Itihaas mein unki gyarah raniyan batayi jaati hain, aur kai bete-betiyan.
 Ye zyadatar vivaah alag-alag Rajput gharanon se rishte majboot karne ke liye the. Kyunki us zamane mein shaadi bhi ek rajneeti thi.
 [pause]
-[serious] Lekin Pratap ke parivaar ka sabse bada sach unke bete ya raniyan nahi the.
+[serious] Lekin Maharana Pratap ke parivaar ka sabse bada sach unke bete ya raniyan nahi the.
 Sabse bada sach the... unke bhai.
-Kyunki Pratap ki zindagi ka sabse gehra zakhm kisi dushman ne nahi, apne bhaiyon ne diya.
+Kyunki Maharana Pratap ki zindagi ka sabse gehra zakhm kisi dushman ne nahi, apne bhaiyon ne diya.
 
 ---
 
 ## PART 6: SHAKTI SINGH: JAB BHAI, BHAI KA DUSHMAN BANA
 
-[serious] Pratap ke kai sautele bhai the. Unme se ek tha: Shakti Singh.
-Bahadur. Taaqatwar. Aur Pratap ki tarah hi ziddi.
+[serious] Maharana Pratap ke kai sautele bhai the. Unme se ek tha: Shakti Singh.
+Bahadur. Taaqatwar. Aur Maharana Pratap ki tarah hi ziddi.
 [pause]
 Lok-kathaon mein ek ghatna bahut mashhoor hai.
 Ek din dono bhai shikaar par gaye. Ek jaanwar maara gaya. Aur sawaal utha: shikaar kiska hai?
 [pause]
 [tense] "Yeh mera teer tha," Shakti Singh ne kaha.
-"Nahi, yeh mere bhaale se gira," Pratap ne jawab diya.
+"Nahi, yeh mere bhaale se gira," Maharana Pratap ne jawab diya.
 [pause]
 Baat badhti gayi. Shabd talwaron mein badal gaye. Dono bhaiyon ne hathiyaar nikaal liye.
 [dramatic] Aur tab beech mein aaye raj-purohit. Unhone dono ko rokne ki koshish ki.
@@ -146,7 +146,7 @@ Taaki bhaiyon ki talwaren ek-doosre ke khoon se laal na hon.
 [sad] Talwaren gir gayi. Lekin dil toot chuke the.
 Is ghatna ke baad Shakti Singh ne Mewar chhod diya. Aur jaakar shaamil ho gaye... Akbar ki sena mein.
 [pause]
-[slowly] Socho. Jis bhai ke saath bachpan beeta, woh ab us samrajya ka hissa tha, jisse Pratap ki jung honi thi.
+[slowly] Socho. Jis bhai ke saath bachpan beeta, woh ab us samrajya ka hissa tha, jisse Maharana Pratap ki jung honi thi.
 Lekin kahani yahan khatam nahi hoti. Shakti Singh is kahani mein waapas aayenge. Ek aise mod par, jiski kisi ne ummeed nahi ki thi.
 
 ---
@@ -201,7 +201,7 @@ Jaimal aur Patta ki bahaduri ne Akbar ko itna prabhaavit kiya, ki usne Agra ke k
 Dushman ne, dushman ka sammaan kiya.
 [pause]
 [serious] Lekin Mewar ke liye yeh sammaan kuch nahi tha. Chittor chhin chuka tha.
-Aur Pratap ke dil mein ek kasam jag chuki thi: Chittor waapas laana hai.
+Aur Maharana Pratap ke dil mein ek kasam jag chuki thi: Chittor waapas laana hai.
 
 ---
 
@@ -211,11 +211,11 @@ Aur Pratap ke dil mein ek kasam jag chuki thi: Chittor waapas laana hai.
 Lekin kuch saal baad, Gogunda mein, Udai Singh ki tabiyat bigdi. Aur unka nidhan ho gaya.
 [pause]
 [surprised] Aur maut se pehle unhone ek aisa faisla kiya, jisne sabko hila diya.
-Unhone Mewar ka agla Maharana bade bete Pratap ko nahi, balki apni priya rani Bhatiyani ke bete Jagmal ko chuna.
+Unhone Mewar ka agla Maharana bade bete Maharana Pratap ko nahi, balki apni priya rani Bhatiyani ke bete Jagmal ko chuna.
 [pause]
 [tense] Pita ke antim sanskar mein, parampara ke mutabik, raja banne wala waaris shamil nahi hota.
 Sardaaron ne dekha ki Jagmal wahan nahi hai. Woh mehal mein takht par baithne ki taiyaari kar raha tha.
-Aur Pratap? Woh baaki parivaar ke saath antim sanskar mein khade the. Chupchaap.
+Aur Maharana Pratap? Woh baaki parivaar ke saath antim sanskar mein khade the. Chupchaap.
 [pause]
 [dramatic] Sardaar samajh gaye ki kya ho raha hai.
 Mewar ke bade sardaar, Rawat Krishnadas Chundawat aur Rawat Sanga, mehal pahunche.
@@ -224,11 +224,11 @@ Jagmal takht par baith chuke the.
 Parampara kehti hai ki sardaaron ne Jagmal ki baanh pakdi, aur kaha:
 [firm] "Kunwar ji, aapki jagah yahan nahi... wahan hai." Aur takht ke saamne ki gaddi ki taraf ishaara kiya.
 [pause]
-Jagmal ko takht se utaara gaya. Aur usi din Pratap ko Mewar ka Maharana ghoshit kiya gaya.
+Jagmal ko takht se utaara gaya. Aur usi din Maharana Pratap ko Mewar ka Maharana ghoshit kiya gaya.
 [pause]
 [serious] Aur Jagmal?
 Apmaan se bhara Jagmal, seedha Akbar ke darbaar pahuncha. Akbar ne use jaagir de di.
-[slowly] Raja bante hi Pratap ka apna bhai, dushman ke khemay mein tha.
+[slowly] Raja bante hi Maharana Pratap ka apna bhai, dushman ke khemay mein tha.
 Aur yeh pehla dhokha nahi tha. Aur aakhri bhi nahi.
 
 ---
@@ -241,14 +241,14 @@ Woh khoon-kharaba nahi, samjhauta chahta tha. Kyunki ek jhuka hua Mewar, sau jee
 Ek ke baad ek, chaar doot Mewar bheje gaye.
 Pehle aaye Jalal Khan Qurchi. Phir Amber ke Raja Man Singh. Phir unke pita Raja Bhagwant Das. Aur aakhir mein Raja Todar Mal.
 [pause]
-Har baar Pratap ne mehmaanon ka swagat kiya. Izzat di. Baat suni.
+Har baar Maharana Pratap ne mehmaanon ka swagat kiya. Izzat di. Baat suni.
 Lekin har baar jawab ek hi tha: Mewar azaad rahega.
 [pause]
 [curious] Sabse mashhoor kahani hai Man Singh wali.
-Man Singh Rajput the. Aur Akbar ke sabse taakatwar senapati. Pratap ke liye, woh ek aise Rajput the jo Mughalon ke saath chale gaye.
+Man Singh Rajput the. Aur Akbar ke sabse taakatwar senapati. Maharana Pratap ke liye, woh ek aise Rajput the jo Mughalon ke saath chale gaye.
 [pause]
 Kehte hain, Udaisagar jheel ke kinare Man Singh ke liye shaahi bhoj rakha gaya.
-Lekin khaane par Pratap nahi aaye. Unki jagah aaye kunwar Amar Singh, aur bole ki Maharana ke pet mein dard hai.
+Lekin khaane par Maharana Pratap nahi aaye. Unki jagah aaye kunwar Amar Singh, aur bole ki Maharana ke pet mein dard hai.
 [pause]
 [tense] Man Singh samajh gaye.
 Kehte hain, unhone kaha: "Main samajhta hoon yeh dard kis baat ka hai. Is dard ka ilaaj main jaanta hoon."
@@ -262,12 +262,12 @@ Baatcheet ka daur khatam ho chuka tha. Ab baat talwar karegi.
 
 ## PART 11: JUNG KI TAIYAARI: SENA, JISME HAR RANG THA
 
-[serious] Pratap jaante the ki Mughal sena unse kahin badi hai. Tope hain, haathi hain, khazana hai.
+[serious] Maharana Pratap jaante the ki Mughal sena unse kahin badi hai. Tope hain, haathi hain, khazana hai.
 Isliye unhone ek alag tarah ki taiyaari ki.
 [pause]
 Unhone maidaani ilaakon ke logon ko pahadon mein bulwa liya.
 Hukm tha: kheti mat karo. Mughal sena aaye, to use na anaaj mile, na chaara.
-[firm] Kehte hain, Pratap ne yahan tak hukm diya tha ki agar koi Mughalon ke liye kheti karta mila, to use saza milegi.
+[firm] Kehte hain, Maharana Pratap ne yahan tak hukm diya tha ki agar koi Mughalon ke liye kheti karta mila, to use saza milegi.
 [pause]
 Aur phir unhone sena jodi. Aur yeh sena dekhne laayak thi.
 [pause]
@@ -279,7 +279,7 @@ Bhamashah ke bhai Tarachand aaye.
 Hakim Khan Sur ko. Ek Afghan Pathan. Sher Shah Suri ke vansh se.
 [pause]
 [serious] Jo log aaj is yuddh ko Hindu banaam Musalman bataate hain, unhe yeh baat jaannani chahiye:
-Mughal sena ka senapati ek Rajput tha. Aur Pratap ki sena ka harawal senapati ek Pathan.
+Mughal sena ka senapati ek Rajput tha. Aur Maharana Pratap ki sena ka harawal senapati ek Pathan.
 Yeh dharm ki ladai nahi thi. Yeh ladai thi: azaadi banaam adheenta.
 
 ---
@@ -292,7 +292,7 @@ Yeh dharm ki ladai nahi thi. Yeh ladai thi: azaadi banaam adheenta.
 Haldighati.
 [pause]
 Ek taraf Mughal sena, Raja Man Singh ke netritva mein. Saath mein Asaf Khan, aur kai Rajput aur Mughal sardaar.
-Is yuddh ko apni aankhon se dekhne wale itihaaskar Badayuni ke mutabik, Mughal sena lagbhag paanch hazaar ki thi, aur Pratap ki lagbhag teen hazaar.
+Is yuddh ko apni aankhon se dekhne wale itihaaskar Badayuni ke mutabik, Mughal sena lagbhag paanch hazaar ki thi, aur Maharana Pratap ki lagbhag teen hazaar.
 [pause]
 [tense] Subah. Sannaata. Sirf ghodon ki saans, aur hathiyaaron ki khanak.
 [pause]
@@ -312,19 +312,19 @@ Jawab mila: "Teer chalao. Koi bhi mare, faayda Islam ka hai."
 ## PART 13: CHETAK AUR MAN SINGH KA AAMNA-SAAMNA
 
 [dramatic] Aur ab, is yuddh ka sabse mashhoor pal.
-Pratap apne ghode Chetak par the.
+Maharana Pratap apne ghode Chetak par the.
 Chetak. Ek neela-safed Kathiawari ghoda. Tez, wafadaar, aur maalik ke ishaare ko samajhne wala.
 [pause]
 Kehte hain, Chetak ke muh par haathi ki soond jaisa mukhauta lagaya gaya tha. Taaki dushman ke haathi use haathi ka bachcha samajh kar hamla na karein.
 [pause]
-[tense] Bheed ke beech, Pratap ki nazar padi Mughal sena ke senapati par.
+[tense] Bheed ke beech, Maharana Pratap ki nazar padi Mughal sena ke senapati par.
 Raja Man Singh. Apne haathi par, oonche hauday mein baithe.
 [pause]
 [angry] Woh Rajput, jo Mewar ko jhukane aaya tha. Woh mehmaan, jisne bhoj chhod kar dhamki di thi.
 [pause]
-[excited] Pratap ne Chetak ko ishaara kiya. Chetak hawa mein uda!
+[excited] Maharana Pratap ne Chetak ko ishaara kiya. Chetak hawa mein uda!
 Kehte hain, Chetak ke agle pair seedhe Man Singh ke haathi ke maathe par jaa tike!
-Aur usi pal Pratap ne poori taqat se bhaala phenka!
+Aur usi pal Maharana Pratap ne poori taqat se bhaala phenka!
 [pause]
 [dramatic] Mahavat maara gaya. Lekin Man Singh, hauday mein jhuk kar, bach gaye.
 [pause]
@@ -344,12 +344,12 @@ Hakim Khan Sur aakhri dam tak lade.
 Kehte hain, maut ke baad bhi unke haath se talwar nahi chhoot rahi thi. Isliye unhe talwar ke saath hi dafnaya gaya.
 Aaj bhi Haldighati mein unki mazaar hai.
 [pause]
-[tense] Pratap ab chaaron taraf se ghir chuke the. Unke shareer par kai ghaav the. Lekin woh lad rahe the.
+[tense] Maharana Pratap ab chaaron taraf se ghir chuke the. Unke shareer par kai ghaav the. Lekin woh lad rahe the.
 Aur Mughal sena ka har sainik ek hi nishaan dhundh raha tha: woh raj-chhatra. Woh shaahi chhatri, jo sirf Maharana ke sir par hoti hai.
 [pause]
-[dramatic] Tab bheed cheerte hue aaye Jhala Maan. Bada Sadri ke sardaar. Jinka qad-kaathi kuch-kuch Pratap jaisi thi.
+[dramatic] Tab bheed cheerte hue aaye Jhala Maan. Bada Sadri ke sardaar. Jinka qad-kaathi kuch-kuch Maharana Pratap jaisi thi.
 [pause]
-Parampara kehti hai, Jhala Maan ne Pratap se kaha:
+Parampara kehti hai, Jhala Maan ne Maharana Pratap se kaha:
 [urgent] "Hukum! Mewar ko aaj aapki zaroorat hai, meri nahi. Yeh chhatra mujhe de dijiye!"
 [pause]
 Aur unhone raj-chhatra apne sir par utha liya.
@@ -365,7 +365,7 @@ Jhala Maan girte gaye, uthte gaye... aur aakhir mein, chhatra haath mein liye, v
 
 ## PART 15: CHETAK KI AAKHRI DAUD AUR "NEELA GHODA RA ASVAAR"
 
-[emotional] Ab Pratap ko maidan se nikalna tha. Aur unke paas tha sirf Chetak.
+[emotional] Ab Maharana Pratap ko maidan se nikalna tha. Aur unke paas tha sirf Chetak.
 Kata hua pair. Khoon se lathpath shareer. Phir bhi Chetak dauda.
 [pause]
 Kehte hain, raaste mein ek chauda naala aaya. Itna chauda ki saaf ghoda bhi sochta.
@@ -377,7 +377,7 @@ Aur tab, parampara kehti hai, peechhe se ek awaaz aayi:
 [shouting] "Ho... neela ghoda ra asvaar!"
 Yaani: "Arre, neele ghode ke sawaar!"
 [pause]
-Pratap mude. Aur dekha: Shakti Singh.
+Maharana Pratap mude. Aur dekha: Shakti Singh.
 Woh bhai, jo Mughal sena ke saath aaya tha.
 [pause]
 [dramatic] Lekin Shakti Singh maarne nahi aaye the.
@@ -385,9 +385,9 @@ Kehte hain, unhone peechha kar rahe dono Mughal sainikon ko maar giraya tha.
 Aur jab bhai saamne aaya, to talwar nahi, aansu nikle.
 [pause]
 [emotional] Usi pal, Chetak ne dam tod diya.
-Kehte hain, Pratap ne Chetak ka sir apni god mein rakha. Aur pehli baar, Mewar ke sher ki aankhen bheeg gayi.
+Kehte hain, Maharana Pratap ne Chetak ka sir apni god mein rakha. Aur pehli baar, Mewar ke sher ki aankhen bheeg gayi.
 [pause]
-Shakti Singh ne apna ghoda Pratap ko diya, aur kaha:
+Shakti Singh ne apna ghoda Maharana Pratap ko diya, aur kaha:
 [softly] "Bhai, aap jaiye. Mewar ko aapki zaroorat hai."
 [pause]
 [calm] Itihaaskar is milan ki kahani par ek-mat nahi hain. Lekin aaj bhi Haldighati ke paas Chetak ki samadhi hai. Aur Rajasthan ka har bachcha yeh kahani jaanta hai.
@@ -397,28 +397,28 @@ Shakti Singh ne apna ghoda Pratap ko diya, aur kaha:
 ## PART 16: HALDIGHATI KE BAAD: KAUN JEETA?
 
 [serious] To Haldighati kaun jeeta?
-Maidan Mughalon ke paas raha. Lekin Mughal sena ne Pratap ka peechha nahi kiya. Garmi, thakaan, aur pahadon mein ghaat lagaye Bhilon ka dar.
+Maidan Mughalon ke paas raha. Lekin Mughal sena ne Maharana Pratap ka peechha nahi kiya. Garmi, thakaan, aur pahadon mein ghaat lagaye Bhilon ka dar.
 [pause]
-Pratap ka priya haathi, Ram Prasad, Mughalon ke haath lag gaya.
+Maharana Pratap ka priya haathi, Ram Prasad, Mughalon ke haath lag gaya.
 Badayuni likhta hai ki Akbar ne uska naam badal kar "Pir Prasad" rakh diya.
 Aur lok-kathaon mein kaha jaata hai ki Ram Prasad ne naye maalik ke haath se khaana-paani lene se inkaar kar diya, aur dheere-dheere dam tod diya.
 [pause]
 [tense] Aur Akbar?
-Akbar ko Man Singh se ek hi cheez chahiye thi: Pratap. Zinda ya murda.
+Akbar ko Man Singh se ek hi cheez chahiye thi: Maharana Pratap. Zinda ya murda.
 Woh nahi mila. Kehte hain, Akbar itna naraz hua ki kuch samay ke liye Man Singh aur Asaf Khan ka darbaar mein aana band kar diya.
 [pause]
 [dramatic] Ab Akbar khud Mewar aaya.
-Gogunda. Udaipur. Aur phir Kumbhalgarh, Pratap ka janm-sthaan, bhi Mughalon ke kabze mein chala gaya.
+Gogunda. Udaipur. Aur phir Kumbhalgarh, Maharana Pratap ka janm-sthaan, bhi Mughalon ke kabze mein chala gaya.
 [pause]
 [slowly] Ab Mewar ke Maharana ke paas na rajdhani thi, na kila, na mehal.
 Sirf pahad. Sirf jungle. Aur kuch vafadaar log.
-[serious] Aur yahin se shuru hoti hai Pratap ki asli kahani.
+[serious] Aur yahin se shuru hoti hai Maharana Pratap ki asli kahani.
 
 ---
 
 ## PART 17: PRATIGYA: PATTE KI THAALI, GHAAS KA BISTAR
 
-[serious] Kehte hain, us raat jungle mein, Pratap ne apne sardaaron ke saamne ek pratigya li.
+[serious] Kehte hain, us raat jungle mein, Maharana Pratap ne apne sardaaron ke saamne ek pratigya li.
 [pause]
 [firm] Parampara ke anusaar unhone kaha:
 "Jab tak Chittor waapas nahi aata, main sone-chaandi ki thaali mein nahi khaunga. Patton par khaunga.
@@ -429,7 +429,7 @@ Aur jab tak Mewar azaad nahi hota, mere sir par koi taaj nahi hoga."
 Sone ki thaali ke neeche ek patta rakh kar. Aur bistar ke neeche thodi ghaas rakh kar.
 Taaki yaad rahe: Chittor abhi waapas nahi aaya.
 [pause]
-[serious] Ab Pratap ki zindagi ek yoddha ki thi, raja ki nahi.
+[serious] Ab Maharana Pratap ki zindagi ek yoddha ki thi, raja ki nahi.
 Aaj ek gufa mein. Kal ek pahad par. Parson kisi Bhil gaon mein.
 Mughal sena har jagah unhe dhundh rahi thi. Aur har baar, woh jungle mein gayab ho jaate.
 
@@ -437,10 +437,10 @@ Mughal sena har jagah unhe dhundh rahi thi. Aur har baar, woh jungle mein gayab 
 
 ## PART 18: BHIL: JUNGLE KI ANKHEIN
 
-[warm] Is daur mein Pratap ke sabse bade saathi the Bhil.
+[warm] Is daur mein Maharana Pratap ke sabse bade saathi the Bhil.
 Wahi Bhil, jinke saath Kika ka bachpan beeta tha.
 [pause]
-Kehte hain, Bhil Pratap ke parivaar ki auraton aur bachchon ko pedon par bandhi tokriyon mein, aur pahadon ki gufaon mein chhupa kar rakhte the. Raat-din pehra dete the.
+Kehte hain, Bhil Maharana Pratap ke parivaar ki auraton aur bachchon ko pedon par bandhi tokriyon mein, aur pahadon ki gufaon mein chhupa kar rakhte the. Raat-din pehra dete the.
 [pause]
 [excited] Aur ladai? Bhil yoddha raat ke andhere mein Mughal chowkiyon par toot padte.
 Teer barsate. Rasad loot lete. Ghode chura lete. Aur subah hone se pehle, pahadon mein gayab.
@@ -463,12 +463,12 @@ Lok-kathaon mein ek kahani hai, jo sunkar aaj bhi log chup ho jaate hain.
 Rani ne jungli ghaas ke beejon ko pees kar, kuch rotiyan banayi.
 Har bachche ko aadhi-aadhi roti mili.
 [pause]
-[whispers] Pratap ki chhoti beti apni roti hath mein liye baithi thi. Tabhi jhaadiyon se ek jungli billi jhapti... aur roti chheen kar bhaag gayi.
+[whispers] Maharana Pratap ki chhoti beti apni roti hath mein liye baithi thi. Tabhi jhaadiyon se ek jungli billi jhapti... aur roti chheen kar bhaag gayi.
 [pause]
 [emotional] Bachchi rone lagi.
-Aur kehte hain, us din Pratap jaisa insaan, jo talwaron ke saamne nahi jhuka, apni bhookhi beti ke aansu dekh kar andar tak toot gaya.
+Aur kehte hain, us din Maharana Pratap jaisa insaan, jo talwaron ke saamne nahi jhuka, apni bhookhi beti ke aansu dekh kar andar tak toot gaya.
 [pause]
-[serious] Kuch kahaniyan kehti hain ki us pal Pratap ne Akbar ko samjhaute ka khat likhne ka socha.
+[serious] Kuch kahaniyan kehti hain ki us pal Maharana Pratap ne Akbar ko samjhaute ka khat likhne ka socha.
 Kuch kehti hain ki unhone Mewar chhod kar door Sindh ki taraf jaane ka man bana liya.
 [pause]
 [calm] Is kahani ka koi pakka aitihasik saboot nahi hai.
@@ -481,44 +481,44 @@ Lekin itna saaf hai ki un saalon mein Maharana ke parivaar ne bhi wahi bhookh, w
 
 [curious] Ab yahan aati hai Rajasthan ki kavita-parampara ki ek sabse mashhoor ghatna.
 [pause]
-Akbar ke darbaar mein ek kavi the: Bikaner ke Prithviraj Rathore. Mughal seva mein the, lekin dil se Pratap ke prashansak.
+Akbar ke darbaar mein ek kavi the: Bikaner ke Prithviraj Rathore. Mughal seva mein the, lekin dil se Maharana Pratap ke prashansak.
 [pause]
-Parampara kehti hai ki ek din darbaar mein afwaah faili ki Pratap ne Akbar ko samjhaute ka khat bheja hai.
+Parampara kehti hai ki ek din darbaar mein afwaah faili ki Maharana Pratap ne Akbar ko samjhaute ka khat bheja hai.
 Akbar khush tha. Lekin Prithviraj ko yakeen nahi hua.
 [pause]
-Unhone Pratap ko Dingal bhasha mein kavita likh kar bheji. Uska bhaav kuch aisa tha:
+Unhone Maharana Pratap ko Dingal bhasha mein kavita likh kar bheji. Uska bhaav kuch aisa tha:
 [intense] "Pataal ji, sach batao.
 Kya main ab bhi garv se apni moonchh par taav doon...
 ya sharm se apne hi muh par haath maar loon?
-Kyunki agar Pratap bhi jhuk gaya... to Rajputana mein ab koi sir uthane wala nahi bachega."
+Kyunki agar Maharana Pratap bhi jhuk gaya... to Rajputana mein ab koi sir uthane wala nahi bachega."
 [pause]
-[dramatic] Aur parampara kehti hai, Pratap ka jawab aaya. Woh bhi kavita mein. Bhaav tha:
+[dramatic] Aur parampara kehti hai, Maharana Pratap ka jawab aaya. Woh bhi kavita mein. Bhaav tha:
 [firm, slowly] "Ekling ji ki saugandh.
 Jab tak suraj poorab se ugega...
-Pratap ke muh se Akbar ke liye 'badshah' shabd nahi niklega.
-Moonchh par taav dijiye, Prithviraj ji. Pratap ki talwar abhi zinda hai."
+Maharana Pratap ke muh se Akbar ke liye 'badshah' shabd nahi niklega.
+Moonchh par taav dijiye, Prithviraj ji. Maharana Pratap ki talwar abhi zinda hai."
 [pause]
 [serious] Yeh kavita-samvaad Charan parampara mein peedhiyon se sunaya jaata hai.
-Aur kehte hain, isi ke baad Pratap ne aakhri baar tay kar liya: na jhukna hai, na Mewar chhodna hai.
+Aur kehte hain, isi ke baad Maharana Pratap ne aakhri baar tay kar liya: na jhukna hai, na Mewar chhodna hai.
 
 ---
 
 ## PART 21: BHAMASHAH: JISNE APNA SAB KUCH DE DIYA
 
 [calm] Lekin sirf hausle se sena nahi chalti. Sena ko chahiye hathiyaar, ghode, aur khaana.
-Aur Pratap ke paas paisa khatam ho chuka tha.
+Aur Maharana Pratap ke paas paisa khatam ho chuka tha.
 [pause]
 Tab aaye Bhamashah.
-Mewar ke mantri. Ek Jain Oswal vyapari parivaar se. Pratap ke bachpan ke saathi.
+Mewar ke mantri. Ek Jain Oswal vyapari parivaar se. Maharana Pratap ke bachpan ke saathi.
 [pause]
-[warm] Kehte hain, Bhamashah Pratap se mile, aur unke saamne apni poori jama-poonji rakh di.
+[warm] Kehte hain, Bhamashah Maharana Pratap se mile, aur unke saamne apni poori jama-poonji rakh di.
 Sona, chaandi, sikke. Itna dhan, ki kehte hain pachchees hazaar sainikon ka barah saal tak kharcha chal sakta tha.
 [pause]
-Pratap ne kaha: "Bhamashah, yeh tumhari aur tumhare parivaar ki mehnat ki kamaai hai."
+Maharana Pratap ne kaha: "Bhamashah, yeh tumhari aur tumhare parivaar ki mehnat ki kamaai hai."
 [warm, firm] Aur kehte hain, Bhamashah ne jawab diya:
 "Hukum, yeh dhan Mewar ki mitti se kamaaya hai. Aaj Mewar ko iski zaroorat hai. Mewar hi nahi bacha, to yeh dhan kis kaam ka?"
 [pause]
-[slowly] Ek taraf the Pratap ke apne bhai, jo jaagiron ke laalach mein dushman ke paas chale gaye.
+[slowly] Ek taraf the Maharana Pratap ke apne bhai, jo jaagiron ke laalach mein dushman ke paas chale gaye.
 Aur doosri taraf ek vyapari, jisne apna sab kuch apne raja par luta diya.
 [pause]
 Isiliye aaj bhi Rajasthan mein, jab koi bada daan karta hai, to use kehte hain: "Yeh to Bhamashah hai."
@@ -528,16 +528,16 @@ Isiliye aaj bhi Rajasthan mein, jab koi bada daan karta hai, to use kehte hain: 
 ## PART 22: DEWAIR: JAB EK VAAR MEIN GHODA AUR SAWAAR DONO KATE
 
 [dramatic] Bhamashah ke dhan se sena phir khadi hui. Naye ghode aaye. Naye hathiyaar aaye. Bhil, Rajput, sab phir se ek jhande ke neeche.
-Aur ab Pratap ka nishana tha: Dewair. Mewar mein Mughalon ki sabse majboot chowkiyon mein se ek.
+Aur ab Maharana Pratap ka nishana tha: Dewair. Mewar mein Mughalon ki sabse majboot chowkiyon mein se ek.
 [pause]
 [tense] Wahan Mughal sena ka netritva kar rahe the Sultan Khan aur Bahlol Khan jaise sardaar.
 [pause]
-[excited] Pratap ki sena pahadon se bijli ki tarah giri!
+[excited] Maharana Pratap ki sena pahadon se bijli ki tarah giri!
 [pause]
 [dramatic] Aur ab woh pal, jo Mewar ki lok-kathaon mein sabse zyada sunaya jaata hai.
-Mughal sardaar Bahlol Khan, kavach pehne, apne ghode par, Pratap ki taraf badha.
+Mughal sardaar Bahlol Khan, kavach pehne, apne ghode par, Maharana Pratap ki taraf badha.
 [pause]
-[intense] Pratap ne apni talwar uthayi... aur ek hi vaar kiya.
+[intense] Maharana Pratap ne apni talwar uthayi... aur ek hi vaar kiya.
 [pause]
 [slowly] Kehte hain, woh vaar itna bhayanak tha, ki Bahlol Khan sir se lekar kamar tak, kavach samet, do hisson mein kat gaya... aur talwar uske ghode tak ko cheer gayi.
 Ghoda aur sawaar, dono, ek hi vaar mein.
@@ -547,7 +547,7 @@ Ghoda aur sawaar, dono, ek hi vaar mein.
 Mughal sena mein bhagdad mach gayi.
 [pause]
 [calm] Itihaaskar maante hain ki in vaaron ka varnan lok-kathaon mein badha-chadha kar kiya gaya hai. Lekin Dewair ki jeet poori tarah sach hai.
-[proud] Iske baad ek ke baad ek, Mewar ki kai Mughal chowkiyan Pratap ke haath aati gayi.
+[proud] Iske baad ek ke baad ek, Mewar ki kai Mughal chowkiyan Maharana Pratap ke haath aati gayi.
 Kai itihaaskar Dewair ko kehte hain: "Mewar ka Marathon."
 
 ---
@@ -559,17 +559,17 @@ Kai itihaaskar Dewair ko kehte hain: "Mewar ka Marathon."
 Akbar ne Mewar mein ek naya senapati bheja: Abdul Rahim Khan-e-Khana.
 Wahi Rahim, jinke dohe aaj bhi school mein padhaye jaate hain: "Rahiman dhaaga prem ka, mat todo chatkaay..."
 [pause]
-[tense] Kehte hain, ek hamle mein kunwar Amar Singh ne Rahim ke parivaar ki auraton ko bandi bana liya, aur unhe Pratap ke paas le aaye.
+[tense] Kehte hain, ek hamle mein kunwar Amar Singh ne Rahim ke parivaar ki auraton ko bandi bana liya, aur unhe Maharana Pratap ke paas le aaye.
 Amar Singh ko laga, pita khush honge.
 [pause]
-[angry] Lekin Pratap naraz ho gaye.
+[angry] Lekin Maharana Pratap naraz ho gaye.
 Parampara kehti hai, unhone Amar Singh se kaha:
 "Amar! Hum Mughalon se lad rahe hain, unki auraton se nahi.
 Rajput ki talwar auraton par nahi uthti.
 Inhe poori izzat ke saath, surakshit, waapas pahunchao."
 [pause]
 [warm] Aur aisa hi hua. Auraton ko sammaan ke saath, Rahim ke paas waapas bheja gaya.
-Kehte hain, Rahim is baat se itne prabhaavit hue ki unhone Mewar ke khilaaf apni muhim dheemi kar di, aur Pratap ki tareef mein kaha ki aisa dushman milna bhi sammaan ki baat hai.
+Kehte hain, Rahim is baat se itne prabhaavit hue ki unhone Mewar ke khilaaf apni muhim dheemi kar di, aur Maharana Pratap ki tareef mein kaha ki aisa dushman milna bhi sammaan ki baat hai.
 [pause]
 [serious] Jungle mein rehne wala, bhookha, ghira hua raja... phir bhi usool nahi chhode.
 Yahi farq hai ek yoddha aur ek mahaan yoddha mein.
@@ -581,11 +581,11 @@ Yahi farq hai ek yoddha aur ek mahaan yoddha mein.
 [calm] Dheere-dheere Akbar ka dhyaan Mewar se hat gaya.
 Uttar-pashchim mein naye khatre the. Akbar saalon tak Lahore mein raha.
 [pause]
-Aur Pratap ne is mauke ka poora fayda uthaya.
+Aur Maharana Pratap ne is mauke ka poora fayda uthaya.
 Gogunda, Kumbhalgarh, Udaipur... Chittor aur Mandalgarh jaise kuch ilaakon ko chhod kar, Mewar ka zyadatar hissa waapas aa gaya.
 [pause]
-[warm] Pratap ne Chavand ko apni nayi rajdhani banaya. Pahadon se ghira, surakshit.
-Aur ab duniya ne ek naya Pratap dekha: yoddha nahi, ek shaasak.
+[warm] Maharana Pratap ne Chavand ko apni nayi rajdhani banaya. Pahadon se ghira, surakshit.
+Aur ab duniya ne ek naya Maharana Pratap dekha: yoddha nahi, ek shaasak.
 [pause]
 Unhone gaon phir se basaye. Kheti shuru karwayi. Kuein aur talaab banwaye.
 Chavand mein Chamunda Mata ka mandir banwaya.
@@ -600,14 +600,14 @@ Aur Chavand mein chitrakala ki ek nayi shaili ka janm hua. Wahi shaili, jo aage 
 ## PART 25: AAKHRI SAANS AUR AAKHRI CHINTA
 
 [slowly] Lekin pachchees saal ki ladai ne shareer ko thaka diya tha.
-Chavand mein ek din, shikaar ke dauraan, ek bhaari dhanush kheenchte hue Pratap ko gehri andar ki chot lagi.
+Chavand mein ek din, shikaar ke dauraan, ek bhaari dhanush kheenchte hue Maharana Pratap ko gehri andar ki chot lagi.
 Aur us chot se woh phir kabhi poori tarah theek nahi ho paaye.
 [pause]
-[sad] Bistar par lete Pratap ke aas-paas sardaar jama the. Lekin Maharana bechain the.
+[sad] Bistar par lete Maharana Pratap ke aas-paas sardaar jama the. Lekin Maharana bechain the.
 [pause]
 Parampara kehti hai, ek sardaar ne poochha: "Hukum, aapke praan atke hue kyun hain? Kya chinta hai?"
 [pause]
-[weak, emotional] Pratap ne dheere se kaha:
+[weak, emotional] Maharana Pratap ne dheere se kaha:
 "Mujhe Amar ki chinta hai.
 Ek din maine dekha, Amar ki pagdi ek neechi chhat se takra gayi, aur usne naraz hokar kaha ki yeh chhat oonchi banwao.
 Mujhe dar hai... mere baad yeh aaram ke mehal banwayega. Aur Chittor kabhi waapas nahi aayega."
@@ -615,7 +615,7 @@ Mujhe dar hai... mere baad yeh aaram ke mehal banwayega. Aur Chittor kabhi waapa
 [firm] Tab saare sardaaron ne ek saath haath uthakar kasam khaayi:
 "Hukum, Ekling ji ki saugandh. Jab tak Mewar azaad nahi hota, hum aur kunwar Amar Singh chain se nahi baithenge."
 [pause]
-[slowly] Kehte hain, tab jaakar Pratap ke chehre par shaanti aayi.
+[slowly] Kehte hain, tab jaakar Maharana Pratap ke chehre par shaanti aayi.
 Aur chhappan saal ki umar mein, Mewar ka sher... hamesha ke liye so gaya.
 
 ---
@@ -632,11 +632,11 @@ Unhone us pal par ek kavita likhi, jo aaj bhi Rajasthan mein gaayi jaati hai. Us
 Jisne apni pagdi kisi ke aage nahi jhukayi.
 Jo kabhi Nauroz ke shaahi jalse mein nahi gaya.
 Jo kabhi shaahi jharokhe ke neeche khada nahi hua.
-Aaj woh Pratap chala gaya... to badshah ne daanton tale jeebh daba li, aur uski aankhon mein aansu aa gaye."
+Aaj woh Maharana Pratap chala gaya... to badshah ne daanton tale jeebh daba li, aur uski aankhon mein aansu aa gaye."
 [pause]
 [serious] Kehte hain, Dursa Adha ne yeh kavita khud Akbar ke saamne sunayi. Darbaar mein sannata chha gaya. Sab ko laga, kavi ko saza milegi.
 Lekin Akbar ne saza nahi di. Inaam diya.
-Kyunki dushman bhi jaanta tha ki Pratap kaun the.
+Kyunki dushman bhi jaanta tha ki Maharana Pratap kaun the.
 
 ---
 
@@ -659,7 +659,7 @@ Kyunki woh aise raja the, jo apni praja ke saath bhookhe rahe. Unke saath jungle
 [curious] Aur haan, internet par chalne wali baatein.
 Kya unka bhaala aur kavach mila kar do sau kilo se zyada ka tha? Iska koi pakka saboot nahi.
 Kya woh saat feet se lambe the? Yeh bhi baad ki kahaniyan hain.
-[firm] Pratap ko mahaan banane ke liye in kahaniyon ki zaroorat nahi hai. Unki asli kahani hi kaafi hai.
+[firm] Maharana Pratap ko mahaan banane ke liye in kahaniyon ki zaroorat nahi hai. Unki asli kahani hi kaafi hai.
 
 ---
 
@@ -705,20 +705,20 @@ Milte hain... agli kahani mein.
   - Akbar ki goli se Jaimal ghayal hue (Akbar ke sansmaranon mein).
   - Jauhar, saka aur katl-e-aam hua.
   - Agra mein Jaimal-Patta ki haathi par baithi moortiyan lagi (videshi yaatriyon ke vivaran mein bhi zikr hai).
-- **Raja banna (1572):** Udai Singh ne Jagmal ko uttaradhikaari banaya. Sardaaron (Krishnadas Chundawat aur anya) ne Pratap ko Maharana banaya. Jagmal Akbar ke paas gaye.
+- **Raja banna (1572):** Udai Singh ne Jagmal ko uttaradhikaari banaya. Sardaaron (Krishnadas Chundawat aur anya) ne Maharana Pratap ko Maharana banaya. Jagmal Akbar ke paas gaye.
 - **Akbar ke 4 doot (1572–73):** Jalal Khan Qurchi, Man Singh, Bhagwant Das, Todar Mal.
 - **Haldighati (18 June 1576; kuch sources 21 June):**
   - Mughal senapati Man Singh aur Asaf Khan.
   - Badayuni maujood tha: Mughal ~5,000, Mewar ~3,000. "Dono taraf Rajput" wali baat Badayuni ne khud likhi hai.
-  - Pratap ki taraf: Hakim Khan Sur (harawal), Rana Punja, Ram Shah Tanwar aur bete, Tarachand. Jhala Maan ki qurbani.
+  - Maharana Pratap ki taraf: Hakim Khan Sur (harawal), Rana Punja, Ram Shah Tanwar aur bete, Tarachand. Jhala Maan ki qurbani.
   - Ram Prasad haathi ka naam badal kar Pir Prasad rakha gaya (Badayuni).
   - Man Singh aur Asaf Khan par Akbar ki naraazgi.
 - **Haldighati ke baad:** Akbar ka Mewar abhiyan. Kumbhalgarh par Mughal kabza (1578).
 - **Bhamashah ka daan:** dhan ka aankda (25,000 sainik, 12 saal) parampara se aata hai.
 - **Dewair (1582):** Amar Singh ne Sultan Khan ko maara.
-- **Akbar Lahore mein (1585–98).** Pratap ne Mewar ka bada hissa waapas liya. Chavand rajdhani bani, Chamunda mandir bana. Chakrapani Mishra darbaar mein the. Chavand chitrakala shaili shuru hui.
+- **Akbar Lahore mein (1585–98).** Maharana Pratap ne Mewar ka bada hissa waapas liya. Chavand rajdhani bani, Chamunda mandir bana. Chakrapani Mishra darbaar mein the. Chavand chitrakala shaili shuru hui.
 - **Nidhan:** Chavand, 19 January 1597, umar 56.
-- **Dursa Adha:** Charan kavi. Pratap ki prashansa wali kavita parampara mein unke naam se hai.
+- **Dursa Adha:** Charan kavi. Maharana Pratap ki prashansa wali kavita parampara mein unke naam se hai.
 
 **Lok-katha / parampara (script mein "kehte hain" ya "parampara kehti hai" ke saath):**
 - Purohit ki maut wala shikaar-jhagda.
