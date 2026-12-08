@@ -4,3 +4,4 @@ node_modules/
 models/
 renders/
 **/node_modules/
+**/.hyperframes/artifacts/
