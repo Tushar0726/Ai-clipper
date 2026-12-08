@@ -55,7 +55,20 @@ XL_SETS = {
  ],
 }
 
+def _all_set():
+    """Every remaining part: plate prompts (tools/plates.py) re-rendered in SDXL, parts 12-13 use the hand-written XL sets."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plates import PLATES
+    out = []
+    for part, items in PLATES.items():
+        n = int(part.replace('part', ''))
+        if n < 4: continue
+        if n == 12: out += XL_SETS['part12']; continue
+        if n == 13: out += XL_SETS['part13']; continue
+        out += [('x' + k[1:], p) for k, p in items]
+    return out
+XL_SETS['all'] = None
 def main(set_name):
+    if set_name == 'all': XL_SETS['all'] = _all_set()
     items = [(k, p) for k, p in XL_SETS[set_name] if not os.path.exists(f'{OUT}/{k}.png')]
     if not items: print('nothing to do'); return
     t0 = time.time()
