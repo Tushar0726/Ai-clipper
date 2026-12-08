@@ -99,32 +99,32 @@ UNITS = [
     # Mughal army marches from Molela camp
     U('m', 'Mughal Harawal', 'cav', [(4.5, *MOL, 0), (5.2, *MOL, 1), (12, 2280, 1180, 1), (20.5, 2280, 1180, 1), (23, 2650, 1160, 1), (26, 3000, 1000, .55), (29, 2600, 1110, 1), (56, 2600, 1110, 1)]),
     U('m', 'Asaf Khan', 'cav', [(5.0, *MOL, 0), (5.7, *MOL, 1), (12.3, 2470, 1320, 1), (27, 2470, 1320, 1), (31, 2600, 1330, 1), (56, 2600, 1330, 1)]),
-    U('m', 'Mughal left', 'cav', [(5.4, *MOL, 0), (6.1, *MOL, 1), (12.5, 2420, 920, 1), (21.5, 2420, 920, 1), (25.5, 3400, 540, .5), (28, 3600, 480, 0), (56, 3600, 480, 0)]),
-    U('m', 'Mughal right', 'cav', [(5.8, *MOL, 0), (6.5, *MOL, 1), (12.8, 2500, 1540, 1), (27, 2500, 1540, 1), (31, 2600, 1530, 1), (56, 2600, 1530, 1)]),
+    U('m', 'Mughal baayan dasta', 'cav', [(5.4, *MOL, 0), (6.1, *MOL, 1), (12.5, 2420, 920, 1), (21.5, 2420, 920, 1), (25.5, 3400, 540, .5), (28, 3600, 480, 0), (56, 3600, 480, 0)]),
+    U('m', 'Mughal daayan dasta', 'cav', [(5.8, *MOL, 0), (6.5, *MOL, 1), (12.8, 2500, 1540, 1), (27, 2500, 1540, 1), (31, 2600, 1530, 1), (56, 2600, 1530, 1)]),
     U('m', 'Raja Man Singh', 'ele', [(6.2, *MOL, 0), (6.9, *MOL, 1), (13.2, 2830, 1220, 1), (56, 2830, 1220, 1)], 190, 76),
-    U('m', 'Reserve', 'inf', [(6.8, *MOL, 0), (7.5, *MOL, 1), (13.6, 3020, 1360, 1), (56, 3020, 1360, 1)]),
+    U('m', 'Reserve sena', 'inf', [(6.8, *MOL, 0), (7.5, *MOL, 1), (13.6, 3020, 1360, 1), (56, 3020, 1360, 1)]),
     # Mewar army in the pass and hills
     U('r', 'Hakim Khan Sur', 'cav', [(12.6, 1640, 1170, 0), (13.3, 1640, 1170, 1), (18, 1640, 1170, 1), (20.5, 2160, 1170, 1), (23, 2520, 1150, 1), (27, 2290, 1110, 1), (56, 2290, 1110, 1)]),
     U('r', 'Ram Shah Tanwar', 'cav', [(13.4, 1560, 900, 0), (14.1, 1560, 900, 1), (19, 1560, 900, 1), (22, 2040, 1010, 1), (27, 2290, 920, 1), (56, 2290, 920, 1)]),
     U('r', 'Maharana Pratap', 'cav', [(14.2, 1300, 1170, 0), (14.9, 1300, 1170, 1), (20, 1300, 1170, 1), (24, 1900, 1220, 1), (36.5, 2150, 1220, 1), (39.5, 2640, 1220, 1), (45.5, 2640, 1220, 1), (47.5, 2100, 1180, 1), (52, 1000, 1210, 1), (56, 600, 1260, 1)], 190, 76),
     U('r', 'Jhala Maan', 'cav', [(15.0, 1460, 1400, 0), (15.7, 1460, 1400, 1), (20, 1460, 1400, 1), (24, 2000, 1380, 1), (27, 2290, 1330, 1), (44, 2290, 1330, 1), (46.5, 2640, 1225, 1), (56, 2640, 1225, 1)]),
-    U('r', 'Rana Punja (Bhil archers)', 'arc', [(15.8, 1120, 820, 0), (16.5, 1120, 820, 1), (56, 1120, 820, 1)], 260, 80),
-    U('r', 'Bhil archers', 'arc', [(16.4, 1150, 1560, 0), (17.1, 1150, 1560, 1), (56, 1150, 1560, 1)], 200, 80),
+    U('r', 'Rana Punja (Bhil teer-andaaz)', 'arc', [(15.8, 1120, 820, 0), (16.5, 1120, 820, 1), (56, 1120, 820, 1)], 260, 80),
+    U('r', 'Bhil teer-andaaz', 'arc', [(16.4, 1150, 1560, 0), (17.1, 1150, 1560, 1), (56, 1150, 1560, 1)], 200, 80),
 ]
 BURSTS = [(20.6, 2300, 1170, 1.2), (21.2, 2400, 1120, .9), (22.6, 2560, 1150, 1.0), (27.6, 2445, 1110, 1.0), (28.6, 2445, 1330, .9), (29.6, 2445, 930, .8), (31, 2445, 1220, .9),
           (32.5, 2445, 1110, 1.1), (34, 2445, 1330, .8), (39.3, 2740, 1220, 1.4), (41.5, 2445, 1110, .8), (45, 2700, 1225, 1.1)]
 ARROWS = [  # side, t0, t1, points, label
-    ('m', 4.8, 11.5, [MOL, (3000, 900), (2500, 1150)], 'Mughal army from Molela camp'),
-    ('r', 18.0, 20.3, [(1700, 1170), (1950, 1160), (2200, 1170)], 'Harawal charge'),
-    ('m', 21.8, 25.5, [(2420, 930), (2900, 760), (3350, 560)], 'Mughal flank breaks, flees'),
-    ('r', 36.6, 39.4, [(2160, 1220), (2400, 1220), (2700, 1220)], 'Maharana Pratap attacks Man Singh'),
-    ('r', 46.0, 51.5, [(2480, 1200), (1900, 1180), (1300, 1170), (700, 1260)], 'Maharana Pratap leaves the field'),
+    ('m', 4.8, 11.5, [MOL, (3000, 900), (2500, 1150)], 'Molela se Mughal sena'),
+    ('r', 18.0, 20.3, [(1700, 1170), (1950, 1160), (2200, 1170)], 'Harawal ka hamla'),
+    ('m', 21.8, 25.5, [(2420, 930), (2900, 760), (3350, 560)], 'Mughal dasta toota, bhaaga'),
+    ('r', 36.6, 39.4, [(2160, 1220), (2400, 1220), (2700, 1220)], 'Man Singh par hamla'),
+    ('r', 46.0, 51.5, [(2480, 1200), (1900, 1180), (1300, 1170), (700, 1260)], 'Maharana Pratap ranbhoomi se nikle'),
 ]
-CAPS = [(0.4, 4.4, 'HALDIGHATI', '18 June 1576 · schematic battle map'), (4.6, 12.4, '1 · THE MUGHAL ARMY ARRIVES', 'Raja Man Singh marches from the camp at Molela'),
-        (12.6, 17.8, '2 · MEWAR WAITS IN THE PASS', 'Maharana Pratap\'s army in the narrow Haldighati pass'), (18, 26.5, '3 · THE FIRST STRIKE', 'Hakim Khan Sur\'s harawal smashes the Mughal front'),
-        (26.7, 36.2, '4 · RAKT TALAI', 'Fierce hand-to-hand fighting on the plain near Khamnor'), (36.4, 43.8, '5 · CHETAK & MAN SINGH', 'Maharana Pratap charges the Mughal commander\'s elephant'),
-        (44, 55.5, '6 · JHALA MAAN\'S SACRIFICE', 'Jhala Maan takes the royal umbrella; Maharana Pratap withdraws')]
-PLACES = [(3380, 560, 'MOLELA', 'Mughal camp'), (2720, 760, 'KHAMNOR', ''), (2160, 1420, 'RAKT TALAI', ''), (900, 1110, 'HALDIGHATI PASS', ''), (600, 300, 'BANAS RIVER', '')]
+CAPS = [(0.4, 4.4, 'HALDIGHATI', '18 June 1576 · yuddh ka naksha'), (4.6, 12.4, '1 · MUGHAL SENA KA AAGMAN', 'Raja Man Singh Molela ke padaav se nikle'),
+        (12.6, 17.8, '2 · GHAATI MEIN MEWAR', 'Haldighati ki sankari ghaati mein Maharana Pratap ki sena'), (18, 26.5, '3 · PEHLA VAAR', 'Hakim Khan Sur ke harawal ne Mughal sena ka agla hissa toda'),
+        (26.7, 36.2, '4 · RAKT TALAI', 'Khamnor ke paas maidaan mein ghamasaan yuddh'), (36.4, 43.8, '5 · CHETAK AUR MAN SINGH', 'Maharana Pratap ka Mughal senapati ke haathi par hamla'),
+        (44, 55.5, '6 · JHALA MAAN KA BALIDAAN', 'Jhala Maan ne shahi chhatra liya, Maharana Pratap ranbhoomi se nikle')]
+PLACES = [(3380, 560, 'MOLELA', 'Mughal padaav'), (2720, 760, 'KHAMNOR', ''), (2160, 1420, 'RAKT TALAI', ''), (900, 1110, 'HALDIGHATI GHAATI', ''), (600, 300, 'BANAS NADI', '')]
 def cam(t):
     keys = [(0, 1900, 1080, .5), (4.5, 2700, 1000, .62), (12.5, 2300, 1150, .7), (17.5, 1800, 1170, .62), (26, 2450, 1200, .8), (36, 2500, 1220, .95), (43.5, 2550, 1220, 1.0), (47, 1900, 1200, .75), (56, 1800, 1150, .55)]
     for a, b in zip(keys, keys[1:]):
@@ -269,7 +269,7 @@ def frame(t):
         if a <= .01: continue
         px, py = S(x, y); w, h = un.w * z, un.h * z; col = SAF if un.side == 'r' else MUG
         jit = 0
-        if T['melee0'] < t < T['melee1'] and un.name not in ('Reserve', 'Rana Punja (Bhil archers)', 'Bhil archers'): jit = 4 * z * math.sin(t * 17 + x)
+        if T['melee0'] < t < T['melee1'] and un.name not in ('Reserve sena', 'Rana Punja (Bhil teer-andaaz)', 'Bhil teer-andaaz'): jit = 4 * z * math.sin(t * 17 + x)
         px += jit
         al = int(235 * a)
         vx, vy = un.vel(t); moving = math.hypot(vx, vy) > 40
