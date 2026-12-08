@@ -117,15 +117,15 @@ PLATES = {
   ("p18_a", "woven baskets hanging high in trees, rajput children hidden, bhil guards below with bows, forest"),
   ("p18_b", "bhil archers ambushing a mughal outpost at night, flaming arrows, chaos"),
   ("p18_c", "maze-like aravalli forest hills from above, mist, tiny mughal patrol lost"),
-  ("p18_d", "royal coat of arms with a rajput warrior and a bhil archer on either side, sun emblem, gold"),
+  ("p18_d", "ornate golden royal sun emblem on a heraldic shield on dark red cloth, rajput crest, crossed spears, no people"),
  ],
  "part19": [
   ("p19_a", "rajput queen grinding wild grass seeds on stone in forest cave, children watching, dim firelight"),
   ("p19_b", "wild cat running off with a piece of flatbread in the forest, little girl crying from behind"),
-  ("p19_c", f"{MP} sitting alone by a dying fire at night, head bowed, silhouette, sorrow"),
+  ("p19_c", "lone rajput warrior sitting by a dying campfire in a rock cave at night, head bowed, seen from behind, silhouette, sorrow"),
  ],
  "part20": [
-  ("p20_a", "poet writing on a palm leaf by candlelight in a mughal palace room, quill, ink"),
+  ("p20_a", "male poet in rajasthani turban writing on paper by an oil lamp, sitting on a floor carpet in a mughal palace room, night"),
   ("p20_b", "messenger riding at night through desert with a sealed letter, moonlight"),
   ("p20_c", f"{MP} reading a letter by torchlight in a cave, then raising his sword, silhouette, determination"),
  ],
@@ -137,7 +137,7 @@ PLATES = {
  "part22": [
   ("p22_a", f"new rajput army assembling with fresh horses and weapons, saffron banners, sunrise, hills"),
   ("p22_b", "mughal fortified outpost of dewair in a mountain valley, walls and tents"),
-  ("p22_c", f"{MEWAR} descending from mountains like lightning on mughal camp, dust, epic"),
+  ("p22_c", "rajput cavalry in saffron turbans charging down dry rocky aravalli hills onto a mughal camp, dust clouds, epic wide"),
   ("p22_d", "rajput warrior king's sword strike cleaving an armoured rider and horse, flash of light, epic silhouette"),
   ("p22_e", "young rajput prince hurling a spear through an armoured horseman, dust explosion, silhouette"),
   ("p22_f", "mughal soldiers fleeing from burning outpost, rajput victory banners raised"),
