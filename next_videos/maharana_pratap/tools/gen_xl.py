@@ -69,7 +69,7 @@ def main(set_name):
     unet.load_state_dict(load_file(hf_hub_download('ByteDance/SDXL-Lightning', 'sdxl_lightning_4step_unet.safetensors'))); unet.eval()
     vae = AutoencoderKL.from_pretrained('madebyollin/sdxl-vae-fp16-fix', torch_dtype=torch.float32)
     pipe = StableDiffusionXLPipeline.from_pretrained(BASE, unet=unet, vae=vae, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32)
-    pipe.scheduler = EulerDiscreteScheduler.from_config(sched_cfg, timestep_spacing='trailing'); pipe.enable_vae_tiling(); pipe.enable_vae_slicing()
+    pipe.scheduler = EulerDiscreteScheduler.from_config(sched_cfg, timestep_spacing='trailing'); pipe.vae.enable_tiling(); pipe.vae.enable_slicing()
     for k, p in items:
         t1 = time.time(); pe, _, ppe, _ = emb[k]
         g = torch.Generator().manual_seed(abs(hash(k)) % 2**31)
