@@ -1,0 +1,269 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "tiny",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 384,
+			"head": 6,
+			"layer": 4
+		},
+		"text": {
+			"ctx": 448,
+			"state": 384,
+			"head": 6,
+			"layer": 4
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/.cache/hyperframes/whisper/models/ggml-tiny.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,840"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4840
+			},
+			"text": " In 793, a raid on a quiet island changed Europe forever.",
+			"tokens": [
+				{
+					"text": "[_BEG_]",
+					"timestamps": {
+						"from": "00:00:00,000",
+						"to": "00:00:00,000"
+					},
+					"offsets": {
+						"from": 0,
+						"to": 0
+					},
+					"id": 50363,
+					"p": 0.993331,
+					"t_dtw": -1
+				},
+				{
+					"text": " In",
+					"timestamps": {
+						"from": "00:00:00,020",
+						"to": "00:00:00,200"
+					},
+					"offsets": {
+						"from": 20,
+						"to": 200
+					},
+					"id": 554,
+					"p": 0.924528,
+					"t_dtw": -1
+				},
+				{
+					"text": " 7",
+					"timestamps": {
+						"from": "00:00:00,200",
+						"to": "00:00:00,520"
+					},
+					"offsets": {
+						"from": 200,
+						"to": 520
+					},
+					"id": 767,
+					"p": 0.881201,
+					"t_dtw": -1
+				},
+				{
+					"text": "93",
+					"timestamps": {
+						"from": "00:00:00,520",
+						"to": "00:00:01,150"
+					},
+					"offsets": {
+						"from": 520,
+						"to": 1150
+					},
+					"id": 6052,
+					"p": 0.995904,
+					"t_dtw": -1
+				},
+				{
+					"text": ",",
+					"timestamps": {
+						"from": "00:00:01,150",
+						"to": "00:00:01,250"
+					},
+					"offsets": {
+						"from": 1150,
+						"to": 1250
+					},
+					"id": 11,
+					"p": 0.927009,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:01,460",
+						"to": "00:00:01,460"
+					},
+					"offsets": {
+						"from": 1460,
+						"to": 1460
+					},
+					"id": 257,
+					"p": 0.912338,
+					"t_dtw": -1
+				},
+				{
+					"text": " raid",
+					"timestamps": {
+						"from": "00:00:01,630",
+						"to": "00:00:01,880"
+					},
+					"offsets": {
+						"from": 1630,
+						"to": 1880
+					},
+					"id": 9513,
+					"p": 0.993059,
+					"t_dtw": -1
+				},
+				{
+					"text": " on",
+					"timestamps": {
+						"from": "00:00:01,880",
+						"to": "00:00:02,090"
+					},
+					"offsets": {
+						"from": 1880,
+						"to": 2090
+					},
+					"id": 319,
+					"p": 0.996179,
+					"t_dtw": -1
+				},
+				{
+					"text": " a",
+					"timestamps": {
+						"from": "00:00:02,090",
+						"to": "00:00:02,160"
+					},
+					"offsets": {
+						"from": 2090,
+						"to": 2160
+					},
+					"id": 257,
+					"p": 0.980858,
+					"t_dtw": -1
+				},
+				{
+					"text": " quiet",
+					"timestamps": {
+						"from": "00:00:02,180",
+						"to": "00:00:02,720"
+					},
+					"offsets": {
+						"from": 2180,
+						"to": 2720
+					},
+					"id": 5897,
+					"p": 0.945893,
+					"t_dtw": -1
+				},
+				{
+					"text": " island",
+					"timestamps": {
+						"from": "00:00:02,720",
+						"to": "00:00:03,310"
+					},
+					"offsets": {
+						"from": 2720,
+						"to": 3310
+					},
+					"id": 7022,
+					"p": 0.990353,
+					"t_dtw": -1
+				},
+				{
+					"text": " changed",
+					"timestamps": {
+						"from": "00:00:03,430",
+						"to": "00:00:03,810"
+					},
+					"offsets": {
+						"from": 3430,
+						"to": 3810
+					},
+					"id": 3421,
+					"p": 0.924485,
+					"t_dtw": -1
+				},
+				{
+					"text": " Europe",
+					"timestamps": {
+						"from": "00:00:03,900",
+						"to": "00:00:04,170"
+					},
+					"offsets": {
+						"from": 3900,
+						"to": 4170
+					},
+					"id": 2031,
+					"p": 0.999394,
+					"t_dtw": -1
+				},
+				{
+					"text": " forever",
+					"timestamps": {
+						"from": "00:00:04,370",
+						"to": "00:00:04,630"
+					},
+					"offsets": {
+						"from": 4370,
+						"to": 4630
+					},
+					"id": 8097,
+					"p": 0.987423,
+					"t_dtw": -1
+				},
+				{
+					"text": ".",
+					"timestamps": {
+						"from": "00:00:04,630",
+						"to": "00:00:04,760"
+					},
+					"offsets": {
+						"from": 4630,
+						"to": 4760
+					},
+					"id": 13,
+					"p": 0.957565,
+					"t_dtw": -1
+				},
+				{
+					"text": "[_TT_242]",
+					"timestamps": {
+						"from": "00:00:04,840",
+						"to": "00:00:04,840"
+					},
+					"offsets": {
+						"from": 4840,
+						"to": 4840
+					},
+					"id": 50605,
+					"p": 0.0726928,
+					"t_dtw": -1
+				}
+			]
+		}
+	]
+}
