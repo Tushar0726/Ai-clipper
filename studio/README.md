@@ -49,3 +49,10 @@ Other commands:
 - `test/words.json`: Whisper word timings for that line.
 
 To rebuild it: `cd test-video && npx hyperframes render -o ../test/studio_test.mp4`
+
+## Lemo-Opuscar (film style library)
+- Cloned to `studio/vendor/lemo-opuscar` (not committed; re-clone: `git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git studio/vendor/lemo-opuscar`).
+- Deps installed inside it (node_modules, .venv with core/voice/music tiers); browser in `studio/vendor/.pw`.
+- ffmpeg 7 static in `studio/bin` (system ffmpeg 6.1 is too old for it).
+- Use: `cd studio/vendor/lemo-opuscar && export PATH=$PWD/../../bin:$PATH PLAYWRIGHT_BROWSERS_PATH=$PWD/../.pw`
+- Films you make are yours (commercial OK, no credit needed); the STYLE.md docs are CC BY-NC (fine for making your own films).
