@@ -1,0 +1,285 @@
+"""Animated Haldighati battle map (schematic, not to scale): terrain, unit blocks with icons, marches with dust,
+charges, clash bursts, smoke, captions, camera moves. Output: maps/Haldighati_battle_map.mp4
+usage: python3 battle_map.py [--still t1,t2,..]"""
+import os, sys, math, subprocess, numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from scipy.signal import butter, sosfilt
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__)); MPD = os.path.dirname(HERE)
+FF = os.path.abspath(f'{MPD}/../../studio/bin/ffmpeg'); FONTS = os.path.abspath(f'{MPD}/../../bharat_itihaas/assets/fonts')
+F = lambda n, s: ImageFont.truetype(f'{FONTS}/{n}', s)
+W, H, FPS = 1920, 1080, 24
+WW, WH = 3840, 2160                                     # world size
+rng = np.random.default_rng(4)
+def ss(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+def seg(t, a, b): return min(1, max(0, (t - a) / (b - a)))
+def lerp(a, b, u): return a + (b - a) * u
+SAF, MUG, INK = (214, 112, 24), (40, 120, 70), (52, 36, 24)
+
+# ---------------- terrain (world) ----------------
+PASS = [(160, 1320), (420, 1250), (650, 1300), (900, 1210), (1150, 1240), (1400, 1150), (1650, 1170), (1900, 1100)]
+RIVER = [(-50, 330), (600, 420), (1300, 360), (2000, 470), (2700, 400), (3400, 520), (3900, 470)]
+def smooth_poly(pts, n=24):
+    pts = np.array(pts, np.float32); out = []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]
+        for k in range(n):
+            t = k / n; t2, t3 = t * t, t * t * t
+            out.append(.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    out.append(pts[-1]); return np.array(out)
+def terrain():
+    r = np.random.default_rng(9)
+    def noise(cell, seed):
+        g = np.random.default_rng(seed).standard_normal((WH // cell + 2, WW // cell + 2)).astype(np.float32)
+        return cv2.resize(g, (WW, WH), interpolation=cv2.INTER_CUBIC)
+    yy, xx = np.mgrid[0:WH, 0:WW].astype(np.float32)
+    h = .55 * noise(220, 1) + .3 * noise(90, 2) + .15 * noise(40, 3)
+    hills = np.clip((2050 - xx) / 350, 0, 1)                                                       # Aravalli to the west
+    hills = np.maximum(hills, np.clip((260 - yy) / 260, 0, 1) * .6)                            # northern ridge
+    m = np.zeros((WH, WW), np.uint8); cv2.polylines(m, [smooth_poly(PASS).astype(np.int32)], False, 255, 150)
+    passm = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 25)
+    elev = np.clip(hills * (1.0 + .6 * h) - passm * 1.3, 0, 2)
+    gx = cv2.Sobel(elev, cv2.CV_32F, 1, 0, ksize=5); gy = cv2.Sobel(elev, cv2.CV_32F, 0, 1, ksize=5)
+    shade = np.clip(1 - .03 * (gx * .7 + gy * .7), .45, 1.35)
+    paper = np.array([228, 210, 170], np.float32) * (1 + .03 * noise(60, 7) + .015 * r.standard_normal((WH, WW)).astype(np.float32))[..., None]
+    hillc = np.array([150, 112, 66], np.float32); plain = np.array([222, 196, 140], np.float32)            # haldi-yellow plain
+    k = np.clip(elev, 0, 1)[..., None]
+    img = paper * .55 + (plain * (1 - k) + hillc * k) * .45
+    img = img * shade[..., None]
+    # pass floor: bright turmeric
+    img = img * (1 - passm[..., None] * .5) + np.array([236, 190, 90], np.float32) * passm[..., None] * .5
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    # contour hatching on hills
+    for _ in range(7000):
+        x, y = r.uniform(0, 2100), r.uniform(0, WH)
+        e = elev[int(y), int(x)]
+        if e < .45 or passm[int(y), int(x)] > .2: continue
+        s = 10 + 14 * min(1, e); d.line((x - s, y + s * .5, x, y - s * .5, x + s, y + s * .5), fill=(90, 62, 36), width=4); d.line((x, y - s * .5, x + s, y + s * .5), fill=(60, 40, 22), width=5)
+    # cliff edges of the narrow pass
+    sp = smooth_poly(PASS)
+    for off in (-78, 78):
+        edge = [(x, y + off) for x, y in sp]; d.line(edge, fill=(70, 45, 25), width=7)
+        for i in range(0, len(edge), 3):
+            x, y = edge[i]; d.line((x, y, x + r.uniform(-8, 8), y + (26 if off > 0 else -26)), fill=(80, 52, 30), width=4)
+    # river Banas
+    rv = smooth_poly(RIVER); d.line([tuple(p) for p in rv], fill=(90, 130, 150), width=22); d.line([tuple(p) for p in rv], fill=(140, 175, 190), width=10)
+    # Rakt Talai pond, trees, fields, villages
+    d.ellipse((2060, 1300, 2260, 1400), fill=(120, 150, 160), outline=(80, 100, 110), width=4)
+    for _ in range(140):
+        x, y = r.uniform(2100, 3800), r.uniform(600, 2100)
+        if r.random() < .5: d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(110, 120, 70)); d.line((x, y + 14, x, y + 26), fill=(80, 60, 40), width=4)
+    for _ in range(40):
+        x, y = r.uniform(2300, 3700), r.uniform(1500, 2100); w = r.uniform(80, 180)
+        d.rectangle((x, y, x + w, y + w * .6), outline=(170, 140, 90), width=2)
+    for cx, cy in [(2720, 850), (3380, 640)]:
+        for _ in range(12):
+            x, y = cx + r.uniform(-70, 70), cy + r.uniform(-50, 50); d.rectangle((x, y, x + 22, y + 16), fill=(140, 90, 60)); d.polygon([(x - 4, y), (x + 11, y - 12), (x + 26, y)], fill=(110, 60, 40))
+    im = im.filter(ImageFilter.GaussianBlur(.6))
+    a = np.asarray(im).astype(np.float32) / 255
+    vig = 1 - .35 * np.clip(np.hypot((xx - WW / 2) / (WW / 2), (yy - WH / 2) / (WH / 2)) - .6, 0, 1)
+    return a * vig[..., None]
+
+# ---------------- units ----------------
+class U:
+    def __init__(s, side, name, kind, keys, w=170, h=70):
+        s.side, s.name, s.kind, s.keys, s.w, s.h = side, name, kind, keys, w, h   # keys: [(t, x, y, alpha)]
+    def at(s, t):
+        k = s.keys
+        if t <= k[0][0]: return k[0][1:]
+        for a, b in zip(k, k[1:]):
+            if t <= b[0]:
+                u = ss((t - a[0]) / max(1e-6, b[0] - a[0])); return tuple(lerp(p, q, u) for p, q in zip(a[1:], b[1:]))
+        return k[-1][1:]
+    def vel(s, t): a = s.at(t - .05); b = s.at(t + .05); return ((b[0] - a[0]) / .1, (b[1] - a[1]) / .1)
+
+T = dict(reveal=0, march0=4.5, march1=12.5, mewar0=12.5, mewar1=17, charge0=18, clash=20.5, flee0=21.5, flee1=26, melee0=27, melee1=36, pratap0=36.5, pratap1=40, jhala0=44, withdraw0=45.5, withdraw1=52, end=56)
+MOL = (3380, 640)
+UNITS = [
+    # Mughal army marches from Molela camp
+    U('m', 'Mughal Harawal', 'cav', [(4.5, *MOL, 0), (5.2, *MOL, 1), (12, 2280, 1180, 1), (20.5, 2280, 1180, 1), (23, 2650, 1160, 1), (26, 3000, 1000, .55), (29, 2600, 1110, 1), (56, 2600, 1110, 1)]),
+    U('m', 'Asaf Khan', 'cav', [(5.0, *MOL, 0), (5.7, *MOL, 1), (12.3, 2470, 1320, 1), (27, 2470, 1320, 1), (31, 2600, 1330, 1), (56, 2600, 1330, 1)]),
+    U('m', 'Mughal left', 'cav', [(5.4, *MOL, 0), (6.1, *MOL, 1), (12.5, 2420, 920, 1), (21.5, 2420, 920, 1), (25.5, 3400, 540, .5), (28, 3600, 480, 0), (56, 3600, 480, 0)]),
+    U('m', 'Mughal right', 'cav', [(5.8, *MOL, 0), (6.5, *MOL, 1), (12.8, 2500, 1540, 1), (27, 2500, 1540, 1), (31, 2600, 1530, 1), (56, 2600, 1530, 1)]),
+    U('m', 'Raja Man Singh', 'ele', [(6.2, *MOL, 0), (6.9, *MOL, 1), (13.2, 2830, 1220, 1), (56, 2830, 1220, 1)], 190, 76),
+    U('m', 'Reserve', 'inf', [(6.8, *MOL, 0), (7.5, *MOL, 1), (13.6, 3020, 1360, 1), (56, 3020, 1360, 1)]),
+    # Mewar army in the pass and hills
+    U('r', 'Hakim Khan Sur', 'cav', [(12.6, 1640, 1170, 0), (13.3, 1640, 1170, 1), (18, 1640, 1170, 1), (20.5, 2160, 1170, 1), (23, 2520, 1150, 1), (27, 2290, 1110, 1), (56, 2290, 1110, 1)]),
+    U('r', 'Ram Shah Tanwar', 'cav', [(13.4, 1560, 900, 0), (14.1, 1560, 900, 1), (19, 1560, 900, 1), (22, 2040, 1010, 1), (27, 2290, 920, 1), (56, 2290, 920, 1)]),
+    U('r', 'Maharana Pratap', 'cav', [(14.2, 1300, 1170, 0), (14.9, 1300, 1170, 1), (20, 1300, 1170, 1), (24, 1900, 1220, 1), (36.5, 2150, 1220, 1), (39.5, 2640, 1220, 1), (45.5, 2640, 1220, 1), (47.5, 2100, 1180, 1), (52, 1000, 1210, 1), (56, 600, 1260, 1)], 190, 76),
+    U('r', 'Jhala Maan', 'cav', [(15.0, 1460, 1400, 0), (15.7, 1460, 1400, 1), (20, 1460, 1400, 1), (24, 2000, 1380, 1), (27, 2290, 1330, 1), (44, 2290, 1330, 1), (46.5, 2640, 1225, 1), (56, 2640, 1225, 1)]),
+    U('r', 'Rana Punja (Bhil archers)', 'arc', [(15.8, 1120, 820, 0), (16.5, 1120, 820, 1), (56, 1120, 820, 1)], 260, 80),
+    U('r', 'Bhil archers', 'arc', [(16.4, 1150, 1560, 0), (17.1, 1150, 1560, 1), (56, 1150, 1560, 1)], 200, 80),
+]
+BURSTS = [(20.6, 2300, 1170, 1.2), (21.2, 2400, 1120, .9), (22.6, 2560, 1150, 1.0), (27.6, 2445, 1110, 1.0), (28.6, 2445, 1330, .9), (29.6, 2445, 930, .8), (31, 2445, 1220, .9),
+          (32.5, 2445, 1110, 1.1), (34, 2445, 1330, .8), (39.3, 2740, 1220, 1.4), (41.5, 2445, 1110, .8), (45, 2700, 1225, 1.1)]
+ARROWS = [  # side, t0, t1, points, label
+    ('m', 4.8, 11.5, [MOL, (3000, 900), (2500, 1150)], 'Mughal army from Molela camp'),
+    ('r', 18.0, 20.3, [(1700, 1170), (1950, 1160), (2200, 1170)], 'Harawal charge'),
+    ('m', 21.8, 25.5, [(2420, 930), (2900, 760), (3350, 560)], 'Mughal flank breaks, flees'),
+    ('r', 36.6, 39.4, [(2160, 1220), (2400, 1220), (2700, 1220)], 'Maharana Pratap attacks Man Singh'),
+    ('r', 46.0, 51.5, [(2480, 1200), (1900, 1180), (1300, 1170), (700, 1260)], 'Maharana Pratap leaves the field'),
+]
+CAPS = [(0.4, 4.4, 'HALDIGHATI', '18 June 1576 · schematic battle map'), (4.6, 12.4, '1 · THE MUGHAL ARMY ARRIVES', 'Raja Man Singh marches from the camp at Molela'),
+        (12.6, 17.8, '2 · MEWAR WAITS IN THE PASS', 'Maharana Pratap\'s army in the narrow Haldighati pass'), (18, 26.5, '3 · THE FIRST STRIKE', 'Hakim Khan Sur\'s harawal smashes the Mughal front'),
+        (26.7, 36.2, '4 · RAKT TALAI', 'Fierce hand-to-hand fighting on the plain near Khamnor'), (36.4, 43.8, '5 · CHETAK & MAN SINGH', 'Maharana Pratap charges the Mughal commander\'s elephant'),
+        (44, 55.5, '6 · JHALA MAAN\'S SACRIFICE', 'Jhala Maan takes the royal umbrella; Maharana Pratap withdraws')]
+PLACES = [(3380, 560, 'MOLELA', 'Mughal camp'), (2720, 760, 'KHAMNOR', ''), (2160, 1420, 'RAKT TALAI', ''), (900, 1110, 'HALDIGHATI PASS', ''), (600, 300, 'BANAS RIVER', '')]
+def cam(t):
+    keys = [(0, 1900, 1080, .5), (4.5, 2700, 1000, .62), (12.5, 2300, 1150, .7), (17.5, 1800, 1170, .62), (26, 2450, 1200, .8), (36, 2500, 1220, .95), (43.5, 2550, 1220, 1.0), (47, 1900, 1200, .75), (56, 1800, 1150, .55)]
+    for a, b in zip(keys, keys[1:]):
+        if t <= b[0]: u = ss((t - a[0]) / (b[0] - a[0])); return tuple(lerp(p, q, u) for p, q in zip(a[1:], b[1:]))
+    return keys[-1][1:]
+
+# ---------------- drawing ----------------
+BASE = None
+SMOKE = []   # (t0, x, y, r)
+for t0, x, y, s in BURSTS:
+    for k in range(6): SMOKE.append((t0 + k * .08, x + rng.normal(0, 40), y + rng.normal(0, 30), 60 * s * rng.uniform(.7, 1.3)))
+def unit_icon(d, x, y, kind, col, z, a):
+    s = 26 * z; c = (255, 245, 225, a)
+    if kind == 'cav':      # horse head chevron + lance
+        d.line([(x - s, y + s * .5), (x - s * .2, y - s * .6), (x + s * .5, y - s * .3), (x + s * .9, y + s * .1)], fill=c, width=max(2, int(4 * z)))
+        d.line([(x - s * .9, y - s * .9), (x + s, y + s * .9)], fill=c, width=max(1, int(3 * z)))
+    elif kind == 'ele':    # elephant: body + trunk
+        d.ellipse((x - s, y - s * .6, x + s * .6, y + s * .5), outline=c, width=max(2, int(4 * z)))
+        d.arc((x - s * 1.5, y - s * .3, x - s * .5, y + s * .9), 90, 270, fill=c, width=max(2, int(4 * z)))
+    elif kind == 'arc':    # bow
+        d.arc((x - s * .6, y - s, x + s * .6, y + s), 270, 90, fill=c, width=max(2, int(4 * z))); d.line([(x, y - s), (x, y + s)], fill=c, width=max(1, int(2 * z)))
+        d.line([(x - s * .9, y), (x + s * .7, y)], fill=c, width=max(1, int(2 * z)))
+    else:
+        for i in (-1, 0, 1): d.line([(x + i * s * .5, y - s * .7), (x + i * s * .5, y + s * .7)], fill=c, width=max(2, int(4 * z)))
+def frame(t):
+    global BASE
+    if BASE is None: BASE = terrain()
+    cx, cy, z = cam(t)
+    M = np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]])
+    bg = cv2.warpAffine(BASE, M, (W, H), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    S = lambda x, y: (x * z + W / 2 - cx * z, y * z + H / 2 - cy * z)
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov, 'RGBA')
+    fl, fs = F('Cinzel.ttf', max(18, int(34 * z / .7))), F('Cormorant.ttf', max(16, int(28 * z / .7)))
+    rev = ss(seg(t, .3, 2.5))
+    for x, y, n, sub in PLACES:
+        px, py = S(x, y); a = int(230 * rev); d.text((px - d.textlength(n, font=fl) / 2, py), n, font=fl, fill=(*INK, a))
+        if sub: d.text((px - d.textlength(sub, font=fs) / 2, py + 40 * z / .7), sub, font=fs, fill=(110, 80, 50, a))
+    # arrows
+    for side, t0, t1, pts, lab in ARROWS:
+        if t < t0: continue
+        u = ss(seg(t, t0, t1)); fade = 1 - ss(seg(t, t1 + 4, t1 + 6))
+        if fade <= 0: continue
+        sp = smooth_poly(pts, 30); n = max(2, int(len(sp) * u)); pp = [S(*p) for p in sp[:n]]
+        col = SAF if side == 'r' else (170, 40, 30); a = int(220 * fade)
+        d.line(pp, fill=(*col, a), width=max(6, int(22 * z)), joint='curve')
+        if n >= 2:
+            (x0, y0), (x1, y1) = pp[-2], pp[-1]; ang = math.atan2(y1 - y0, x1 - x0); s = 46 * z / .7
+            d.polygon([(x1 + math.cos(ang) * s, y1 + math.sin(ang) * s), (x1 + math.cos(ang + 2.3) * s, y1 + math.sin(ang + 2.3) * s), (x1 + math.cos(ang - 2.3) * s, y1 + math.sin(ang - 2.3) * s)], fill=(*col, a))
+        if u > .5:
+            mx, my = S(*sp[len(sp) // 2]); al = int(255 * fade * ss(seg(t, t0 + (t1 - t0) * .5, t0 + (t1 - t0) * .5 + .5)))
+            tw = d.textlength(lab, font=fs); d.rounded_rectangle((mx - tw / 2 - 12, my - 58 * z, mx + tw / 2 + 12, my - 58 * z + 40 * z / .7), 6, fill=(240, 228, 200, int(al * .85)))
+            d.text((mx - tw / 2, my - 56 * z), lab, font=fs, fill=(*col, al))
+    # dust trails behind moving units
+    for un in UNITS:
+        for k in range(10):
+            tt = t - k * .12; x, y, a = un.at(tt); vx, vy = un.vel(tt)
+            if a <= 0 or math.hypot(vx, vy) < 40: continue
+            px, py = S(x + rng.normal(0, 30), y + rng.normal(0, 20)); r = (20 + k * 6) * z
+            d.ellipse((px - r, py - r, px + r, py + r), fill=(150, 120, 80, int(26 * (1 - k / 10) * a)))
+    # smoke from bursts
+    for t0, x, y, r in SMOKE:
+        u = t - t0
+        if 0 < u < 7:
+            px, py = S(x + u * 15, y - u * 22); rr = r * (1 + u * .5) * z; d.ellipse((px - rr, py - rr, px + rr, py + rr), fill=(90, 80, 70, int(60 * (1 - u / 7))))
+    # units
+    for un in UNITS:
+        x, y, a = un.at(t)
+        if a <= .01: continue
+        px, py = S(x, y); w, h = un.w * z, un.h * z; col = SAF if un.side == 'r' else MUG
+        jit = 0
+        if T['melee0'] < t < T['melee1'] and un.name not in ('Reserve', 'Rana Punja (Bhil archers)', 'Bhil archers'): jit = 4 * z * math.sin(t * 17 + x)
+        px += jit
+        al = int(235 * a); d.rounded_rectangle((px - w / 2 + 6, py - h / 2 + 8, px + w / 2 + 6, py + h / 2 + 8), 8, fill=(0, 0, 0, int(70 * a)))
+        d.rounded_rectangle((px - w / 2, py - h / 2, px + w / 2, py + h / 2), 8, fill=(*col, al), outline=(40, 25, 15, al), width=max(2, int(4 * z)))
+        for i in range(-2, 3): d.line([(px - w / 2 + 10 * z, py + i * h / 6), (px - w / 2 + 40 * z, py + i * h / 6)], fill=(255, 255, 255, int(60 * a)), width=1)
+        unit_icon(d, px - w * .18, py, un.kind, col, z / .7, al)
+        if un.name == 'Maharana Pratap' or (un.name == 'Jhala Maan' and t > T['jhala0']):    # royal umbrella marker
+            up = ss(seg(t, T['jhala0'], T['jhala0'] + 1)) if un.name == 'Jhala Maan' else 1 - ss(seg(t, T['jhala0'], T['jhala0'] + 1))
+            if up > 0:
+                ux, uy = px + w * .32, py - h * .9; r = 26 * z / .7
+                d.pieslice((ux - r, uy - r, ux + r, uy + r), 180, 360, fill=(200, 30, 30, int(255 * up * a))); d.line([(ux, uy), (ux, uy + r * 1.3)], fill=(60, 30, 10, int(255 * up * a)), width=max(2, int(4 * z)))
+        lf = F('Cormorant.ttf', max(16, int(30 * z / .7))); tw = d.textlength(un.name, font=lf)
+        d.text((px - tw / 2, py + h / 2 + 6 * z), un.name, font=lf, fill=(30, 20, 12, al), stroke_width=2, stroke_fill=(240, 228, 200, int(al * .8)))
+    # bursts
+    for t0, x, y, s in BURSTS:
+        u = t - t0
+        if 0 <= u < .9:
+            px, py = S(x, y); R = (45 + 80 * u) * s * z; a = int(255 * (1 - u / .9))
+            pts = [(px + math.cos(k * math.pi / 8) * R * (1 if k % 2 else .45), py + math.sin(k * math.pi / 8) * R * (1 if k % 2 else .45)) for k in range(16)]
+            d.polygon(pts, fill=(230, 70, 40, a), outline=(120, 20, 10, a)); r2 = R * .3; d.ellipse((px - r2, py - r2, px + r2, py + r2), fill=(255, 220, 150, a))
+    # focus ring on Pratap / Man Singh
+    if T['pratap0'] < t < 44:
+        for nm in ('Maharana Pratap', 'Raja Man Singh'):
+            un = [u for u in UNITS if u.name == nm][0]; x, y, _ = un.at(t); px, py = S(x, y); ph = (t * 1.3) % 1; R = (150 + 120 * ph) * z
+            d.ellipse((px - R, py - R * .6, px + R, py + R * .6), outline=(255, 240, 200, int(200 * (1 - ph))), width=max(2, int(6 * z)))
+    # captions (top-left plate)
+    for a0, a1, title, sub in CAPS:
+        al = min(ss(seg(t, a0, a0 + .5)), 1 - ss(seg(t, a1 - .4, a1)))
+        if al <= 0: continue
+        ft, fsb = F('Cinzel.ttf', 50), F('Cormorant.ttf', 34); tw = max(d.textlength(title, font=ft), d.textlength(sub, font=fsb))
+        d.rectangle((60, 60, 60 + tw + 60, 200), fill=(30, 20, 14, int(200 * al))); d.rectangle((60, 60, 68, 200), fill=(*SAF, int(255 * al)))
+        d.text((92, 76), title, font=ft, fill=(250, 236, 205, int(255 * al))); d.text((94, 144), sub, font=fsb, fill=(225, 205, 170, int(255 * al)))
+    # legend
+    lg = ss(seg(t, 13, 14)) * (1 - ss(seg(t, 54, 55.5)))
+    if lg > 0:
+        fsl = F('Cormorant.ttf', 30); x0, y0 = W - 470, H - 170
+        d.rectangle((x0, y0, x0 + 410, y0 + 120), fill=(240, 228, 200, int(215 * lg)), outline=(*INK, int(255 * lg)), width=2)
+        d.rounded_rectangle((x0 + 20, y0 + 20, x0 + 70, y0 + 48), 5, fill=(*SAF, int(255 * lg))); d.text((x0 + 85, y0 + 16), 'Mewar (Maharana Pratap)', font=fsl, fill=(*INK, int(255 * lg)))
+        d.rounded_rectangle((x0 + 20, y0 + 70, x0 + 70, y0 + 98), 5, fill=(*MUG, int(255 * lg))); d.text((x0 + 85, y0 + 66), 'Mughal (Raja Man Singh)', font=fsl, fill=(*INK, int(255 * lg)))
+    o = np.asarray(ov).astype(np.float32) / 255
+    fr = bg * (1 - o[..., 3:]) + o[..., :3] * o[..., 3:]
+    g = cv2.resize(rng.normal(0, .015, (H // 2, W // 2)).astype(np.float32), (W, H))
+    fr = np.clip(fr + g[..., None], 0, 1) * min(1, t / .6) * min(1, (T['end'] - t) / .8)
+    return fr
+
+# ---------------- sound ----------------
+SR = 48000
+def audio(path):
+    N = int(T['end'] * SR); out = np.zeros(N + SR)
+    tt = lambda d: np.arange(int(d * SR)) / SR
+    def put(s, t, v=1): i = int(t * SR); s = s[:len(out) - i]; out[i:i + len(s)] += s * v
+    bp = lambda x, a, b: sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
+    def drum(v=1): t = tt(.6); f = 60 + 70 * np.exp(-t * 25); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6) * v
+    def boom(v=1): t = tt(2.5); return (np.sin(2 * np.pi * (40 + 40 * np.exp(-t * 8)) * t) * np.exp(-t * 1.5) + bp(rng.standard_normal(len(t)), 60, 400) * np.exp(-t * 3) * .4) * v
+    def clash(v=1): t = tt(.5); return (bp(rng.standard_normal(len(t)), 2500, 9000) * np.exp(-t * 14) + .3 * np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 20)) * .5 * v
+    def whoosh(v=1, d=.8): t = tt(d); return bp(rng.standard_normal(len(t)), 300, 2500) * np.sin(np.pi * t / d) ** 2 * .35 * v
+    def hoofs(d, v=1):
+        s = np.zeros(int(d * SR)); k = 0
+        while k / 7 < d - .1:
+            t = tt(.08); h = (bp(rng.standard_normal(len(t)), 100, 900) * 2) * np.exp(-t * 60) * .3; i = int(k / 7 * SR); s[i:i + len(h)] += h[:len(s) - i]; k += 1 + rng.random() * .5
+        return s * v
+    t = tt(T['end'] + 1); drone = sum(np.sin(2 * np.pi * f * t + i) * a for i, (f, a) in enumerate([(55, 1), (82.4, .5), (110, .35)])) * .08 * (1 + .3 * np.sin(t * .5))
+    out[:len(drone)] += drone[:len(out)]
+    beat = .5
+    for k in range(int(T['end'] / beat)):
+        tb = k * beat; intense = 1 if 18 < tb < 45 else (.5 if tb > 4.5 else .25)
+        if k % 2 == 0 or intense == 1: put(drum(.5 * intense), tb)
+    put(hoofs(8, .8), 4.6); put(hoofs(3, 1), 18); put(hoofs(3, .9), 36.5); put(hoofs(6, .7), 46)
+    for _, _, t1, _, _ in ARROWS: pass
+    for t0, *_ in ARROWS: put(whoosh(.8), t0)
+    for t0, x, y, s in BURSTS: put(clash(s), t0); put(boom(.25 * s), t0)
+    for a0, *_ in CAPS: put(boom(.35), a0)
+    out = out[:N]; out *= np.clip(np.arange(N) / SR / .5, 0, 1) * np.clip((T['end'] - np.arange(N) / SR) / 1.5, 0, 1)
+    out = np.tanh(out / (np.abs(out).max() + 1e-9) * 1.4) * .89
+    sf.write(path, np.stack([out, out], 1), SR)
+
+if __name__ == '__main__':
+    if '--still' in sys.argv:
+        for t in [float(x) for x in sys.argv[sys.argv.index('--still') + 1].split(',')]:
+            cv2.imwrite(f'/tmp/bm_{t}.jpg', cv2.cvtColor((frame(t) * 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
+        sys.exit()
+    out = f'{HERE}/Haldighati_battle_map.mp4'; audio('/tmp/bm.wav')
+    p = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', '/tmp/bm.wav',
+                          '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    for i in range(int(T['end'] * FPS)):
+        p.stdin.write((frame(i / FPS) * 255).astype(np.uint8).tobytes())
+        if i % 240 == 0: print(i, flush=True)
+    p.stdin.close(); p.wait(); print('done', out)
