@@ -3,9 +3,13 @@ import json, pathlib
 
 here = pathlib.Path(__file__).parent
 m = json.loads((here / "map.json").read_text())
-lines = json.loads((here / "lines.json").read_text())
+_meta = json.loads((here / "lines.json").read_text())
+lines = _meta["lines"]
+PH = [x["start"] for x in _meta["phrases"]]
 P = m["points"]
-TOTAL = 25.68
+TOTAL = _meta["total"]
+# scene boundaries
+S2, S3, S4 = 12.2, 22.0, 31.1
 
 land = "\n".join(
     f'<path class="land {"hl" if p["id"] in ("uk","ie") else ""} {"norse" if p["id"] in ("no","dk","se") else ""}" d="{p["d"]}"/>'
@@ -99,10 +103,10 @@ body {{ font-family: Georgia, "Times New Roman", serif; }}
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1920" data-height="1080">
 
   <!-- Scene 1: the map, zoom to Lindisfarne -->
-  <div id="s1" class="clip scene" data-start="0" data-duration="9.1" data-track-index="0">
+  <div id="s1" class="clip scene" data-start="0" data-duration="{S2+0.1}" data-track-index="0">
     {map_svg("s1map")}
     <svg class="scene" viewBox="0 0 1920 1080" width="1920" height="1080" id="s1marks">
-      <circle id="pulse" cx="{lx}" cy="{ly}" r="14" fill="none" stroke="#b3261e" stroke-width="5"/>
+      <circle id="pulse" cx="{lx}" cy="{ly}" r="14" opacity="0" fill="none" stroke="#b3261e" stroke-width="5"/>
       <circle id="dot" cx="{lx}" cy="{ly}" r="10" fill="#b3261e"/>
     </svg>
     <div id="s1label" class="label" style="left:{lx+34}px; top:{ly-62}px;">LINDISFARNE</div>
@@ -113,7 +117,7 @@ body {{ font-family: Georgia, "Times New Roman", serif; }}
   </div>
 
   <!-- Scene 2: the monastery at dusk -->
-  <div id="s2" class="clip scene" data-start="9.0" data-duration="5.0" data-track-index="1">
+  <div id="s2" class="clip scene" data-start="{S2}" data-duration="{round(S3-S2+0.1,2)}" data-track-index="1">
     <svg id="s2art" class="scene" viewBox="0 0 1920 1080" width="1920" height="1080" style="transform-origin:960px 700px">
       <defs>
         <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
@@ -145,7 +149,7 @@ body {{ font-family: Georgia, "Times New Roman", serif; }}
   </div>
 
   <!-- Scene 3: ships across the sea -->
-  <div id="s3" class="clip scene" data-start="13.9" data-duration="4.9" data-track-index="2">
+  <div id="s3" class="clip scene" data-start="{S3}" data-duration="{round(S4-S3+0.1,2)}" data-track-index="2">
     <svg class="scene" viewBox="0 0 1920 1080" width="1920" height="1080">
       <defs>
         <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1">
@@ -169,7 +173,7 @@ body {{ font-family: Georgia, "Times New Roman", serif; }}
   </div>
 
   <!-- Scene 4: Vikings, raids spread -->
-  <div id="s4" class="clip scene" data-start="18.7" data-duration="{round(TOTAL-18.7,2)}" data-track-index="3">
+  <div id="s4" class="clip scene" data-start="{S4}" data-duration="{round(TOTAL-S4,2)}" data-track-index="3">
     {map_svg("s4map")}
     <svg class="scene" viewBox="0 0 1920 1080" width="1920" height="1080">
       <defs><marker id="head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto">
@@ -186,48 +190,47 @@ body {{ font-family: Georgia, "Times New Roman", serif; }}
 
   <div id="vignette" class="clip vignette" data-start="0" data-duration="{TOTAL}" data-track-index="4"></div>
   <div id="fadein" class="clip" data-start="0" data-duration="1" data-track-index="7" style="position:absolute; inset:0; background:#000;"></div>
-  <div id="fadeout" class="clip" data-start="{TOTAL-1.0:.2f}" data-duration="1" data-track-index="7" style="position:absolute; inset:0; background:#000;"></div>
+  <div id="fadeout" class="clip" data-start="{TOTAL-1.2:.2f}" data-duration="1.2" data-track-index="7" style="position:absolute; inset:0; background:#000;"></div>
 
-  <audio id="narration" src="narration.wav" data-start="0" data-duration="{TOTAL}" data-track-index="8" data-volume="1"></audio>
+  <audio id="narration" src="mix.wav" data-start="0" data-duration="{TOTAL}" data-track-index="8" data-volume="1"></audio>
 </div>
 
 <script>
 const tl = gsap.timeline({{ paused: true }});
-// open
 tl.fromTo("#fadein", {{opacity:1}}, {{opacity:0, duration:1}}, 0);
-// scene 1
-tl.from("#s1map .lands", {{opacity:0, duration:1.4}}, 0.2);
-tl.from("#s1title", {{opacity:0, x:-40, duration:1.2}}, 0.6);
-tl.fromTo("#s1map", {{scale:1}}, {{scale:2.3, duration:4, ease:"power2.inOut"}}, 4.2);
-tl.to("#s1title", {{opacity:0, duration:.8}}, 4.2);
-tl.from("#dot", {{scale:0, transformOrigin:"center", duration:.5}}, 6.9);
-tl.fromTo("#pulse", {{scale:1, opacity:1, transformOrigin:"center"}}, {{scale:4, opacity:0, duration:1.2, repeat:1}}, 7.0);
-tl.from("#s1label", {{opacity:0, x:-20, duration:.6}}, 7.4);
-// scene 2
-tl.fromTo("#s2", {{opacity:0}}, {{opacity:1, duration:.6}}, 9.0);
-tl.fromTo("#s2art", {{scale:1}}, {{scale:1.12, duration:5, ease:"none"}}, 9.0);
-tl.fromTo("#windows", {{opacity:.55}}, {{opacity:1, duration:.9, repeat:5, yoyo:true}}, 9.0);
-tl.fromTo("#stars", {{opacity:.4}}, {{opacity:1, duration:1.2, repeat:3, yoyo:true}}, 9.0);
-// scene 3
-tl.fromTo("#s3", {{opacity:0}}, {{opacity:1, duration:.6}}, 13.9);
-tl.fromTo(".w1", {{x:0}}, {{x:-240, duration:4.9, ease:"none"}}, 13.9);
-tl.fromTo(".w2", {{x:-120}}, {{x:-480, duration:4.9, ease:"none"}}, 13.9);
-tl.fromTo(".w3", {{x:0}}, {{x:-720, duration:4.9, ease:"none"}}, 13.9);
-tl.to("#sh1", {{x:-1550, duration:4.8, ease:"power1.out"}}, 14.0);
-tl.to("#sh2", {{x:-900, duration:4.8, ease:"power1.out"}}, 14.3);
-tl.to("#sh3", {{x:-1300, duration:4.8, ease:"power1.out"}}, 14.6);
-tl.fromTo("#ships", {{y:0}}, {{y:8, duration:.8, repeat:5, yoyo:true, ease:"sine.inOut"}}, 13.9);
-tl.fromTo("#fog", {{opacity:.65}}, {{opacity:.12, duration:3.5}}, 13.9);
-// scene 4
-tl.fromTo("#s4", {{opacity:0}}, {{opacity:1, duration:.4}}, 18.7);
-tl.from("#vik", {{scale:1.6, opacity:0, duration:.7, ease:"power3.out"}}, 18.8);
-tl.to("#vik", {{opacity:0, scale:.9, duration:.8}}, 20.6);
-tl.fromTo("#s4map", {{scale:1.15}}, {{scale:1, duration:6, ease:"power1.out"}}, 18.7);
-{"".join(f'''tl.fromTo("#ar{i}", {{opacity:0, strokeDasharray:2000, strokeDashoffset:2000}}, {{opacity:1, strokeDashoffset:0, duration:1.3, ease:"power2.out"}}, {20.9 + n*0.35:.2f});
+// scene 1: the map
+tl.from("#s1map .lands", {{opacity:0, duration:1.6}}, 0.2);
+tl.from("#s1title", {{opacity:0, x:-40, duration:1.4}}, {PH[0]});
+tl.to("#s1title", {{opacity:0, duration:1}}, {PH[1]});
+tl.fromTo("#s1map", {{scale:1}}, {{scale:2.3, duration:5.5, ease:"power2.inOut"}}, {PH[1]});
+tl.from("#dot", {{scale:0, transformOrigin:"center", duration:.5}}, {PH[2]+0.8:.2f});
+tl.fromTo("#pulse", {{scale:1, opacity:1, transformOrigin:"center"}}, {{scale:4, opacity:0, duration:1.3, repeat:2, immediateRender:false}}, {PH[2]+0.9:.2f});
+tl.from("#s1label", {{opacity:0, x:-20, duration:.8}}, {PH[3]});
+// scene 2: the monastery
+tl.fromTo("#s2", {{opacity:0}}, {{opacity:1, duration:1}}, {S2});
+tl.fromTo("#s2art", {{scale:1}}, {{scale:1.15, duration:{S3-S2+0.1:.2f}, ease:"none"}}, {S2});
+tl.fromTo("#windows", {{opacity:.55}}, {{opacity:1, duration:1.1, repeat:8, yoyo:true}}, {S2});
+tl.fromTo("#stars", {{opacity:.4}}, {{opacity:1, duration:1.5, repeat:6, yoyo:true}}, {S2});
+// scene 3: ships out of the fog
+tl.fromTo("#s3", {{opacity:0}}, {{opacity:1, duration:1}}, {S3});
+tl.fromTo(".w1", {{x:0}}, {{x:-480, duration:{S4-S3:.2f}, ease:"none"}}, {S3});
+tl.fromTo(".w2", {{x:-120}}, {{x:-960, duration:{S4-S3:.2f}, ease:"none"}}, {S3});
+tl.fromTo(".w3", {{x:0}}, {{x:-1440, duration:{S4-S3:.2f}, ease:"none"}}, {S3});
+tl.fromTo("#fog", {{opacity:.85}}, {{opacity:.1, duration:{PH[9]-S3:.2f}}}, {S3});
+tl.to("#sh1", {{x:-1550, duration:6, ease:"power1.out"}}, {PH[8]-1.2:.2f});
+tl.to("#sh2", {{x:-900, duration:5.5, ease:"power1.out"}}, {PH[8]-0.6:.2f});
+tl.to("#sh3", {{x:-1300, duration:5, ease:"power1.out"}}, {PH[9]-0.4:.2f});
+tl.fromTo("#ships", {{y:0}}, {{y:10, duration:.9, repeat:9, yoyo:true, ease:"sine.inOut"}}, {S3});
+// scene 4: Vikings
+tl.fromTo("#s4", {{opacity:0}}, {{opacity:1, duration:.25}}, {S4});
+tl.from("#vik", {{scale:2.2, opacity:0, duration:.45, ease:"power4.in"}}, {PH[11]-0.2:.2f});
+tl.fromTo("#vik", {{x:0}}, {{x:14, duration:.05, repeat:7, yoyo:true}}, {PH[11]+0.25:.2f});
+tl.to("#vik", {{opacity:0, scale:.92, duration:1}}, {PH[12]-0.3:.2f});
+tl.fromTo("#s4map", {{scale:1.15}}, {{scale:1, duration:{TOTAL-S4:.2f}, ease:"power1.out"}}, {S4});
+{"".join(f'''tl.fromTo("#ar{i}", {{opacity:0, strokeDasharray:2000, strokeDashoffset:2000}}, {{opacity:1, strokeDashoffset:0, duration:1.5, ease:"power2.out"}}, {PH[12] + 0.3 + n*0.45:.2f});
 ''' for n, i in enumerate([0, 1, 9, 2, 3]))}
-tl.from("#age", {{opacity:0, y:-20, duration:.8}}, 22.9);
-// close
-tl.fromTo("#fadeout", {{opacity:0}}, {{opacity:1, duration:1}}, {TOTAL-1.0:.2f});
+tl.from("#age", {{opacity:0, y:-20, duration:1.2}}, {PH[13]+1.0:.2f});
+tl.fromTo("#fadeout", {{opacity:0}}, {{opacity:1, duration:1.2}}, {TOTAL-1.2:.2f});
 {cap_tweens}
 window.__timelines["main"] = tl;
 </script>

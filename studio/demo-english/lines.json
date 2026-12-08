@@ -1,22 +1,83 @@
-[
- {
-  "text": "The year was seven ninety three. Off the north coast of England, in the middle of the sea, lay a small island. Lindisfarne.",
-  "start": 0.6,
-  "end": 8.64
- },
- {
-  "text": "Its monks prayed in peace, far away from the rest of the world.",
-  "start": 9.34,
-  "end": 13.4
- },
- {
-  "text": "But one morning, from across the sea, strange ships appeared.",
-  "start": 14.1,
-  "end": 18.06
- },
- {
-  "text": "They were Vikings. And after that day, Europe would never be the same again.",
-  "start": 18.76,
-  "end": 23.48
- }
-]
+{
+ "total": 41.66,
+ "lines": [
+  {
+   "text": "Seven ninety three. Off the cold north coast of England, there lay a small island... Lindisfarne.",
+   "start": 1.0,
+   "end": 11.56
+  },
+  {
+   "text": "Here, the monks lived in peace. They prayed, they wrote... and the world felt very far away.",
+   "start": 12.66,
+   "end": 21.39
+  },
+  {
+   "text": "But one summer morning, out of the grey sea, came ships. Strange ships.",
+   "start": 22.39,
+   "end": 30.36
+  },
+  {
+   "text": "They were Vikings. And after that day, Europe would never be the same again.",
+   "start": 31.36,
+   "end": 39.66
+  }
+ ],
+ "phrases": [
+  {
+   "text": "Seven ninety three.",
+   "start": 1.0
+  },
+  {
+   "text": "Off the cold north coast of England...",
+   "start": 3.86
+  },
+  {
+   "text": "there lay a small island.",
+   "start": 7.31
+  },
+  {
+   "text": "Lindisfarne.",
+   "start": 9.98
+  },
+  {
+   "text": "Here, the monks lived in peace.",
+   "start": 12.66
+  },
+  {
+   "text": "They prayed... they wrote...",
+   "start": 15.72
+  },
+  {
+   "text": "and the world felt very, very far away.",
+   "start": 18.15
+  },
+  {
+   "text": "But one summer morning...",
+   "start": 22.39
+  },
+  {
+   "text": "out of the grey sea...",
+   "start": 24.95
+  },
+  {
+   "text": "came ships.",
+   "start": 27.2
+  },
+  {
+   "text": "Strange ships.",
+   "start": 28.82
+  },
+  {
+   "text": "They were Vikings.",
+   "start": 31.36
+  },
+  {
+   "text": "And after that day...",
+   "start": 34.44
+  },
+  {
+   "text": "Europe would never... be the same again.",
+   "start": 36.58
+  }
+ ]
+}
