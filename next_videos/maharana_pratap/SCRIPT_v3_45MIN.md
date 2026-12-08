@@ -42,10 +42,10 @@ Is vansh ki ek alag hi pehchaan thi. Mewar ke shaasak apne aap ko raja nahi, Bha
 Yaani asli raja Bhagwan Shiv hain, aur Maharana sirf unke sevak.
 [pause]
 [proud] Isi vansh mein Bappa Rawal hue, jinke baare mein kaha jaata hai ki unhone videshi hamlawaron ko Bharat se door rakha.
-Isi vansh mein Rana Kumbha hue, jinhone Mewar mein battees kile banwaye, aur Chittor mein Vijay Stambh khada kiya.
+Isi vansh mein Rana Kumbha hue. Kehte hain unhone Mewar mein battees kile banwaye. Aur Chittor mein Vijay Stambh unhi ne khada kiya.
 [pause]
 [dramatic] Aur isi vansh mein hue Rana Sanga.
-Ek aankh yuddh mein chali gayi. Ek haath kat gaya. Ek pair zakhmi ho gaya. Shareer par assi se zyada ghaav.
+Ek aankh yuddh mein chali gayi. Ek haath kat gaya. Ek pair zakhmi ho gaya. Kehte hain, shareer par assi se zyada ghaav the.
 Phir bhi Rana Sanga ne Rajputon ko ekjut kiya, aur Khanwa ke maidan mein Babur se takkar li.
 [pause]
 [serious] Khanwa mein Sanga haar gaye. Lekin unki kahani Mewar ke har bachche ko sunayi jaati thi.
@@ -62,7 +62,7 @@ Gaddi ka asli waaris tha ek chhota bachcha: Udai Singh. Maharana Pratap ke hone 
 Aur us bachche ki dekhbhaal karti thi ek daai: Panna.
 [pause]
 [whispers] Ek raat, Banveer naam ka ek mahatvakanshi aadmi, gaddi hadapne ke liye, nangi talwar lekar mehal mein ghus aaya.
-Woh pehle hi ek rajkumar ko maar chuka tha. Ab uska agla nishana tha: bachcha Udai Singh.
+Woh pehle hi Udai Singh ke bade bhai, Rana Vikramaditya, ko maar chuka tha. Ab uska agla nishana tha: bachcha Udai Singh.
 [pause]
 Panna ko khabar mil gayi. Uske paas sirf kuch pal the.
 Usne Udai Singh ko phalon ki ek tokri mein chhupaya, aur ek vafadaar sevak ke saath mehal se bahar bhej diya.
@@ -84,7 +84,7 @@ Yaani Maharana Pratap ki kahani shuru hi hoti hai ek qurbani se.
 ## PART 4: JANM AUR "KIKA" KA BACHPAN
 
 [calm] Kumbhalgarh. Aravalli ki chotiyon par bana ek vishal kila. Jiski deewar itni lambi hai ki use Bharat ki "Great Wall" kaha jaata hai.
-Isi kile mein, Maharana Udai Singh aur Maharani Jaiwanta Bai ke ghar, ek bete ka janm hua.
+Zyadatar itihaaskaron ke mutabik, isi kile mein, Maharana Udai Singh aur Maharani Jaiwanta Bai ke ghar, ek bete ka janm hua.
 Naam rakha gaya: Pratap.
 [warm] Lekin ghar mein, aur Bhil saathiyon ke beech, unhe pyaar se bulaya jaata tha: "Kika."
 [pause]
@@ -153,13 +153,12 @@ Lekin kahani yahan khatam nahi hoti. Shakti Singh is kahani mein waapas aayenge.
 
 ## PART 7: CHITTOR: JAB MEWAR KA DIL TOOTA
 
-[serious] Ab chalte hain Dilli.
+[serious] Ab chalte hain Agra.
 Wahan ek naya badshah tezi se apni taqat badha raha tha: Jalal-ud-din Muhammad Akbar.
 Akbar samajhdaar tha. Woh jaanta tha ki Rajputon se ladne se behtar hai, unhe apne saath milana.
 Isliye usne diye oonche pad, jaagirein, aur shaadi ke rishte.
 [pause]
-Amber ke Kachhwaha raja sabse pehle aaye. Phir ek-ek karke Marwar, Bikaner, Jaisalmer...
-Rajputana ke bade-bade gharane Mughal darbaar ka hissa ban gaye.
+Amber ke Kachhwaha raja sabse pehle aaye. Aur dheere-dheere Rajputana ke kai bade gharane Mughal darbaar ka hissa bante gaye.
 [pause]
 [dramatic] Lekin ek naam baaki tha. Mewar.
 Aur Mewar ka dil tha... Chittorgarh.
@@ -173,7 +172,7 @@ Har baar Rajput deewar phir se khadi kar dete.
 [pause]
 [dramatic] Ek raat, Jaimal toot hui deewar ki marammat karwa rahe the.
 Akbar ne door se mashaal ki roshni mein unhe dekha... aur apni bandook se goli chala di.
-Akbar ne khud apne sansmaranon mein is goli ka zikr karwaya hai.
+Akbar ke darbaari itihaaskar Abul Fazl ne bhi is goli ka zikr kiya hai.
 Jaimal ka pair zakhmi ho gaya.
 
 ---
@@ -207,7 +206,7 @@ Aur Maharana Pratap ke dil mein ek kasam jag chuki thi: Chittor waapas laana hai
 
 ## PART 9: TAKHT KA DRAMA: JAGMAL KA DHOKHA
 
-[calm] Chittor ke baad Udai Singh ne pahadon aur jheelon ke beech ek naya shehar basaya: Udaipur.
+[calm] Chittor ke baad Udai Singh ne pahadon aur jheelon ke beech basaye apne shehar ko naya thikana banaya: Udaipur.
 Lekin kuch saal baad, Gogunda mein, Udai Singh ki tabiyat bigdi. Aur unka nidhan ho gaya.
 [pause]
 [surprised] Aur maut se pehle unhone ek aisa faisla kiya, jisne sabko hila diya.
@@ -328,7 +327,7 @@ Aur usi pal Maharana Pratap ne poori taqat se bhaala phenka!
 [pause]
 [dramatic] Mahavat maara gaya. Lekin Man Singh, hauday mein jhuk kar, bach gaye.
 [pause]
-[sad] Aur tab... haathi ki soond mein bandhi talwar ne Chetak ka pichhla pair kaat diya.
+[sad] Aur kehte hain, tabhi... haathi ki soond mein bandhi talwar ne Chetak ka pichhla pair kaat diya.
 [pause]
 Chetak ladkhadaya. Lekin gira nahi.
 
@@ -548,7 +547,7 @@ Mughal sena mein bhagdad mach gayi.
 [pause]
 [calm] Itihaaskar maante hain ki in vaaron ka varnan lok-kathaon mein badha-chadha kar kiya gaya hai. Lekin Dewair ki jeet poori tarah sach hai.
 [proud] Iske baad ek ke baad ek, Mewar ki kai Mughal chowkiyan Maharana Pratap ke haath aati gayi.
-Kai itihaaskar Dewair ko kehte hain: "Mewar ka Marathon."
+Angrez itihaaskar James Tod ne Dewair ko kaha: "Mewar ka Marathon."
 
 ---
 
@@ -600,7 +599,7 @@ Aur Chavand mein chitrakala ki ek nayi shaili ka janm hua. Wahi shaili, jo aage 
 ## PART 25: AAKHRI SAANS AUR AAKHRI CHINTA
 
 [slowly] Lekin pachchees saal ki ladai ne shareer ko thaka diya tha.
-Chavand mein ek din, shikaar ke dauraan, ek bhaari dhanush kheenchte hue Maharana Pratap ko gehri andar ki chot lagi.
+Kehte hain, Chavand mein ek din, shikaar ke dauraan, ek bhaari dhanush kheenchte hue Maharana Pratap ko gehri andar ki chot lagi.
 Aur us chot se woh phir kabhi poori tarah theek nahi ho paaye.
 [pause]
 [sad] Bistar par lete Maharana Pratap ke aas-paas sardaar jama the. Lekin Maharana bechain the.

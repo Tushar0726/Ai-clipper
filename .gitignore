@@ -13,3 +13,5 @@ next_videos/maharana_pratap/sample15/img/
 next_videos/maharana_pratap/sample15/*.mp4
 next_videos/maharana_pratap/sample15/*.wav
 next_videos/maharana_pratap/sample15/*.log
+next_videos/maharana_pratap/assets/
+next_videos/maharana_pratap/*.log
