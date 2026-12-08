@@ -12,15 +12,15 @@ TOPICS = {
     'udaipur_city_palace': 'City Palace Udaipur', 'lake_pichola': 'Lake Pichola', 'aravalli': 'Aravalli hills', 'mewar_miniature': 'Mewar painting',
     'akbarnama': 'Akbarnama', 'akbar_portrait': 'Akbar Mughal emperor portrait', 'man_singh': 'Raja Man Singh Amber', 'rajput_sword': 'Rajput sword museum',
     'war_elephant': 'Mughal war elephant painting', 'marwari_horse': 'Marwari horse', 'rajasthan_village': 'Rajasthan village', 'amber_fort': 'Amber fort',
-    'gogunda': 'Gogunda', 'chavand': 'Chavand', 'rajput_armour': 'Indian armour museum', 'jauhar_kund': 'Jauhar kund Chittorgarh',
+    'gogunda': 'Gogunda', 'chavand': 'Ruined Palace of Maharana Pratap Chavand', 'pratap_museum': 'Maharana Pratap Museum Haldighati', 'chetak': 'Chetak horse statue', 'rajput_armour': 'Indian armour museum', 'jauhar_kund': 'Jauhar kund Chittorgarh',
 }
 OK_LIC = {'cc0', 'pdm', 'by', 'by-sa'}
-def get(url, tries=3):
+def get(url, tries=6):
     for k in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r: return r.read()
         except Exception as e:
-            err = e; time.sleep(3 * (k + 1))
+            err = e; time.sleep(20 * (k + 1) if getattr(e, 'code', 0) in (401, 429) else 4 * (k + 1))
     raise err
 credits = []
 for slug, q in TOPICS.items():
@@ -41,7 +41,7 @@ for slug, q in TOPICS.items():
         got += 1
         lic = r['license'].upper() + (' ' + r['license_version'] if r.get('license_version') else '')
         credits.append(f"| {os.path.relpath(fn, OUT)} | {r['title'][:60]} | {r.get('creator') or 'unknown'} | {lic} | {r.get('foreign_landing_url') or r['url']} |")
-    print(slug, got, flush=True)
+    print(slug, got, flush=True); time.sleep(15)
 with open(f'{OUT}/CREDITS.md', 'w') as f:
     f.write('# Real image credits (Openverse)\n\nCC BY / BY-SA images need credit in the video description. CC0/PDM need none.\n\n| file | title | creator | license | source |\n|---|---|---|---|---|\n')
     f.write('\n'.join(credits) + '\n')
