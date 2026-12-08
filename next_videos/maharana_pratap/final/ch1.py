@@ -245,8 +245,8 @@ def S_title():
         tb = 1.9; k = t - tb
         caption(f, t, 0.1, 2.2, 'Yeh kahani hai...', 'Cormorant.ttf', 64, H / 2, CREAM, 'slow')
         if k > 0:
-            tr = int(60 - 44 * ease(k / 2.5))
-            put(f, tsprite('MAHARANA PRATAP', 'Cinzel.ttf', 150, GOLD, track=tr), W / 2, H / 2 - 20, ease(k / 0.4), 1.06 - 0.06 * ease(k / 3))
+            tr = int(26 - 18 * ease(k / 2.5))
+            put(f, tsprite('MAHARANA PRATAP', 'Cinzel.ttf', 128, GOLD, track=tr), W / 2, H / 2 - 20, ease(k / 0.4), 1.06 - 0.06 * ease(k / 3))
             put(f, tsprite('MEWAR KA SHER · 1540 – 1597', 'Cormorant.ttf', 48, CREAM, track=8), W / 2, H / 2 + 110, ease((k - 0.8) / 0.6))
             f = anim20.screen(f, np.exp(-k * 3) * 0.6 * np.ones_like(f))
         return bloom(f, 0.5)

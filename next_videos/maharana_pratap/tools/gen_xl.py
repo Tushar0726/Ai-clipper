@@ -21,7 +21,7 @@ XL_SETS = {
   ('x01_c', 'two Mughal horsemen in white turbans with raised curved swords chasing at full gallop through a rocky ravine, dust, backlit, motion'),
   ('x01_d', 'lone Rajput rider on horseback on a ridge looking back, silhouette against a blazing orange sky, far away, epic'),
   ('x02_a', 'aerial view over the Aravalli hills of Mewar Rajasthan, rocky green hills, lakes, golden morning light, mist in the valleys'),
-  ('x02_b', 'ancient stone Shiva temple of Eklingji with carved spires, hundreds of oil lamps, evening aarti, devotees silhouetted, Rajasthan'),
+  ('x02_b', 'ancient Hindu Shiva temple of Eklingji in Rajasthan, tall carved nagara style shikhara stone spire, no domes, courtyard with hundreds of small oil lamps, evening aarti, saffron flags, devotees silhouetted'),
   ('x02_c', 'tall nine storey carved sandstone victory tower on Chittorgarh fort, dramatic storm sky, golden light'),
   ('x02_d', 'battle-scarred Rajput king on horseback with bandaged arm leading an army, silhouette, smoke of cannons, Khanwa battlefield 1527'),
   ('x02_e', 'Rajput army cavalry charging across an open plain against Mughal cannons firing, smoke, 16th century, wide shot'),
