@@ -16,7 +16,8 @@ cv2.setNumThreads(1)
 
 # ---------------- voice cut map (remove spoken headings / character counts) ----------------
 SEGS = [(0.0, 54.3), (62.4, 138.0), (146.1, 235.5)]; GAP = 2.6; TAIL = 4.0
-OFF = []; o = 0.0
+PRE = 9.0                                  # cold-open montage before the narration
+OFF = []; o = PRE
 for i, (a, b) in enumerate(SEGS):
     OFF.append(o - a); o += b - a + (GAP if i < len(SEGS) - 1 else 0)
 TOTAL = o + TAIL
@@ -158,6 +159,7 @@ def para(key, fx):
         anim20.PL = XL if os.path.exists(f'{XL}/{key}.png') else PLATES
         k = key if anim20.PL == XL else 'p' + key[1:]
         _SHOT[key] = anim20.Shot(k, fx)
+        if fx != 'sky': _SHOT[key].sky *= 0                         # no sky warping over people
     return _SHOT[key]
 MOTES = {k: Motes(n, k, i) for i, (k, n) in enumerate([('dust', 90), ('ember', 70), ('ash', 60)])}
 
@@ -165,12 +167,13 @@ def S_para(key, fx, z0, z1, pan0, pan1, dolly, sway, g, extra=()):
     def r(t, d):
         p = ease(t / d); sh = para(key, fx)
         pan = (pan0[0] + (pan1[0] - pan0[0]) * p, pan0[1] + (pan1[1] - pan0[1]) * p)
-        f = sh.render(t, z0 + (z1 - z0) * p, pan, dolly * p, (sway * math.sin(t * 0.4), sway * 0.3 * math.cos(t * 0.3)))
+        f = sh.render(t, z0 + (z1 - z0) * p, pan, 0.3 * dolly * p, (0.3 * sway * math.sin(t * 0.4), 0.1 * sway * math.cos(t * 0.3)))
         f = grade(f, g)
         for e in extra: f = e(f, t, d)
         return f
     return r
 def S_kb(key, z0, z1, c0, c1, g, rot=0.0, shk=0.0, blur=0, vblur=0, extra=()):
+    z0, z1 = min(z0, 1.16), min(z1, 1.16); shk = min(shk, 2.5); blur = vblur = 0; rot = 0.0   # clean, steady camera
     def r(t, d):
         p = ease(t / d); sx, sy = shake(t, shk)
         f = cam(img(key), z0 + (z1 - z0) * p, c0[0] + (c1[0] - c0[0]) * p + sx / 2000, c0[1] + (c1[1] - c0[1]) * p + sy / 1200, rot * (p - 0.5))
@@ -284,10 +287,29 @@ def S_tree():
         return f
     return r
 
+MONTAGE = [(0.0, 'x12_c', 'gold', '18 JUNE 1576'), (1.2, 'x13_c', 'red', None), (2.3, 'x12_e', 'teal', None),
+           (3.3, 'x14_c', 'gold', None), (4.3, 'x15_a', 'gold', 'HALDIGHATI')]
+def S_montage():
+    words = [(5.5, 'EK RAJA.', CREAM, 110), (6.4, 'JO 25 SAAL TAK', CREAM, 96), (7.3, 'NAHI JHUKA.', GOLD, 150)]
+    def r(t, d):
+        if t < 5.35:
+            k = max(j for j, m in enumerate(MONTAGE) if m[0] <= t); at, key, g, tx = MONTAGE[k]; u = t - at
+            f = grade(cam(img(key), 1.03 + 0.08 * ease(u / 1.1), 0.5, 0.48), g); f = letterbox(f * VIG, 0.8)
+            if tx: put(f, tsprite(tx, 'Cinzel.ttf', 92, GOLD, track=12), W / 2, H - 190, ease(u / 0.2), 1.15 - 0.15 * ease(u / 0.3))
+            if u < 0.1: f = np.clip(f + (0.1 - u) * 9, 0, 1)
+            return f
+        f = np.zeros((H, W, 3), np.float32); f = anim20.screen(f, MOTES['ember'].draw(t) * 0.6)
+        y = H / 2 - 150
+        for i, (at, w, col, sz) in enumerate(words):
+            if t > at: u = t - at; put(f, tsprite(w, 'Cinzel.ttf', sz, col, track=8), W / 2, y + i * 150, ease(u / 0.25), 1.2 - 0.2 * ease(u / 0.35))
+        return f * (1 - ease((t - 8.4) / 0.6))
+    return r
+
 # ---------------- scene list: (start in ORIGINAL voice time or ('new', t)), renderer, transition-in, trans dur ----------------
 def at(x): return x[1] if isinstance(x, tuple) else N(x)
 SCENES = [
- (0.0,   S_para('x01_a', 'dust', 1.02, 1.14, (0, 10), (30, -10), 0.25, 8, 'bleach', (E_dust, E_lb)), 'black', 1.2),
+ (('new', 0.0), S_montage(), 'cut', 0.1),
+ (0.0,   S_para('x01_a', 'dust', 1.02, 1.14, (0, 10), (30, -10), 0.25, 8, 'bleach', (E_dust, E_lb)), 'dip', 1.0),
  (4.5,   S_kb('x01_b', 1.15, 1.22, (0.38, 0.5), (0.62, 0.5), 'teal', shk=6, blur=9, extra=(E_dust, E_lb)), 'whip', 0.5),
  (9.6,   S_kb('x01_c', 1.05, 1.35, (0.5, 0.5), (0.5, 0.45), 'red', shk=10, extra=(E_lb, E_vigd)), 'flash', 0.4),
  (15.0,  S_shout(), 'dip', 0.6),
@@ -316,7 +338,7 @@ SCENES = [
 ]
 SC = [(at(s), r, tr, td) for s, r, tr, td in SCENES]
 OVER = [  # overlays on the global (new) timeline
- lambda f, t: caption(f, t, 0.6, 4.2, 'JUN 1576  ·  ARAVALLI KI EK GHAATI', 'Cormorant.ttf', 44, H - 200, CREAM, 'type', 6),
+ lambda f, t: caption(f, t, N(0.6), N(4.2), 'JUN 1576  ·  ARAVALLI KI EK GHAATI', 'Cormorant.ttf', 44, H - 200, CREAM, 'type', 6),
  lambda f, t: caption(f, t, N(26.5), N(32.9), 'Woh uska apna bhai tha...', 'Cormorant.ttf', 62, H - 200, CREAM, 'fade'),
  lambda f, t: caption(f, t, N(44.5), N(50.2), '25 SAAL  ·  SIR NAHI JHUKA', 'Khand-Bold.ttf', 96, H / 2, GOLD, 'pop', 4),
  lambda f, t: chapter(f, t, GAP1 + 0.2, N(64.4), 'ADHYAY  1', 'MEWAR', 'Jhukna jiske khoon mein nahi tha'),
@@ -345,7 +367,7 @@ def trans(a, b, p, kind, t):
     if kind == 'flash':
         m = a * (1 - ss(p * 1.6 - 0.3)) + b * ss(p * 1.6 - 0.3); return np.clip(m + 1.6 * (4 * p * (1 - p)) ** 2, 0, 1)
     if kind == 'whip':
-        e = ease(p); sh = int(W * e); blur = int(160 * math.sin(math.pi * p)) + 1
+        e = ease(p); sh = int(W * e); blur = int(70 * math.sin(math.pi * p)) + 1
         out = np.empty_like(a); out[:, :W - sh] = a[:, sh:]; out[:, W - sh:] = b[:, :sh]
         return mblur(out, blur)
     if kind == 'zoom':
@@ -380,7 +402,7 @@ def frame(i):
         tr, td = SC[k][2], SC[k][3]
         if t < s0 + td / 2:
             sp, rp, _, _ = SC[k - 1]; f = trans(rp(t - sp, s0 - sp), f, (t - (s0 - td / 2)) / td, tr, t)
-    if t < 1.2: f = f * ease(t / 1.2)
+    if t < 0.12: f = f * ease(t / 0.12)
     f = np.ascontiguousarray(f, dtype=np.float32)
     for o in OVER: f = o(f, t)
     f = f + GRAIN[i % 6] * 0.022
@@ -429,7 +451,12 @@ def audio(path):
     def thump(f0=60, d=0.18): tt = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 28)
     def wind(d): m_ = int(d * SR); w = lp(r.normal(0, 1, m_), 140); w /= np.abs(w).max() + 1e-6; return w * np.sin(np.pi * np.arange(m_) / m_)
     def clang(): tt = np.arange(int(1.2 * SR)) / SR; return sum(np.sin(2 * np.pi * f * tt) for f in (1250, 2730, 4110)) * np.exp(-tt * 6) / 3
-    add(0, wind(15), 0.25)
+    add(N(0), wind(15), 0.25)
+    for at, _k, _g, _tx in MONTAGE: add(at, boom(1.6, 58), 0.7); add(at, whoosh(0.4), 0.4)
+    for at in (1.2, 2.3, 3.3): add(at + 0.15, clang(), 0.3)
+    for k in np.arange(0.0, 5.3, 0.55): add(k, thump(48, 0.3), 0.6)
+    for at in (5.5, 6.4): add(at, thump(40, 0.5), 0.9)
+    add(7.3, boom(3.0, 40), 0.9)
     for k in np.arange(N(4.6), N(14.8), 0.38):
         for off in (0, 0.08, 0.17): add(k + off, thump(85, 0.07), 0.35)
     for st, rr, kind, td in SC:

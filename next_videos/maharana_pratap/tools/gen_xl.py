@@ -59,7 +59,8 @@ def _all_set():
     """Every remaining part: plate prompts (tools/plates.py) re-rendered in SDXL, parts 12-13 use the hand-written XL sets."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plates import PLATES
     out = []
-    for part, items in PLATES.items():
+    order = sorted(PLATES.items(), key=lambda kv: (0 if int(kv[0][4:]) in (12, 13, 14, 15) else 1, int(kv[0][4:])))   # battle first (hook montage)
+    for part, items in order:
         n = int(part.replace('part', ''))
         if n < 4: continue
         if n == 12: out += XL_SETS['part12']; continue
