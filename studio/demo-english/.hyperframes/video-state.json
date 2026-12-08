@@ -1143,13 +1143,14 @@
   },
   "renders": {
     "latest": {
-      "id": "016647bd-245a-4398-a7fc-19eb2f6bb15f",
-      "completedAt": 1796762619177,
-      "output": "/home/user/Ai-clipper/studio/renders/lindisfarne_george_en.mp4",
+      "id": "453a77aa-7e39-4531-a9bc-fbd130e7d01e",
+      "completedAt": 1796763030783,
+      "output": "/home/user/Ai-clipper/studio/renders/lindisfarne_george_en_v2.mp4",
       "status": "completed",
-      "revision": "5aa81385-a34b-40c5-9499-7e247d5ef980"
+      "revision": "5f33daf5-29b5-4146-8988-1355ccc3cae6"
     },
     "retainedRevisions": [
+      "5f33daf5-29b5-4146-8988-1355ccc3cae6",
       "5aa81385-a34b-40c5-9499-7e247d5ef980"
     ]
   },
