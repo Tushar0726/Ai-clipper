@@ -15,6 +15,27 @@ STYLE = ('cinematic film still from an epic historical war movie, photorealistic
 NEG = ('text, watermark, logo, modern clothes, guns, cowboy hat, european knight armour, snow, deformed, extra limbs, two heads, '
        'blurry, cartoon, anime, painting frame, close-up face, portrait')
 XL_SETS = {
+ 'p1to4': [
+  ('x01_a', 'narrow mountain pass with yellow soil after a battle, broken spears and shields on the ground, dust in the air, dead horses far away, Aravalli hills, dawn, wide shot'),
+  ('x01_b', 'a wounded blue-grey war horse galloping on three legs through a dusty ravine carrying a wounded rider, seen from far behind, sunset dust, epic'),
+  ('x01_c', 'two Mughal horsemen in white turbans with raised curved swords chasing at full gallop through a rocky ravine, dust, backlit, motion'),
+  ('x01_d', 'lone Rajput rider on horseback on a ridge looking back, silhouette against a blazing orange sky, far away, epic'),
+  ('x02_a', 'aerial view over the Aravalli hills of Mewar Rajasthan, rocky green hills, lakes, golden morning light, mist in the valleys'),
+  ('x02_b', 'ancient stone Shiva temple of Eklingji with carved spires, hundreds of oil lamps, evening aarti, devotees silhouetted, Rajasthan'),
+  ('x02_c', 'tall nine storey carved sandstone victory tower on Chittorgarh fort, dramatic storm sky, golden light'),
+  ('x02_d', 'battle-scarred Rajput king on horseback with bandaged arm leading an army, silhouette, smoke of cannons, Khanwa battlefield 1527'),
+  ('x02_e', 'Rajput army cavalry charging across an open plain against Mughal cannons firing, smoke, 16th century, wide shot'),
+  ('x03_a', 'Rajasthani palace corridor at night lit by oil lamps, long shadows, carved stone arches, tense atmosphere, empty'),
+  ('x03_b', 'Rajasthani nursemaid in simple dress gently hiding a sleeping royal baby inside a woven fruit basket covered with leaves, candlelight, seen from behind'),
+  ('x03_c', 'servant carrying a covered fruit basket out through a fort gate at night, torches, sleepy guards, secret escape'),
+  ('x03_d', 'shadow of a man holding a drawn sword cast on a palace wall, moonlight through a carved jali window, ominous'),
+  ('x03_e', 'grieving Rajasthani woman seen from behind sitting in a dark palace room beside a single oil lamp, sorrow, silence'),
+  ('x04_a', 'Kumbhalgarh fort with its enormous long wall winding over the Aravalli hills at sunrise, epic wide shot'),
+  ('x04_b', 'Rajput palace courtyard celebrating a royal birth at night, drums, flower petals in the air, hundreds of lamps, festive'),
+  ('x04_c', 'Rajput boy and Bhil tribal boys practising archery in a forest, bows and arrows, dappled sunlight, seen from behind'),
+  ('x04_d', 'young Rajput boy in a small saffron turban riding a horse through a forest stream, Bhil tribal friends running alongside, joyful, from behind'),
+  ('x04_e', 'Rajput queen standing alone at a palace window at dusk while courtiers whisper behind curtains, palace politics, from behind'),
+ ],
  'part12': [
   ('x12_a', 'dawn over a narrow rocky mountain pass in the Aravalli hills with yellow turmeric-coloured soil, mist, empty, silence, wide establishing shot'),
   ('x12_b', 'huge Mughal army in battle formation on a dusty plain at sunrise, war elephants with armour and howdahs, green and red banners, cavalry lines, wide aerial shot'),
@@ -48,7 +69,7 @@ def main(set_name):
     unet.load_state_dict(load_file(hf_hub_download('ByteDance/SDXL-Lightning', 'sdxl_lightning_4step_unet.safetensors'))); unet.eval()
     vae = AutoencoderKL.from_pretrained('madebyollin/sdxl-vae-fp16-fix', torch_dtype=torch.float32)
     pipe = StableDiffusionXLPipeline.from_pretrained(BASE, unet=unet, vae=vae, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32)
-    pipe.scheduler = EulerDiscreteScheduler.from_config(sched_cfg, timestep_spacing='trailing')
+    pipe.scheduler = EulerDiscreteScheduler.from_config(sched_cfg, timestep_spacing='trailing'); pipe.enable_vae_tiling(); pipe.enable_vae_slicing()
     for k, p in items:
         t1 = time.time(); pe, _, ppe, _ = emb[k]
         g = torch.Generator().manual_seed(abs(hash(k)) % 2**31)
