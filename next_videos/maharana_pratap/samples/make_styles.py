@@ -140,7 +140,7 @@ def build_double():
     inner = [('p12_a', 0, 6.5), ('p13_c', 6.0, 11.0), ('p08_a', 10.5, 15.5), ('p13_a', 15.0, 22)]
     paper = np.ones((H, W, 3), np.float32) * np.array([.93, .91, .87])
     T1 = text_layer([('HALDIGHATI', 'CormorantGaramond-Bold.ttf', 92, (40, 30, 24, 255)), ('18 JUNE 1576', 'CormorantGaramond-Medium.ttf', 40, (120, 70, 40, 255))], y0=420); T1 = np.roll(T1, 560, 1)
-    T2 = text_layer([('MAHARANA PRATAP', 'CormorantGaramond-Bold.ttf', 88, (40, 30, 24, 255)), ('Chetak · the horse who ran till his last breath', 'CormorantGaramond-SemiBoldItalic.ttf', 34, (120, 70, 40, 255))], y0=420); T2 = np.roll(T2, 540, 1)
+    T2 = text_layer([('MAHARANA PRATAP', 'CormorantGaramond-Bold.ttf', 88, (40, 30, 24, 255)), ('Chetak · the horse who ran till his last breath', 'CormorantGaramond-SemiBoldItalic.ttf', 34, (120, 70, 40, 255))], y0=420); T2 = np.roll(T2, 400, 1)
     S1, S2 = sub_layer(SUB1, (50, 36, 28, 255)), sub_layer(SUB2, (50, 36, 28, 255))
     def frame(t):
         u = t / DUR; z = 1.0 + .12 * u
