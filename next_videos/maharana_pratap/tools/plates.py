@@ -55,7 +55,7 @@ PLATES = {
  ],
  "part8": [
   ("p08_a", "huge fire glow rising behind fort walls at night, sparks into dark sky, seen from far away, solemn, no people visible"),
-  ("p08_b", "rajput warriors in saffron robes walking out of opened fort gate at dawn, swords drawn, seen from behind"),
+  ("p08_b", "rajput warriors in saffron robes walking out of an opened stone fort gate at dawn, swords drawn, seen from behind, fort walls"),
   ("p08_c", "wounded rajput warrior sitting on another warrior's shoulders fighting with two swords, battle chaos, silhouette"),
   ("p08_d", "two stone statues of rajput warriors on elephants at the gate of a red sandstone mughal fort"),
   ("p08_e", "smoke over ruined fort at sunset, crows, silence after battle"),
@@ -67,14 +67,14 @@ PLATES = {
   ("p09_d", f"{MP} being crowned, nobles bowing, torches, seen from behind, majestic"),
  ],
  "part10": [
-  ("p10_a", "mughal envoy with entourage arriving at rajput hill camp, banners, horses, mountains"),
-  ("p10_b", "royal feast laid on carpets by lakeside, silver plates, empty seat of honour, tension, evening lamps"),
+  ("p10_a", "mughal envoy with entourage on horses arriving at a rajput camp among dry rocky aravalli hills, banners, warm light"),
+  ("p10_b", "royal indian feast laid on floor carpets in a rajasthani lakeside pavilion, brass thali plates, low cushions, oil lamps, no chairs, empty seat of honour"),
   ("p10_c", "angry nobleman rising from feast and leaving, silhouette against lake sunset"),
  ],
  "part11": [
   ("p11_a", "villagers with bullock carts migrating into the hills, abandoned fields, burning stubble, dusty"),
   ("p11_b", "bhil tribal archers gathering on rocks with bows, war paint, forest, dramatic"),
-  ("p11_c", f"rajput war council in hill camp around fire, swords, map on cloth, {MP} standing at center"),
+  ("p11_c", "rajput war council around a campfire in dry rocky aravalli hills at night, warriors in turbans, swords, seen from behind"),
   ("p11_d", "afghan pathan general in turban with sword leading rajput vanguard, seen from behind, dawn"),
  ],
  "part12": [
@@ -85,15 +85,15 @@ PLATES = {
   ("p12_e", "mughal soldiers fleeing in dust, broken banners, panic"),
  ],
  "part13": [
-  (f"p13_a", f"{CHETAK} wearing an elephant trunk mask, rider in saffron, battlefield, low angle"),
+  ("p13_a", "white horse wearing an ornate decorative elephant trunk mask over its face, rajput horse armour, rider in saffron, battlefield dust"),
   ("p13_b", "mughal general on armoured war elephant in tall howdah, battle around, dust and arrows"),
-  ("p13_c", f"rajput warrior on rearing horse whose front hooves strike a war elephant's forehead, spear thrown, epic silhouette"),
+  ("p13_c", "rajput warrior on white horse rearing up against a giant war elephant, horse front hooves on the elephant's head, rider throwing a spear, epic silhouette"),
   ("p13_d", "elephant with sword tied to trunk swinging at horse legs, battle dust, dramatic"),
  ],
  "part14": [
   ("p14_a", "rajput warriors falling in battle, dusk, father and three sons fighting back to back, silhouettes"),
-  ("p14_b", "royal red parasol chhatra above warriors in battle, surrounded by enemies, dust"),
-  ("p14_c", "rajput chieftain raising the royal parasol and shouting, enemies turning towards him, heroic sacrifice, silhouette"),
+  ("p14_b", "rajput warrior holding a tall red royal umbrella high above the battle, crowd of fighting soldiers, dust"),
+  ("p14_c", "rajput chieftain on horseback holding a tall red royal umbrella aloft and shouting, mughal soldiers charging towards him, heroic, silhouette"),
   ("p14_d", "fallen royal parasol on battlefield at sunset, broken spears, silence"),
  ],
  "part15": [
@@ -110,7 +110,7 @@ PLATES = {
  "part17": [
   ("p17_a", "simple meal served on leaf plates on the forest floor, rajput warriors sitting, campfire"),
   ("p17_b", "bed of dry grass in a rock cave, sword resting beside it, moonlight"),
-  ("p17_c", "gold plate with a green leaf under it and grass under a royal bed, symbolic still life"),
+  ("p17_c", "close up still life of a golden thali plate with a single green leaf under it, on a red carpet, soft lamp light"),
   ("p17_d", f"{MP} walking through rainy forest with few loyal warriors, seen from behind"),
  ],
  "part18": [
