@@ -68,7 +68,7 @@ PLATES = {
  ],
  "part10": [
   ("p10_a", "mughal envoy with entourage on horses arriving at a rajput camp among dry rocky aravalli hills, banners, warm light"),
-  ("p10_b", "royal indian feast laid on floor carpets in a rajasthani lakeside pavilion, brass thali plates, low cushions, oil lamps, no chairs, empty seat of honour"),
+  # p10_b: EDIT: use p09_a lake plate here (SD keeps drawing chairs/tables)
   ("p10_c", "angry nobleman rising from feast and leaving, silhouette against lake sunset"),
  ],
  "part11": [
@@ -87,7 +87,7 @@ PLATES = {
  "part13": [
   ("p13_a", "white horse wearing an ornate decorative elephant trunk mask over its face, rajput horse armour, rider in saffron, battlefield dust"),
   ("p13_b", "mughal general on armoured war elephant in tall howdah, battle around, dust and arrows"),
-  ("p13_c", "rajput warrior on white horse rearing up against a giant war elephant, horse front hooves on the elephant's head, rider throwing a spear, epic silhouette"),
+  ("p13_c", "close up of an armoured war elephant's head with tall howdah, a spear flying towards it through dust, battlefield chaos, dramatic"),
   ("p13_d", "elephant with sword tied to trunk swinging at horse legs, battle dust, dramatic"),
  ],
  "part14": [
@@ -117,7 +117,7 @@ PLATES = {
   ("p18_a", "woven baskets hanging high in trees, rajput children hidden, bhil guards below with bows, forest"),
   ("p18_b", "bhil archers ambushing a mughal outpost at night, flaming arrows, chaos"),
   ("p18_c", "maze-like aravalli forest hills from above, mist, tiny mughal patrol lost"),
-  ("p18_d", "ornate golden royal sun emblem on a heraldic shield on dark red cloth, rajput crest, crossed spears, no people"),
+  # p18_d: EDIT: draw Mewar coat-of-arms graphic card instead (SD makes European heraldry)
  ],
  "part19": [
   ("p19_a", "rajput queen grinding wild grass seeds on stone in forest cave, children watching, dim firelight"),
