@@ -288,7 +288,7 @@ def S_tree():
     return r
 
 MONTAGE = [(0.0, 'x12_c', 'gold', '18 JUNE 1576'), (1.2, 'x13_c', 'red', None), (2.3, 'x12_e', 'teal', None),
-           (3.3, 'x14_c', 'gold', None), (4.3, 'x15_a', 'gold', 'HALDIGHATI')]
+           (3.3, 'x12_f', 'gold', None), (4.3, 'x13_a', 'gold', 'HALDIGHATI')]
 def S_montage():
     words = [(5.5, 'EK RAJA.', CREAM, 110), (6.4, 'JO 25 SAAL TAK', CREAM, 96), (7.3, 'NAHI JHUKA.', GOLD, 150)]
     def r(t, d):
