@@ -10,7 +10,7 @@ FORT = "massive rajasthani hill fort with high stone walls on aravalli hills"
 PLATES = {
  "part1": [
   ("p01_a", "narrow yellow dirt mountain pass at dawn, dust in the air, fallen spears and shields on the ground, aftermath of battle, aravalli hills"),
-  ("p01_b", f"wounded {CHETAK} galloping on three legs through dusty ravine, rider slumped, seen from far behind, dramatic sunset"),
+  ("p01_b", f"single wounded {CHETAK} with one rider galloping away through dusty ravine, wide shot from far behind, dramatic sunset"),
   ("p01_c", "two mughal horsemen with raised swords chasing through dusty ravine, motion blur, dramatic backlight"),
   ("p01_d", f"{MP} on horseback turning his head on a ridge, silhouette against blazing orange sky, epic"),
  ],

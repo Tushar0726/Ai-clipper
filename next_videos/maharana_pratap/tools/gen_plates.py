@@ -20,6 +20,6 @@ for part in parts:
             continue
         t = time.time()
         im = pipe(prompt + ", " + STYLE, negative_prompt=NEG, width=912, height=512, num_inference_steps=7, guidance_scale=1.6,
-                  generator=torch.Generator().manual_seed(abs(hash(key)) % 10000)).images[0]
+                  generator=torch.Generator().manual_seed(abs(hash(key + prompt)) % 10000)).images[0]
         im.save(out); print(key, f"{time.time()-t:.0f}s", flush=True)
 print("ALL_DONE", flush=True)
