@@ -8,7 +8,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 STYLE = ("epic cinematic digital painting, historical movie concept art, 16th century rajasthan india, dramatic rim lighting, "
          "volumetric light, rich warm colors, highly detailed, sharp focus, artstation")
 NEG = ("photo, photorealistic, 3d render, blurry, text, watermark, signature, deformed, extra limbs, extra heads, bad anatomy, "
-       "modern clothes, modern buildings, cars, japanese, samurai, chinese, european knight, plate armor, visor, face closeup, portrait, cartoon")
+       "modern clothes, modern buildings, cars, japanese, samurai, chinese, european knight, plate armor, visor, face closeup, portrait, cartoon, cowboy hat, western, taj mahal, dome mosque")
 pipe = DiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", torch_dtype=torch.float32, safety_checker=None)
 pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5", weight_name="pytorch_lora_weights.safetensors"); pipe.fuse_lora()
 pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)

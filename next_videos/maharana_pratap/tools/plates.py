@@ -11,7 +11,7 @@ PLATES = {
  "part1": [
   ("p01_a", "narrow yellow dirt mountain pass at dawn, dust in the air, fallen spears and shields on the ground, aftermath of battle, aravalli hills"),
   ("p01_b", f"single wounded {CHETAK} with one rider galloping away through dusty ravine, wide shot from far behind, dramatic sunset"),
-  ("p01_c", "two mughal horsemen with raised swords chasing through dusty ravine, motion blur, dramatic backlight"),
+  ("p01_c", "two mughal horsemen in white turbans and green robes with raised curved swords chasing through dusty ravine, dramatic backlight"),
   ("p01_d", f"{MP} on horseback turning his head on a ridge, silhouette against blazing orange sky, epic"),
  ],
  "part2": [
@@ -32,12 +32,12 @@ PLATES = {
   ("p04_a", "kumbhalgarh fort with huge long wall winding over aravalli hills, sunrise, epic wide shot"),
   ("p04_b", "rajput palace courtyard celebration of royal birth, drums, flower petals, lamps, festive night"),
   ("p04_c", "rajput boy and bhil tribal boys practicing archery in forest, bows and arrows, dappled sunlight, from behind"),
-  ("p04_d", "young rajput boy riding a horse bareback through forest stream, bhil friends running alongside, joyful"),
+  ("p04_d", "young indian rajput boy in small saffron turban riding a horse bareback through forest stream, bhil tribal friends running alongside"),
   ("p04_e", "rajput queen alone in palace window, politics, other courtiers whispering behind curtains, evening"),
  ],
  "part5": [
   ("p05_a", "rajput royal wedding procession, decorated horses and elephants, saffron and red, torches, night"),
-  ("p05_b", "rajput prince and princess sitting together on palace terrace at sunset, seen from behind, lake view"),
+  ("p05_b", "rajput prince in turban and princess in red odhni sitting together on a rajasthani fort terrace at sunset, seen from behind, hills and lake"),
   ("p05_c", "rajput queen in simple clothes cooking in forest camp, children, dignity, warm firelight, from behind"),
  ],
  "part6": [
