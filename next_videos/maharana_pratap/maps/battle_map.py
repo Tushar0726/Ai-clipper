@@ -149,6 +149,80 @@ def unit_icon(d, x, y, kind, col, z, a):
         d.line([(x - s * .9, y), (x + s * .7, y)], fill=c, width=max(1, int(2 * z)))
     else:
         for i in (-1, 0, 1): d.line([(x + i * s * .5, y - s * .7), (x + i * s * .5, y + s * .7)], fill=c, width=max(2, int(4 * z)))
+# ---------------- warrior sprites ----------------
+DARK, SKIN = (52, 34, 22, 255), (120, 80, 52, 255)
+SIDE = {'r': ((222, 118, 20, 255), (170, 70, 10, 255)), 'm': ((46, 140, 80, 255), (25, 90, 50, 255))}
+def spr_cav(side, fr):
+    c1, c2 = SIDE[side]; im = Image.new('RGBA', (170, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    legs = {0: [((50, 85), (28, 128)), ((60, 88), (48, 130)), ((105, 85), (135, 122)), ((112, 85), (128, 130))],
+            1: [((50, 85), (52, 130)), ((60, 88), (66, 130)), ((105, 85), (100, 130)), ((112, 85), (116, 130))]}[fr]
+    for a, b in legs: d.line([a, b], fill=DARK, width=9)
+    d.polygon([(38, 70), (12, 100), (20, 104), (44, 80)], fill=DARK)                                  # tail
+    d.ellipse((34, 60, 128, 100), fill=DARK)                                                          # body
+    d.polygon([(110, 68), (132, 30), (148, 32), (130, 78)], fill=DARK)                                # neck
+    d.polygon([(132, 28), (162, 44), (158, 56), (136, 46)], fill=DARK); d.polygon([(136, 30), (140, 18), (145, 31)], fill=DARK)
+    d.polygon([(60, 58), (104, 58), (100, 80), (64, 80)], fill=c2)                                    # saddle cloth
+    d.polygon([(72, 62), (90, 62), (94, 26), (74, 26)], fill=c1)                                      # rider torso
+    d.ellipse((74, 6, 92, 24), fill=SKIN); d.ellipse((72, 0, 94, 14), fill=c1)                        # head + turban
+    d.line([(52, 48), (150, 0)], fill=(90, 60, 30, 255), width=4); d.polygon([(150, 0), (140, 2), (146, 9)], fill=(200, 200, 200, 255))   # spear
+    d.line([(84, 34), (104, 30)], fill=c1, width=6)                                                   # arm
+    return im
+def spr_ele(side):
+    c1, c2 = SIDE[side]; im = Image.new('RGBA', (230, 210), (0, 0, 0, 0)); d = ImageDraw.Draw(im); g = (88, 76, 66, 255)
+    for x in (40, 70, 130, 160): d.rectangle((x, 140, x + 26, 205), fill=g)
+    d.ellipse((20, 70, 200, 170), fill=g); d.ellipse((160, 70, 225, 140), fill=g)                     # body, head
+    d.line([(210, 120), (222, 160), (212, 196), (200, 200)], fill=g, width=16, joint='curve')         # trunk
+    d.polygon([(196, 128), (226, 150), (198, 140)], fill=(240, 232, 210, 255))                        # tusk
+    d.polygon([(50, 80), (170, 80), (176, 140), (44, 140)], fill=c2)                                  # caparison
+    d.rectangle((70, 40, 150, 82), fill=(200, 160, 60, 255)); d.rectangle((70, 40, 150, 82), outline=DARK, width=3)   # howdah
+    d.pieslice((60, 0, 160, 70), 180, 360, fill=c1); d.line([(72, 35), (72, 42)], fill=DARK, width=4); d.line([(148, 35), (148, 42)], fill=DARK, width=4)
+    d.ellipse((100, 22, 118, 40), fill=SKIN)
+    return im
+def spr_arc(side, fr):
+    c1, c2 = SIDE[side]; im = Image.new('RGBA', (70, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    st = 6 if fr else 0
+    d.line([(30, 70), (22 - st, 118)], fill=DARK, width=7); d.line([(36, 70), (44 + st, 118)], fill=DARK, width=7)
+    d.polygon([(22, 30), (44, 30), (42, 74), (24, 74)], fill=c1); d.ellipse((24, 8, 42, 28), fill=SKIN); d.ellipse((22, 2, 44, 16), fill=c1)
+    d.arc((40, 10, 66, 80), 270, 90, fill=(90, 60, 30, 255), width=4); d.line([(53, 10), (53, 80)], fill=(150, 130, 100, 255), width=1)
+    d.line([(40, 40), (56, 44)], fill=c1, width=5)
+    return im
+SPR = {}
+def sprite(kind, side, fr, face, px_w):
+    key = (kind, side, fr, face, int(px_w // 2) * 2)
+    if key not in SPR:
+        base = spr_cav(side, fr) if kind == 'cav' else spr_ele(side) if kind == 'ele' else spr_arc(side, fr)
+        if face < 0: base = base.transpose(Image.FLIP_LEFT_RIGHT)
+        w = max(6, key[4]); SPR[key] = base.resize((w, max(4, int(base.height * w / base.width))), Image.LANCZOS)
+    return SPR[key]
+def paste(ov, im, x, y, a):
+    x, y = int(x), int(y)
+    if x >= ov.width or y >= ov.height or x + im.width <= 0 or y + im.height <= 0: return
+    if a < .99: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+    cx0, cy0 = max(0, -x), max(0, -y); im = im.crop((cx0, cy0, min(im.width, ov.width - x), min(im.height, ov.height - y)))
+    ov.alpha_composite(im, (x + cx0, y + cy0))
+def formation(un):
+    if un.kind == 'ele': return [('cav', -100, -22), ('cav', -100, 22), ('ele', 10, 8), ('cav', 115, -22), ('cav', 115, 22)]
+    if un.kind == 'arc': return [('arc', -100 + 25 * i + (12 if r else 0), -18 + r * 30) for r in range(2) for i in range(8)]
+    return [('cav', -55 + 55 * i + (25 if r % 2 else 0), -26 + r * 24) for r in range(3) for i in range(3)]
+def draw_formation(ov, d, un, px, py, z, a, face, moving, t):
+    col = SAF if un.side == 'r' else MUG
+    d.ellipse((px - un.w * .62 * z, py - un.h * .2 * z, px + un.w * .62 * z, py + un.h * .75 * z), fill=(*col, int(55 * a)))   # coloured ground shadow
+    items = sorted(formation(un), key=lambda s: s[2])
+    for i, (kind, ox, oy) in enumerate(items):
+        ww = {'cav': 62, 'ele': 150, 'arc': 24}[kind] * z
+        fr = (int(t * 9 + i * .37) % 2) if moving else (1 if kind != 'arc' else 0)
+        if kind == 'arc' and not moving: fr = 0
+        sp = sprite(kind, un.side, fr, face, ww)
+        bob = -abs(math.sin(t * 12 + i)) * 3 * z if moving else 0
+        sx = px + ox * z * face - sp.width / 2; sy = py + oy * z - sp.height * .8 + bob
+        paste(ov, sp, sx, sy, a)
+    # banner
+    fx, fy = px - 20 * z * face, py - un.h * .9 * z; ph = t * 6
+    d.line([(fx, fy), (fx, fy - 70 * z)], fill=(60, 40, 20, int(255 * a)), width=max(2, int(4 * z)))
+    pts = [(fx, fy - 70 * z)] + [(fx + face * k * 14 * z, fy - 70 * z + 4 * z * math.sin(ph + k) + k * 1.5 * z) for k in range(1, 5)] + \
+          [(fx + face * k * 14 * z, fy - 44 * z + 4 * z * math.sin(ph + k) - k * 1.5 * z) for k in range(4, 0, -1)] + [(fx, fy - 44 * z)]
+    d.polygon(pts, fill=(*col, int(255 * a)), outline=(40, 25, 15, int(200 * a)))
+
 def frame(t):
     global BASE
     if BASE is None: BASE = terrain()
@@ -197,10 +271,10 @@ def frame(t):
         jit = 0
         if T['melee0'] < t < T['melee1'] and un.name not in ('Reserve', 'Rana Punja (Bhil archers)', 'Bhil archers'): jit = 4 * z * math.sin(t * 17 + x)
         px += jit
-        al = int(235 * a); d.rounded_rectangle((px - w / 2 + 6, py - h / 2 + 8, px + w / 2 + 6, py + h / 2 + 8), 8, fill=(0, 0, 0, int(70 * a)))
-        d.rounded_rectangle((px - w / 2, py - h / 2, px + w / 2, py + h / 2), 8, fill=(*col, al), outline=(40, 25, 15, al), width=max(2, int(4 * z)))
-        for i in range(-2, 3): d.line([(px - w / 2 + 10 * z, py + i * h / 6), (px - w / 2 + 40 * z, py + i * h / 6)], fill=(255, 255, 255, int(60 * a)), width=1)
-        unit_icon(d, px - w * .18, py, un.kind, col, z / .7, al)
+        al = int(235 * a)
+        vx, vy = un.vel(t); moving = math.hypot(vx, vy) > 40
+        face = (1 if vx > 0 else -1) if abs(vx) > 30 else (1 if un.side == 'r' else -1)
+        draw_formation(ov, d, un, px, py, z, a, face, moving, t)
         if un.name == 'Maharana Pratap' or (un.name == 'Jhala Maan' and t > T['jhala0']):    # royal umbrella marker
             up = ss(seg(t, T['jhala0'], T['jhala0'] + 1)) if un.name == 'Jhala Maan' else 1 - ss(seg(t, T['jhala0'], T['jhala0'] + 1))
             if up > 0:
