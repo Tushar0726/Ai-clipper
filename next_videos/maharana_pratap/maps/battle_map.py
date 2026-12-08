@@ -264,7 +264,7 @@ def audio(path):
         if k % 2 == 0 or intense == 1: put(drum(.5 * intense), tb)
     put(hoofs(8, .8), 4.6); put(hoofs(3, 1), 18); put(hoofs(3, .9), 36.5); put(hoofs(6, .7), 46)
     for _, _, t1, _, _ in ARROWS: pass
-    for t0, *_ in ARROWS: put(whoosh(.8), t0)
+    for _, t0, *_ in ARROWS: put(whoosh(.8), t0)
     for t0, x, y, s in BURSTS: put(clash(s), t0); put(boom(.25 * s), t0)
     for a0, *_ in CAPS: put(boom(.35), a0)
     out = out[:N]; out *= np.clip(np.arange(N) / SR / .5, 0, 1) * np.clip((T['end'] - np.arange(N) / SR) / 1.5, 0, 1)
