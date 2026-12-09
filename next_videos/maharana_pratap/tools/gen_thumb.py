@@ -16,5 +16,8 @@ G.XL_SETS['thumb'] = [
     ('th_c', f'{KING}, upper body portrait on the right side of the frame, white horse head beside him, '
              'burning battlefield and Kumbhalgarh fort behind, embers in the air, dark dramatic sky with golden light'),
 ]
+COMP = ('composition: the king in the right third of the frame, the complete head and neck of his white war horse Chetak in the middle of the frame, '
+        'fully visible, nothing cut off, the left half of the image is empty dramatic sunset sky and distant Kumbhalgarh fort, wide shot, medium distance')
+G.XL_SETS['thumb2'] = [(f'th2_{i}', f'{KING}, upper body, {COMP}') for i in 'abc']
 if __name__ == '__main__':
-    G.main('thumb')
+    G.main(sys.argv[1] if len(sys.argv) > 1 else 'thumb')

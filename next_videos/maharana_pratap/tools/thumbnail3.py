@@ -14,9 +14,10 @@ p = src.crop((CX, 0, 1344, 768)); s = H / 768; p = p.resize((int(p.width * s), H
 px = W - p.width + SH
 m = np.ones((H, p.width), np.float32); ramp = np.clip(np.arange(p.width) / 260, 0, 1); m *= ramp
 im = bg.copy(); im.paste(p, (px, 0), Image.fromarray((m * 255).astype(np.uint8)))
+if CX < 0: im = src.resize((W, int(768 * W / 1344)), Image.LANCZOS).crop((0, 5, W, 5 + H))   # full frame: subject already on the right
 a = np.asarray(im, np.float32) / 255
 xx = np.arange(W)[None, :, None]; yy = np.arange(H)[:, None, None]
-a *= 1 - 0.55 * np.clip(1 - xx / 640, 0, 1)                                    # darker left for text
+a *= 1 - 0.6 * np.clip(1 - xx / 600, 0, 1)                                    # darker left for text
 a *= 1 - 0.35 * np.clip((np.abs(yy - H / 2) / (H / 2)) ** 3, 0, 1)             # top/bottom vignette
 rng = np.random.default_rng(3)                                                 # embers
 for _ in range(160):
@@ -26,16 +27,20 @@ for _ in range(160):
     a[y0:y1, x0:x1] = np.clip(a[y0:y1, x0:x1] + g * rng.uniform(.4, .9) * np.array([1, .6, .2]), 0, 1)
 im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
 def F(n, s): return ImageFont.truetype(f'{FO}/{n}', s, layout_engine=ImageFont.Layout.RAQM)
+TW = 540                                                                       # text column: never over the subject
+def fit(n, s, txt):
+    while ImageFont.truetype(f'{FO}/{n}', s).getbbox(txt)[2] > TW: s -= 4
+    return F(n, s)
 def T(xy, s, f, fill, st=6, sf=(0, 0, 0), anchor='la'):
     d.text((xy[0] + 6, xy[1] + 8), s, font=f, fill=(0, 0, 0), stroke_width=st, stroke_fill=(0, 0, 0), anchor=anchor)   # drop shadow
     d.text(xy, s, font=f, fill=fill, stroke_width=st, stroke_fill=sf, anchor=anchor)
 # top tagline strip
-d.rectangle([0, 22, 700, 82], fill=(15, 8, 4)); d.rectangle([0, 82, 700, 86], fill=(220, 160, 40))
-T((40, 52), 'ADAMYA SAAHAS · ATOOT SWABHIMAAN', F('Mukta-ExtraBold.ttf', 34), (255, 230, 170), 2, anchor='lm')
-T((36, 105), 'MAHARANA', F('Khand-Bold.ttf', 170), (255, 255, 255), 7)
-T((30, 265), 'PRATAP', F('Khand-Bold.ttf', 250), (255, 196, 30), 10, (60, 10, 0))
+d.rectangle([0, 22, TW + 40, 82], fill=(15, 8, 4)); d.rectangle([0, 82, TW + 40, 86], fill=(220, 160, 40))
+T((40, 52), 'ADAMYA SAAHAS · ATOOT SWABHIMAAN', fit('Mukta-ExtraBold.ttf', 34, 'ADAMYA SAAHAS · ATOOT SWABHIMAAN'), (255, 230, 170), 2, anchor='lm')
+T((36, 105), 'MAHARANA', fit('Khand-Bold.ttf', 170, 'MAHARANA'), (255, 255, 255), 7)
+T((30, 250), 'PRATAP', fit('Khand-Bold.ttf', 260, 'PRATAP'), (255, 196, 30), 10, (60, 10, 0))
 # red banner
-d.polygon([(20, 560), (640, 560), (610, 640), (0, 640)], fill=(185, 20, 15))
-T((40, 598), 'JO JHUKA NAHI...', F('Mukta-ExtraBold.ttf', 56), (255, 255, 255), 3, anchor='lm')
+d.polygon([(0, 560), (TW + 40, 560), (TW + 10, 640), (0, 640)], fill=(185, 20, 15))
+T((40, 598), 'JO JHUKA NAHI...', fit('Mukta-ExtraBold.ttf', 56, 'JO JHUKA NAHI...'), (255, 255, 255), 3, anchor='lm')
 T((W - 30, H - 30), 'HALDIGHATI 1576', F('Mukta-ExtraBold.ttf', 40), (255, 220, 120), 4, anchor='rb')
 im.save(f'{MP}/final/release/thumbnail_{KEY}.jpg', quality=93); print('ok')
