@@ -60,12 +60,12 @@ open(f'{REL}/YOUTUBE_UPLOAD.md', 'w').write(desc)
 # (part, story from, story to, teaser from, teaser to, hook title) - seconds in the part's own narration
 SH = [(1, 0.0, 53.9, None, None, 'Ek Raja jo 25 saal tak Mughalon ke saamne nahi jhuka'),
       (3, 157.3, 211.4, 198.6, 203.3, 'Panna Dai: ek maa ne apne bete ki qurbani di'),
-      (10, 12.3, 59.4, 75.3, 79.4, 'Akbar ne 4 baar doot bheje... jawab ek hi tha'),
-      (13, H13[0], 56.4, 42.5, H13[1], 'Haldighati: jab Chetak ne Man Singh ke haathi par vaar kiya'),
-      (14, 29.3, 82.9, 65.8, 69.6, 'Jhala Maan ne raja ka chhatra uthaya... aur jaan de di'),
-      (15, 0.7, 55.8, 29.7, 32.7, 'Chetak ki aakhri chhalaang'),
-      (19, 5.5, 55.0, 30.3, 35.7, 'Ghaas ki roti: Maharana Pratap ka sabse mushkil pal'),
-      (26, 0.3, S26, 30.3, 33.4, 'Jab Akbar ki aankhein bhi bhar aayi')]
+      (10, 11.5, 63.7, 73.6, 78.6, 'Akbar ne 4 baar doot bheje... jawab ek hi tha'),
+      (13, 0.0, 53.6, 42.6, 44.4, 'Haldighati: jab Chetak ne Man Singh ke haathi par vaar kiya'),
+      (14, 34.5, 87.4, 65.7, 68.0, 'Jhala Maan ne raja ka chhatra uthaya... aur jaan de di'),
+      (15, 0.2, 56.9, 29.4, 32.4, 'Chetak ki aakhri chhalaang'),
+      (19, 0.2, 48.1, 30.3, 35.5, 'Ghaas ki roti: Maharana Pratap ka sabse mushkil pal'),
+      (26, 0.5, 47.6, 41.7, 47.5, 'Jab Akbar ki aankhein bhi bhar aayi')]
 def film_t(n, x):
     f, s, g = P[n]
     if n <= 3:
