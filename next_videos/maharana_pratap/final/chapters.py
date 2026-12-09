@@ -71,8 +71,38 @@ MOVES = {'push': (1.05, 1.25, (.5, .5), (.5, .48)), 'pull': (1.25, 1.05, (.5, .4
          'drift': (1.12, 1.18, (.47, .5), (.53, .48)), 'slam': (1.0, 1.35, (.5, .5), (.5, .45))}
 EX = dict(dust=ch1.E_dust, ember=ch1.E_ember, ash=ch1.E_ash, bloom=ch1.E_bloom, lb=ch1.E_lb, leak=ch1.E_leak, rays=ch1.E_rays,
           torch=ch1.E_torch, vig=ch1.E_vigd, heart=ch1.E_heart, redpulse=ch1.E_redpulse, frame=ch1.E_frame)
+def E_silent(f, t, d):                                      # 1920s projector: flicker, vertical scratches, gate weave, dust
+    r = np.random.default_rng(int(t * 24)); f = f * (0.9 + 0.1 * r.random())
+    dy = int(r.integers(-3, 4)); f = np.roll(f, dy, 0)
+    for _ in range(r.integers(1, 4)):
+        x = int(r.integers(0, W)); f[:, x:x + 2] = np.clip(f[:, x:x + 2] + 0.25, 0, 1)
+    for _ in range(r.integers(0, 6)):
+        x, y = int(r.integers(0, W - 8)), int(r.integers(0, H - 8)); f[y:y + 5, x:x + 5] *= 0.2
+    return f * VIG
+def E_scan(f, t, d):                                        # hologram/HUD shimmer
+    off = int(t * 60) % 6; f = f.copy(); f[off::6] *= 0.75; return np.clip(f * (0.94 + 0.06 * math.sin(t * 9)), 0, 1)
+EX['silentfx'] = E_silent; EX['scan'] = E_scan
 def K(key, g, move='drift', *ex, shk=0, blur=0):
-    z0, z1, c0, c1 = MOVES[move]; return ch1.S_kb(key, z0, z1, c0, c1, g, shk=shk, blur=blur, extra=tuple(EX[e] for e in ex))
+    z0, z1, c0, c1 = MOVES[move]; r = ch1.S_kb(key, z0, z1, c0, c1, g, shk=shk, blur=blur, extra=tuple(EX[e] for e in ex))
+    r._k = (key, g, move, ex); return r
+STYLE_FX = dict(silent=('silentfx',), hologram=('scan',))
+STYLE_PLAN = {   # art-style mix per part (mood-matched); applied to every 2nd AI still so the look keeps changing
+    4: ['watercolor', 'pencil'], 5: ['watercolor', 'miniature'], 6: ['miniature', 'engraving'], 7: ['woodcut', 'silent', 'engraving'],
+    8: ['shadow', 'silent'], 9: ['miniature', 'chalk'], 10: ['chalk', 'blueprint', 'hologram'], 11: ['engraving', 'comic'],
+    12: ['blueprint', 'silhouette', 'tiltshift'], 13: ['woodcut', 'comic', 'neon'], 14: ['silent', 'oil'], 15: ['shadow', 'silhouette', 'oil'],
+    16: ['pencil', 'engraving'], 17: ['chalk', 'watercolor'], 18: ['silent', 'shadow'], 19: ['watercolor', 'pencil'],
+    20: ['engraving', 'pencil'], 21: ['oil', 'comic'], 22: ['miniature', 'popart'], 23: ['comic', 'woodcut'], 24: ['watercolor', 'tiltshift'],
+    25: ['silhouette', 'shadow'], 26: ['engraving', 'silent'], 27: ['oil', 'neon', 'popart'], 28: ['silhouette', 'miniature']}
+def stylize(n, scenes):
+    out, j, k = [], 0, 0
+    for ln, r, tr in scenes:
+        if getattr(r, '_k', None) and '@' not in r._k[0] and n in STYLE_PLAN:
+            j += 1
+            if j % 2 == 0:
+                key, g, move, ex = r._k; sty = STYLE_PLAN[n][k % len(STYLE_PLAN[n])]; k += 1
+                r = K(f'{key}@{sty}', 'none', move, *(tuple(e for e in ex if e not in ('frame',)) + STYLE_FX.get(sty, ())))
+        out.append((ln, r, tr))
+    return out
 def P(key, g, move='push', *ex, fx='none'):
     z = {'push': (1.0, 1.16), 'pull': (1.16, 1.0), 'drift': (1.06, 1.1)}[move]
     return ch1.S_para(key, fx, z[0], z[1], (-25, 10), (25, -10), 0.35, 8, g, tuple(EX[e] for e in ex))
@@ -398,7 +428,7 @@ def build(ch):
         st, dur, v = timing(n); p0 = t + GAP; L = len(st)
         lt = lambda x: p0 + (st[int(x)] + (x - int(x)) * ((st[int(x) + 1] if int(x) + 1 < L else dur) - st[int(x)]) if x < L else dur)
         spec = S[n]
-        rl = REAL.get(n, []); scenes = sorted([x for x in spec['scenes'] if x[0] == 0 or all(abs(x[0] - r[0]) >= 0.5 for r in rl)] + rl, key=lambda x: x[0])
+        rl = REAL.get(n, []); scenes = stylize(n, sorted([x for x in spec['scenes'] if x[0] == 0 or all(abs(x[0] - r[0]) >= 0.5 for r in rl)] + rl, key=lambda x: x[0]))
         for i, (ln, r, tr) in enumerate(scenes):
             SC.append((t if i == 0 else lt(ln), r, 'dip' if i == 0 else tr, 0.8 if i == 0 else TRDUR[tr]))
         num, big, sub = card_title(n)

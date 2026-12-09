@@ -35,7 +35,10 @@ _IMG = {}
 def img(key):
     """Source image as float32 at 2x upscale (xl preferred, plate fallback)."""
     if key not in _IMG:
-        p = f'{XL}/{key}.png' if os.path.exists(f'{XL}/{key}.png') else f'{PLATES}/p{key[1:]}.png'
+        base, _, sty = key.partition('@')
+        p = f'{XL}/{base}.png' if os.path.exists(f'{XL}/{base}.png') else f'{PLATES}/p{base[1:]}.png'
+        if sty:
+            sys.path.insert(0, f'{MP}/tools'); import styles; p = styles.styled_path(base, sty, p)
         im = Image.open(p).convert('RGB'); s = max(W * 1.35 / im.width, H * 1.35 / im.height)
         im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 80, 2))
         _IMG[key] = np.asarray(im, np.float32) / 255
