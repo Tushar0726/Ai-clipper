@@ -221,6 +221,43 @@ def E_frame(f, t, d):                                   # gilded miniature frame
     f = np.clip(f * (1 + _T['paper'] * 0.06), 0, 1)
     return put(f, _T['frame'], W / 2, H / 2)
 
+REAL = f'{MP}/assets/real_wm'
+_RB = {}
+def S_real(name, label, kind='place', fb=None):
+    """Real photo / historical painting from Wikimedia Commons: contained on a blurred cover of itself (or a dark
+    museum wall for paintings), slow push-in, small Hinglish source tag. Falls back to the AI shot fb if missing."""
+    def r(t, d):
+        path = f'{REAL}/{name}.jpg'
+        if not os.path.exists(path):
+            return grade(cam(img(fb or 'x02_a'), 1.04 + 0.08 * ease(t / max(d, 1)), .5, .5), 'warm')
+        if name not in _RB:
+            im = np.asarray(Image.open(path).convert('RGB'), np.float32) / 255; h, w = im.shape[:2]
+            CW, CH = int(W * 1.1), int(H * 1.1)
+            if kind == 'painting':
+                bg = np.ones((CH, CW, 3), np.float32) * np.array([0.10, 0.07, 0.05])
+                s_ = min(CW * 0.78 / w, CH * 0.80 / h)
+            else:
+                s0 = max(CW / w, CH / h); cov = cv2.resize(im, (int(w * s0) + 1, int(h * s0) + 1))
+                y0, x0 = (cov.shape[0] - CH) // 2, (cov.shape[1] - CW) // 2
+                bg = cv2.GaussianBlur(cov[y0:y0 + CH, x0:x0 + CW], (0, 0), 40) * 0.45
+                s_ = min(CW / w, CH / h) if w / h < 1.6 else s0
+            fg = cv2.resize(im, (int(w * s_), int(h * s_)), interpolation=cv2.INTER_AREA if s_ < 1 else cv2.INTER_CUBIC)
+            fh, fw = fg.shape[:2]; fh, fw = min(fh, CH), min(fw, CW); fg = fg[:fh, :fw]
+            y0, x0 = (CH - fh) // 2, (CW - fw) // 2; out = bg.copy()
+            if kind == 'painting':
+                sh = np.zeros((CH, CW), np.float32); sh[y0 + 14:y0 + fh + 14, x0 + 14:x0 + fw + 14] = 1
+                out *= (1 - 0.6 * cv2.GaussianBlur(sh, (0, 0), 18))[..., None]
+                out[y0 - 10:y0 + fh + 10, x0 - 10:x0 + fw + 10] = np.array([0.80, 0.62, 0.30])
+            out[y0:y0 + fh, x0:x0 + fw] = fg; _RB[name] = out
+        f = cam(_RB[name], 1.0 + 0.06 * ease(t / max(d, 1)), 0.5, 0.5)
+        f = np.clip((f - 0.5) * 1.06 + 0.5, 0, 1) * (VIG ** 0.5)
+        tag = ('ASLI JAGAH  ·  ' if kind == 'place' else 'PURANI PAINTING  ·  ') + label
+        al = fade_win(t, 0.4, d - 0.2, 0.5, 0.4)
+        put(f, tsprite(tag, 'Mukta-ExtraBold.ttf', 40, (255, 214, 110), 4, (0, 0, 0), 1), 70, H - 110, al, anchor='l')
+        put(f, tsprite('Photo: Wikimedia Commons', 'Mukta-ExtraBold.ttf', 26, (230, 230, 230), 3, (0, 0, 0), 0), 72, H - 64, al * 0.85, anchor='l')
+        return f
+    return r
+
 def S_black(lines):
     def r(t, d):
         f = np.zeros((H, W, 3), np.float32)
@@ -333,9 +370,12 @@ SCENES = [
  (('new', GAP1), S_para('x02_a', 'none', 1.0, 1.22, (40, 20), (-40, -10), 0.35, 0, 'warm', (E_leak,)), 'dip', 1.2),
  (77.8,  S_para('x02_b', 'fire', 1.12, 1.0, (0, 0), (0, 10), 0.3, 6, 'warm', (E_bloom,)), 'fade', 1.2),
  (91.8,  S_kb('x02_a', 1.3, 1.15, (0.6, 0.45), (0.4, 0.5), 'sepia', extra=(E_frame,)), 'ink', 1.0),
+ (83.5,  S_real('eklingji_3', 'Eklingji Mandir, Udaipur', fb='x02_b'), 'fade', 1.0),
  (99.1,  S_kb('x02_c', 1.35, 1.1, (0.5, 0.75), (0.5, 0.35), 'gold', extra=(E_bloom, E_lb)), 'zoom', 0.6),
  (109.0, S_counter(), 'flash', 0.4),
+ (105.3, S_real('vijay_stambh_1', 'Vijay Stambh, Chittorgarh', fb='x02_c'), 'ink', 1.0),
  (120.2, S_kb('x02_e', 1.1, 1.3, (0.45, 0.5), (0.55, 0.5), 'teal', shk=9, extra=(E_ash, E_lb)), 'whip', 0.5),
+ (124.2, S_real('rana_sanga_4', 'Khanwa ka yuddh, Baburnama', 'painting', fb='x02_e'), 'burn', 1.0),
  (127.0, S_kb('x02_d', 1.2, 1.05, (0.5, 0.5), (0.5, 0.45), 'sepia', extra=(E_vigd,)), 'burn', 1.0),
  (133.3, S_tree(), 'dip', 0.8),
  (('new', GAP2), S_para('x03_a', 'fire', 1.0, 1.2, (0, 0), (0, -10), 0.45, 0, 'night', (E_torch, E_vigd, E_lb)), 'dip', 1.2),

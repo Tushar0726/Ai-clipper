@@ -378,6 +378,24 @@ def card_title(n):
     t = PARTS[n]['title']; a, _, b = t.partition(':')
     return f'ADHYAY  {n - 1}', a.strip().replace('"', ''), b.strip().title()
 
+R = ch1.S_real
+REAL = {   # real photos / period paintings (Wikimedia Commons), merged into the AI storyboard; missing file -> AI fallback
+    4:  [(0.5, R('kumbhalgarh_4', 'Kumbhalgarh Qila, Rajsamand'), 'fade')],
+    7:  [(1.5, R('akbar_1', 'Akbar, Mughal painting', 'painting'), 'ink'), (6.5, R('chittorgarh_1', 'Chittorgarh Qila'), 'dip'),
+         (10.6, R('akbarnama_chittor_2', 'Chittor ka gherao 1567-68, Akbarnama', 'painting'), 'burn'),
+         (13.3, R('akbarnama_chittor_3', 'Akbarnama: Jaimal par goli', 'painting'), 'fade')],
+    8:  [(2.5, R('jauhar_kund_1', 'Jauhar Kund, Chittorgarh'), 'dip'), (11.3, R('agra_fort_2', 'Agra Qila'), 'fade')],
+    9:  [(0.5, R('lake_pichola_1', 'Udaipur, Lake Pichola'), 'fade')],
+    10: [(7.3, R('man_singh_3', 'Raja Man Singh, purani painting', 'painting'), 'ink')],
+    12: [(1.0, R('haldighati_4', 'Haldighati ka darra, Rajsamand'), 'dip')],
+    13: [(8.3, R('man_singh_1', 'Chokha ki painting (c.1822): Maharana Pratap aur Man Singh', 'painting'), 'flash')],
+    15: [(0.5, R('pratap_painting_3', 'Ghasi ki painting (1829): Maharana Pratap aur Chetak', 'painting'), 'fade')],
+    18: [(5.3, R('aravalli_1', 'Aravalli ke pahad'), 'fade'), (7.3, R('mewar_coat_2', 'Mewar ka rajchinh', 'painting'), 'ink')],
+    24: [(4.3, R('chavand_2', 'Chavand, Maharana Pratap ki aakhri rajdhani'), 'fade')],
+    25: [(12.3, R('pratap_painting_2', 'Maharana Pratap, purani painting', 'painting'), 'burn')],
+    27: [(0.5, R('moti_magri_2', 'Moti Magri smarak, Udaipur'), 'fade'), (12.3, R('chittorgarh_4', 'Chittorgarh aaj'), 'dip')],
+}
+
 def build(ch):
     """Return timeline (SC, OVER, TOTAL, voice track pieces, sfx list, music beds)."""
     SC, OV, VO, SFX, BEDS = [], [], [], [], []; t = 0.0
@@ -385,7 +403,8 @@ def build(ch):
         st, dur, v = timing(n); p0 = t + GAP; L = len(st)
         lt = lambda x: p0 + (st[int(x)] + (x - int(x)) * ((st[int(x) + 1] if int(x) + 1 < L else dur) - st[int(x)]) if x < L else dur)
         spec = S[n]
-        for i, (ln, r, tr) in enumerate(spec['scenes']):
+        rl = REAL.get(n, []); scenes = sorted([x for x in spec['scenes'] if x[0] == 0 or all(abs(x[0] - r[0]) >= 0.5 for r in rl)] + rl, key=lambda x: x[0])
+        for i, (ln, r, tr) in enumerate(scenes):
             SC.append((t if i == 0 else lt(ln), r, 'dip' if i == 0 else tr, 0.8 if i == 0 else TRDUR[tr]))
         num, big, sub = card_title(n)
         OV.append(lambda f, tt, a=t + 0.2, b=p0 + 3.0, num=num, big=big, sub=sub: chapter(f, tt, a, b, num, big, sub))
