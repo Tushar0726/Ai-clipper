@@ -372,28 +372,23 @@ S[28] = dict(music='Heroic_Age.mp3', scenes=[
  sfx=[(7, 'boom')])
 
 CHAPTERS = {2: [4, 5, 6], 3: [7, 8, 9], 4: [10, 11], 5: [12, 13, 14, 15], 6: [16, 17, 18, 19], 7: [20, 21, 22, 23], 8: [24, 25, 26, 27, 28]}
-TRDUR = dict(fade=1.0, dip=0.8, flash=0.4, whip=0.5, zoom=0.6, burn=1.0, ink=1.0, glitch=0.4, black=1.0)
+TRDUR = dict(fade=0.9, dip=0.8, flash=0.3, whip=0.1, zoom=0.1, burn=0.9, ink=0.9, glitch=0.1, black=1.0, cut=0.1)
 
 def card_title(n):
     t = PARTS[n]['title']; a, _, b = t.partition(':')
     return f'ADHYAY  {n - 1}', a.strip().replace('"', ''), b.strip().title()
 
 R = ch1.S_real
-REAL = {   # real photos / period paintings (Wikimedia Commons), merged into the AI storyboard; missing file -> AI fallback
-    4:  [(0.5, R('kumbhalgarh_4', 'Kumbhalgarh Qila, Rajsamand'), 'fade')],
-    7:  [(1.5, R('akbar_1', 'Akbar, Mughal painting', 'painting'), 'ink'), (6.5, R('chittorgarh_1', 'Chittorgarh Qila'), 'dip'),
-         (10.6, R('akbarnama_chittor_2', 'Chittor ka gherao 1567-68, Akbarnama', 'painting'), 'burn'),
-         (13.3, R('akbarnama_chittor_3', 'Akbarnama: Jaimal par goli', 'painting'), 'fade')],
-    8:  [(2.5, R('jauhar_kund_1', 'Jauhar Kund, Chittorgarh'), 'dip'), (11.3, R('agra_fort_2', 'Agra Qila'), 'fade')],
-    9:  [(0.5, R('lake_pichola_1', 'Udaipur, Lake Pichola'), 'fade')],
-    10: [(7.3, R('man_singh_3', 'Raja Man Singh, purani painting', 'painting'), 'ink')],
-    12: [(1.0, R('haldighati_4', 'Haldighati ka darra, Rajsamand'), 'dip')],
-    13: [(8.3, R('man_singh_1', 'Chokha ki painting (c.1822): Maharana Pratap aur Man Singh', 'painting'), 'flash')],
-    15: [(0.5, R('pratap_painting_3', 'Ghasi ki painting (1829): Maharana Pratap aur Chetak', 'painting'), 'fade')],
-    18: [(5.3, R('aravalli_1', 'Aravalli ke pahad'), 'fade'), (7.3, R('mewar_coat_2', 'Mewar ka rajchinh', 'painting'), 'ink')],
+REAL = {   # only key real places / famous period paintings (Wikimedia Commons); rest stays AI. Clean fades only.
+    4:  [(0.5, R('kumbhalgarh_4', 'Kumbhalgarh Qila, Rajasthan', move='left'), 'fade')],
+    7:  [(6.5, R('chittorgarh_1', 'Chittorgarh Qila, Rajasthan'), 'fade'),
+         (10.6, R('akbarnama_chittor_2', 'Akbarnama mein Chittor ka gherao (1567-68)', 'painting'), 'fade')],
+    8:  [(2.5, R('jauhar_kund_2', 'Purani chitrakala: Chittor ka jauhar', 'painting', g='moon'), 'fade')],
+    12: [(1.0, R('haldighati_4', 'Haldighati, Rajsamand', fb='x12_a', move='right'), 'fade')],
+    13: [(8.3, R('man_singh_1', 'Purani painting: Maharana Pratap aur Man Singh', 'painting', fb='x13_b'), 'fade')],
+    15: [(0.5, R('pratap_painting_3', 'Purani painting: Maharana Pratap aur Chetak', 'painting', fb='x15_a'), 'fade')],
     24: [(4.3, R('chavand_2', 'Chavand, Maharana Pratap ki aakhri rajdhani'), 'fade')],
-    25: [(12.3, R('pratap_painting_2', 'Maharana Pratap, purani painting', 'painting'), 'burn')],
-    27: [(0.5, R('moti_magri_2', 'Moti Magri smarak, Udaipur'), 'fade'), (12.3, R('chittorgarh_4', 'Chittorgarh aaj'), 'dip')],
+    27: [(0.5, R('moti_magri_2', 'Moti Magri smarak, Udaipur', g='gold'), 'fade')],
 }
 
 def build(ch):
