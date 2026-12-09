@@ -157,9 +157,15 @@ def topcap(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM, 
 def chapter(f, t, a, b, num, title, sub):
     if not (a < t < b): return f
     al = fade_win(t, a, b, 0.6, 0.7); f *= (1 - 0.45 * al)
-    put(f, tsprite(num, 'Cormorant.ttf', 44, GOLD, track=14), W / 2, H / 2 - 120, al)
     tr = 30 - 18 * ease((t - a) / 2.5)
-    put(f, tsprite(title, 'Cinzel.ttf', 120, CREAM, track=int(tr)), W / 2, H / 2, al)
+    spr = tsprite(title, 'Cinzel.ttf', 120, CREAM, track=int(tr)); two = spr.shape[1] > 1700
+    put(f, tsprite(num, 'Cormorant.ttf', 44, GOLD, track=14), W / 2, H / 2 - (225 if two else 120), al)
+    if not two: put(f, spr, W / 2, H / 2, al)
+    else:                                                    # long title -> two balanced lines, fitted to the frame
+        wd = title.split(); k = min(range(1, len(wd)), key=lambda i: abs(len(' '.join(wd[:i])) - len(' '.join(wd[i:]))))
+        l1, l2 = tsprite(' '.join(wd[:k]), 'Cinzel.ttf', 96, CREAM, track=int(tr * 0.6)), tsprite(' '.join(wd[k:]), 'Cinzel.ttf', 96, CREAM, track=int(tr * 0.6))
+        sc = min(1.0, 1700 / max(l1.shape[1], l2.shape[1]))
+        put(f, l1, W / 2, H / 2 - 110, al, sc); put(f, l2, W / 2, H / 2 - 5, al, sc)
     ln = np.zeros((3, int(700 * ease((t - a) / 1.0)) + 1, 4), np.float32); ln[..., :3] = np.array(GOLD) / 255; ln[..., 3] = 1
     put(f, ln, W / 2, H / 2 + 85, al)
     put(f, tsprite(sub, 'Cormorant.ttf', 50, CREAM), W / 2, H / 2 + 150, al * ease((t - a - 0.5) / 0.6))
