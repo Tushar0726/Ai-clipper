@@ -1,0 +1,40 @@
+"""Script-line timings on the final film timeline -> final/release/subs_lines.json  [{n, i, s, e, hi}]"""
+import json, os, subprocess, sys
+import numpy as np
+MP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{MP}/final')
+import ch1, chapters as C
+TRIM = 8.6
+def dur(p): return float(subprocess.run([ch1.FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+out = []
+# ---- chapter 1 (parts 1-3): one voice file, cut by ch1.SEGS
+js = f'{MP}/audio/test_upload_words.json'
+if not os.path.exists(js):
+    py = f'{MP}/../../studio/vendor/lemo-opuscar/.venv/bin/python'
+    subprocess.run([py, '-c', f'''
+from faster_whisper import WhisperModel; import json
+m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+segs, _ = m.transcribe({f"{MP}/audio/test_upload.mp3"!r}, language="hi", vad_filter=True, condition_on_previous_text=False)
+json.dump([dict(s=s.start, e=s.end, t=s.text) for s in segs], open({js!r}, "w"), ensure_ascii=False)'''], check=True)
+segs = json.load(open(js))
+for k, (a, b) in enumerate(ch1.SEGS):
+    n = k + 1; L = C.PARTS[n]['lines']
+    sg = [s for s in segs if a - 0.3 <= s['s'] < b]
+    tl = np.array([len(s['t'].strip()) for s in sg], float); tc = np.concatenate([[0], np.cumsum(tl)]) / max(1, tl.sum())
+    tt = np.array([max(a, s['s']) for s in sg] + [min(b, sg[-1]['e'])])
+    sc = np.concatenate([[0], np.cumsum([len(l) for l in L])]) / sum(len(l) for l in L)
+    st = np.interp(sc, tc, tt); st[0] = max(a, st[0])
+    for i, l in enumerate(L):
+        out.append(dict(n=n, i=i, s=float(st[i] + ch1.OFF[k] - TRIM), e=float(st[i + 1] + ch1.OFF[k] - TRIM), hi=l))
+# ---- chapters 2-8
+files = [l.split("'")[1] for l in open(f'{MP}/final/film.txt') if l.strip()]
+off = dur(f'{MP}/final/{files[0]}')
+for ch, f in zip(range(2, 9), files[1:]):
+    t = 0.0
+    for n in C.CHAPTERS[ch]:
+        st, d, _ = C.timing(n); L = C.PARTS[n]['lines']; st = st + [d]
+        for i, l in enumerate(L):
+            out.append(dict(n=n, i=i, s=off + t + st[i], e=off + t + st[i + 1], hi=l))
+        t = t + C.GAP + d
+    off += dur(f'{MP}/final/{f}')
+json.dump(out, open(f'{MP}/final/release/subs_lines.json', 'w'), ensure_ascii=False, indent=0)
+print(len(out), 'lines, last ends', round(out[-1]['e'], 1))
