@@ -436,7 +436,7 @@ OVER = [  # overlays on the global (new) timeline
  lambda f, t: topcap(f, t, N(204.6), N(207.0), '"Udai Singh kahan hai?"', 'RozhaOne-Regular.ttf', 80, H / 2, (255, 210, 200), 'type'),
  lambda f, t: topcap(f, t, N(217.1), N(222.0), 'Bina ek aansu bahaye.', 'Playfair.ttf', 66, H - 200, CREAM, 'slow'),
  lambda f, t: topcap(f, t, N(227.2), N(230.2), '...aur janm liya MAHARANA PRATAP ne', 'Cinzel.ttf', 60, H - 200, GOLD, 'fade', 2),
- lambda f, t: topcap(f, t, N(230.6), TOTAL - 0.3, 'Ek qurbani se shuru hui kahani', 'Playfair.ttf', 76, H / 2, CREAM, 'slow'),
+ lambda f, t: topcap(f, t, N(230.6), TOTAL - 3.2, 'Ek qurbani se shuru hui kahani', 'Playfair.ttf', 76, H / 2, CREAM, 'slow'),
  lambda f, t: topcap(f, t, TOTAL - 3.0, TOTAL - 0.2, 'Jaari hai...  ·  ADHYAY 3: KIKA', 'Cormorant.ttf', 44, H - 140, GOLD, 'fade', 4),
 ]
 
