@@ -37,6 +37,12 @@ The existing renderer already has all of these (`ch1.py`, `chapters.py`: `S_para
 - Mix shot sizes like a film: wide establishing (fort/valley/army) → medium (characters) → close-up (eyes, hands, sword, hooves) → back to wide.
 - SDXL prompt base: `cinematic film still, dramatic volumetric lighting, highly detailed digital painting, 16th-century India, epic, 35mm, shallow depth of field, 16:9` + scene. Negative: `text, watermark, modern objects, extra limbs, deformed face, cropped head, blurry`.
 - **Character consistency:** write one fixed description per main character (clothes, turban/crown, beard/moustache, age, horse colour) and paste it into every prompt where they appear. Generate 2–3 variants, keep the best.
+- **FACES — STRICT RULE (biggest complaint last time: faces looked distorted/ugly in almost every AI image).**
+  - Don't use SDXL-Lightning 4-step for anything with a visible face. Use a strong photoreal/cinematic model (e.g. RealVisXL / Juggernaut XL / FLUX if it runs) at full steps (25–35) and native 1024 px or larger.
+  - Run a **face-fix pass on every image with a face**: detect faces → crop with margin → regenerate that crop at high resolution (img2img/inpaint, denoise ~0.35–0.45, same prompt + "detailed realistic face, symmetric eyes") → paste back with feathered mask. Then a face-restore model (CodeFormer/GFPGAN, fidelity ~0.7). (ADetailer-style.) Install these inside the project venv only; ask me before any system-wide install.
+  - Keep the hero's face identical across shots: use one approved reference portrait + IP-Adapter/FaceID (or the same seed + fixed description).
+  - Prefer compositions where faces are large enough to render well (close-up/medium) OR deliberately not readable (silhouette against sunset, backlit, from behind, helmet/turban shadow, far away in dust). **Avoid mid-distance crowds with many small visible faces** — that is where faces break most.
+  - **QA:** zoom into every face (crop at 2×) before using an image. Reject any image with wrong eyes, melted/asymmetric face, extra fingers or weird teeth — regenerate it. Show me a contact sheet of the main character's face shots before rendering the film.
 - Heads/faces must never be cut (head-safe framing: keep the top edge of the camera move below the subject's head).
 - No text inside AI images. Historical accuracy of costumes/weapons/architecture.
 - Real photos of places + period paintings from Wikimedia Commons for key moments (small credit label top-right).
@@ -123,3 +129,4 @@ The existing renderer already has all of these (`ch1.py`, `chapters.py`: `S_para
 4. Thumbnail text covered the hero and the horse was cut → reserve a clean text column; keep subject whole.
 5. Shorts as a 16:9 strip looked "not like a reel"; full-screen crops then cut the film's on-screen words → use the text-free render (NOTEXT) for Shorts.
 6. PIL renders RGB, OpenCV frames are BGR → convert before blending (title came out blue).
+7. **Faces of people looked bad/distorted in almost all AI images** (fast 4-step SDXL-Lightning on CPU, small faces, no face fix, no QA) → follow the FACES rule in §3b: better model, full steps, face-fix pass + restore, consistent reference, face QA before rendering.
