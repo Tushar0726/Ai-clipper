@@ -2,3 +2,5 @@
 *.wav
 part*_words.json
 align.json
+heads.json
+_win.wav
