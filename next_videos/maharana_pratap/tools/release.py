@@ -43,7 +43,8 @@ Is documentary mein asli jagahon ki photos, 400+ saal purani paintings, aur cine
 🖼️ Real photos & paintings: Wikimedia Commons (free licences). Full credits:
 {cred}
 
-🎙️ Narration: ElevenLabs · Music: royalty-free · Visuals: TY Chronicles
+🎙️ Narration: ElevenLabs · Visuals: TY Chronicles
+🎵 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/): Heroic Age, Lightless Dawn, Teller of the Tales, Meditation Impromptu 02, Clash Defiant, Curse of the Scarab, Five Armies, Volatile Reaction
 
 #MaharanaPratap #Haldighati #Chetak #Mewar #IndianHistory #Rajput #Akbar #TYChronicles #HistoryInHindi #Documentary
 

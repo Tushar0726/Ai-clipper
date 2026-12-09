@@ -80,7 +80,8 @@ Is documentary mein asli jagahon ki photos, 400+ saal purani paintings, aur cine
 - pratap_painting_2.jpg: "Miniature painting of Maharana Pratap Singh of Mewar State, after an older work, ca.1880.jpg" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File:Miniature_painting_of_Maharana_Pratap_Singh_of_Mewar_State%2C_after_an_older_work%2C_ca.1880.jpg
 - pratap_painting_3.jpg: "Maharana Pratap Singh of Mewar State in armour out riding his favourite horse Chetak accompanied by attendants, by the court artist Ghasi, 1829.jpg" by Ghasi (Mewar court), Public domain, https://commons.wikimedia.org/wiki/File:Maharana_Pratap_Singh_of_Mewar_State_in_armour_out_riding_his_favourite_horse_Chetak_accompanied_by_attendants%2C_by_the_court_artist_Ghasi%2C_1829.jpg
 
-🎙️ Narration: ElevenLabs · Music: royalty-free · Visuals: TY Chronicles
+🎙️ Narration: ElevenLabs · Visuals: TY Chronicles
+🎵 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/): Heroic Age, Lightless Dawn, Teller of the Tales, Meditation Impromptu 02, Clash Defiant, Curse of the Scarab, Five Armies, Volatile Reaction
 
 #MaharanaPratap #Haldighati #Chetak #Mewar #IndianHistory #Rajput #Akbar #TYChronicles #HistoryInHindi #Documentary
 
