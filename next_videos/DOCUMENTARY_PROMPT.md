@@ -29,6 +29,58 @@ The previous documentary is in `next_videos/maharana_pratap/` (repo `Tushar0726/
 - AI images (SDXL) in a consistent cinematic painted style; heads and horses must never be cut by crops/letterbox. Real places/paintings only from Wikimedia Commons with proper credit.
 - **Render every scene twice-capable:** the renderer must support a `NOTEXT=1` mode (no captions, lower-thirds, chapter cards, big words, labels). Shorts/Reels are made from this text-free render (see §7).
 
+## 3b. EDITING STYLE GUIDE (follow this exactly — it is the channel's look)
+The existing renderer already has all of these (`ch1.py`, `chapters.py`: `S_para`, `S_kb`/`K`, `P`, `S_real`, `S_word`, `S_split`, `S_map`, `trans()`, `EX` effects, `grade()`, `MOTES`, `STYLE_PLAN`). Use them; improve them if needed.
+
+### Images
+- **Shot change every 3–6 s** (roughly one new image per narration line); ~10–14 images per minute. Never hold a static frame.
+- Mix shot sizes like a film: wide establishing (fort/valley/army) → medium (characters) → close-up (eyes, hands, sword, hooves) → back to wide.
+- SDXL prompt base: `cinematic film still, dramatic volumetric lighting, highly detailed digital painting, 16th-century India, epic, 35mm, shallow depth of field, 16:9` + scene. Negative: `text, watermark, modern objects, extra limbs, deformed face, cropped head, blurry`.
+- **Character consistency:** write one fixed description per main character (clothes, turban/crown, beard/moustache, age, horse colour) and paste it into every prompt where they appear. Generate 2–3 variants, keep the best.
+- Heads/faces must never be cut (head-safe framing: keep the top edge of the camera move below the subject's head).
+- No text inside AI images. Historical accuracy of costumes/weapons/architecture.
+- Real photos of places + period paintings from Wikimedia Commons for key moments (small credit label top-right).
+- Battles: animated map (`S_map`) with army arrows/positions + date label.
+- Art-style variety: every 2nd still re-styled per mood (`STYLE_PLAN`: watercolor, pencil, miniature, engraving, woodcut, silent-film, chalk, blueprint, oil, comic, tiltshift) so the look keeps changing but stays tasteful.
+
+### Motion (every shot moves)
+- **2.5D parallax "3D" camera** (`S_para` / `S_real`): estimate a depth map, split foreground/background, then dolly in/out with depth-based displacement + slight sway. This is the main "3D cinematic" look — use it on 40–60 % of shots, especially wides and character reveals.
+- Ken Burns on the rest (`K` moves): `push` (tension/importance), `pull` (reveal/loneliness), `panL`/`panR` (journeys, armies), `drift` (calm). Slow: 4–16 % zoom over the shot.
+- Battle/impact: camera shake (`shk`), motion blur, quick push.
+- Cold open (first ~9 s): fast montage of the biggest moments, then the hook line.
+
+### "Cinematic 3D" atmosphere layers
+- Particles in front of the image: **dust** (desert/travel), **embers** (war, fire, anger), **ash** (death, jauhar, loss).
+- Light: god **rays**, **bloom** on highlights, warm **light leaks**, **torch** flicker at night, **vignette** always (subtle).
+- **Colour grade per mood:** `gold`/`warm` (glory, royalty), `teal` (strategy, cold politics), `night`/`moon` (night, sorrow), `sepia` (old memories), `bw`/`bleach` (death, flashback), `heart`/`redpulse` (danger, heartbeat).
+- **Letterbox 2.39:1** for epic moments — slide the picture down, never hide heads.
+- Film grain on every frame (subtle).
+
+### Transitions (match the meaning; 0.1–1.0 s)
+- `fade` 0.9 s: calm continuation. `dip` 0.8 s (to black): time jump, new place, chapter start.
+- `flash` 0.3 s: reveal, shock, a famous line. `whip` 0.1 s: fast action, battle.
+- `zoom` punch: sudden emphasis. `burn` 0.9 s: fire, war, destruction. `ink` 0.9 s: history/legend/painting moments.
+- `glitch`: almost never (only for "hologram/map" style). Don't use the same transition 3 times in a row.
+
+### On-screen words (typography)
+- One text element at a time, never on faces, never on top of another text, inside a 5 % safe margin, min 1.2 s on screen.
+- **Chapter card** every 3–5 min: "ADHYAY n" + title (Cinzel, gold) + subtitle (Cormorant).
+- **Lower third** (`LT`) the first time a person or place appears: NAME + 1-line role ("Udai Singh ki priya rani").
+- **Top caption** (`CAP`) for date + place: "JANM · 9 MAY 1540 · KUMBHALGARH".
+- **POP word** (`POP`, Khand-Bold 96–130, gold) for punch words: "KIKA", "SAKA!", numbers like "20,000".
+- **Quote type-on** (`Q`, Playfair) for famous dialogue lines.
+- **Full-screen big word** (`S_word`, Cinzel 150) once or twice per chapter for the chapter-defining word ("PRATAP", "HALDIGHATI").
+- Fonts: Cinzel (titles), Cormorant/Playfair (elegant captions/quotes), Khand-Bold / Mukta-ExtraBold (punchy Hinglish). Colours: gold (236,190,105), cream (245,232,205), red (220,60,45).
+
+### Subtitles
+- **Long video:** do NOT burn narration subtitles into the picture. Upload the English `.srt` to YouTube (and optionally a Hinglish `.srt`). Only the short on-screen captions above are burned in.
+- **Shorts/Reels:** burn big captions 3–4 words at a time (Mukta ExtraBold ~84 px, white, 9 px black stroke, optional key word in yellow), synced from whisper word timings, in the safe zone (see §7).
+
+### Sound design & pacing
+- Music ducked ~−18 dB under the voice, swells in pauses and chapter cards; change track per chapter mood.
+- SFX on cuts: whoosh on `whip`, boom on `flash`/reveals, sword clang in battle, heartbeat for tension, wind for empty landscapes, horse gallop for riding.
+- Put a 0.5–1 s silence/beat before a big reveal. Hook in the first 10 s; end with a strong emotional line + "subscribe" card.
+
 ## 4. Music & sound — YouTube-safe ONLY
 - Use **only YouTube Audio Library tracks that need no attribution** (I will download them and put them in the project folder if you can't), or no music. **Do NOT use Kevin MacLeod / incompetech or any Content ID–registered music** — it caused a copyright claim last time.
 - If any track needs attribution, the exact attribution line MUST go in the description.
