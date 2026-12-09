@@ -72,7 +72,7 @@ MOVES = {'push': (1.05, 1.25, (.5, .5), (.5, .48)), 'pull': (1.25, 1.05, (.5, .4
 EX = dict(dust=ch1.E_dust, ember=ch1.E_ember, ash=ch1.E_ash, bloom=ch1.E_bloom, lb=ch1.E_lb, leak=ch1.E_leak, rays=ch1.E_rays,
           torch=ch1.E_torch, vig=ch1.E_vigd, heart=ch1.E_heart, redpulse=ch1.E_redpulse, frame=ch1.E_frame)
 def E_silent(f, t, d):                                      # 1920s projector: flicker, vertical scratches, gate weave, dust
-    r = np.random.default_rng(int(t * 24)); f = f * (0.9 + 0.1 * r.random())
+    r = np.random.default_rng(abs(int(t * 24))); f = f * (0.9 + 0.1 * r.random())
     dy = int(r.integers(-3, 4)); f = np.roll(f, dy, 0)
     for _ in range(r.integers(1, 4)):
         x = int(r.integers(0, W)); f[:, x:x + 2] = np.clip(f[:, x:x + 2] + 0.25, 0, 1)
