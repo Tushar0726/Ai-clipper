@@ -1,0 +1,40 @@
+"""YouTube thumbnail v3: painted Maharana Pratap portrait (right), huge Devanagari title (left), poster style."""
+import os, numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+MP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FO = f'{MP}/../../bharat_itihaas/assets/fonts'
+W, H = 1280, 720
+src = Image.open(f'{MP}/assets/xl/th_a.png').convert('RGB')
+src = ImageEnhance.Contrast(src).enhance(1.15); src = ImageEnhance.Color(src).enhance(1.15)
+# background: blurred, warm, darker version of the same painting
+bg = src.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(18))
+bg = Image.blend(bg, Image.new('RGB', (W, H), (40, 12, 0)), 0.45)
+# portrait on the right
+p = src.crop((90, 0, 1150, 768)); s = H / 768; p = p.resize((int(p.width * s), H), Image.LANCZOS)
+px = W - p.width + 40
+m = np.ones((H, p.width), np.float32); ramp = np.clip(np.arange(p.width) / 260, 0, 1); m *= ramp
+im = bg.copy(); im.paste(p, (px, 0), Image.fromarray((m * 255).astype(np.uint8)))
+a = np.asarray(im, np.float32) / 255
+xx = np.arange(W)[None, :, None]; yy = np.arange(H)[:, None, None]
+a *= 1 - 0.55 * np.clip(1 - xx / 640, 0, 1)                                    # darker left for text
+a *= 1 - 0.35 * np.clip((np.abs(yy - H / 2) / (H / 2)) ** 3, 0, 1)             # top/bottom vignette
+rng = np.random.default_rng(3)                                                 # embers
+for _ in range(160):
+    x, y = rng.integers(0, W), rng.integers(0, H); r = rng.uniform(0.6, 2.0)
+    y0, y1, x0, x1 = max(0, int(y - 4 * r)), min(H, int(y + 4 * r) + 1), max(0, int(x - 4 * r)), min(W, int(x + 4 * r) + 1)
+    g = np.exp(-(((np.arange(y0, y1) - y) ** 2)[:, None] + ((np.arange(x0, x1) - x) ** 2)[None, :]) / (2 * r * r))[..., None]
+    a[y0:y1, x0:x1] = np.clip(a[y0:y1, x0:x1] + g * rng.uniform(.4, .9) * np.array([1, .6, .2]), 0, 1)
+im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+def F(n, s): return ImageFont.truetype(f'{FO}/{n}', s, layout_engine=ImageFont.Layout.RAQM)
+def T(xy, s, f, fill, st=6, sf=(0, 0, 0), anchor='la'):
+    d.text((xy[0] + 6, xy[1] + 8), s, font=f, fill=(0, 0, 0), stroke_width=st, stroke_fill=(0, 0, 0), anchor=anchor)   # drop shadow
+    d.text(xy, s, font=f, fill=fill, stroke_width=st, stroke_fill=sf, anchor=anchor)
+# top tagline strip
+d.rectangle([0, 22, 700, 82], fill=(15, 8, 4)); d.rectangle([0, 82, 700, 86], fill=(220, 160, 40))
+T((40, 52), 'ADAMYA SAAHAS · ATOOT SWABHIMAAN', F('Mukta-ExtraBold.ttf', 34), (255, 230, 170), 2, anchor='lm')
+T((36, 105), 'MAHARANA', F('Khand-Bold.ttf', 170), (255, 255, 255), 7)
+T((30, 265), 'PRATAP', F('Khand-Bold.ttf', 250), (255, 196, 30), 10, (60, 10, 0))
+# red banner
+d.polygon([(20, 560), (640, 560), (610, 640), (0, 640)], fill=(185, 20, 15))
+T((40, 598), 'JO JHUKA NAHI...', F('Mukta-ExtraBold.ttf', 56), (255, 255, 255), 3, anchor='lm')
+T((W - 30, H - 30), 'HALDIGHATI 1576', F('Mukta-ExtraBold.ttf', 40), (255, 220, 120), 4, anchor='rb')
+im.save(f'{MP}/final/release/thumbnail.jpg', quality=93); print('ok')
