@@ -51,25 +51,40 @@ def align():
         print(n, res[(n, 0)], '->', res[(n, len(C.PARTS[n]['lines']) - 1)])
     return res
 
+HEAD = re.compile(r'^\s*(पा[टतर]|पार्ट|पाड|बाट|पार)|क[ैाे]?र[ेै]?क्[टत]|कैरक्ट|characters?', re.I)
 def cut_parts(res):
-    """Cut audio/partNN.mp3 (+ cached partNN_words.json) at whisper segment starts nearest each part's first line."""
-    import chapters as C
+    """One audio/partNN.mp3 per part (+ cached _words.json). The voice speaks each part's heading ("Part 04 ... N characters"):
+    cut right after that heading when found near the aligned start, else at the aligned start. Parts may span files."""
     files = sorted((f for f in os.listdir(f'{MP}/audio') if re.fullmatch(r'up\d+\.mp3', f)), key=lambda f: int(f[2:-4]))
     segs = {f: json.load(open(f'{MP}/audio/{f[:-4]}_words.json')) for f in files}
     dur = {f: float(subprocess.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                     f'{MP}/audio/{f}'], capture_output=True, text=True).stdout) for f in files}
-    def snap(f, t):
-        st = [s['s'] for s in segs[f]]; j = int(np.argmin([abs(a - t) for a in st])); return st[j] if abs(st[j] - t) < 4 else t
-    starts = {n: (res[(n, 0)][0], snap(*res[(n, 0)])) for n in range(4, 29)}
+    bound = {}                                   # n -> (file, content_start, heading_start)
     for n in range(4, 29):
-        f, a = starts[n]
-        nxt = starts.get(n + 1); b = nxt[1] if nxt and nxt[0] == f else dur[f]
-        a0 = max(0.0, a - 0.25); b0 = max(a0 + 1, b - 0.15)
-        out = f'{MP}/audio/part{n:02d}.mp3'
-        subprocess.run([FF, '-y', '-loglevel', 'error', '-ss', f'{a0:.3f}', '-to', f'{b0:.3f}', '-i', f'{MP}/audio/{f}', '-c:a', 'libmp3lame', '-q:a', '2', out], check=True)
-        w = [dict(s=s['s'] - a0, e=s['e'] - a0, t=s['t']) for s in segs[f] if a0 - 0.01 <= s['s'] < b0]
-        json.dump(w, open(out[:-4] + '_words.json', 'w'), ensure_ascii=False)
-        print(f'part{n:02d}', f, round(a0, 1), round(b0, 1), round(b0 - a0, 1), 's', w[0]['t'][:40] if w else '')
+        f, t = res[(n, 0)]; cands = [x for x in segs[f] if abs(x['s'] - t) < 25 and HEAD.search(x['t'][:40])]
+        if cands:
+            h = min(cands, key=lambda x: abs(x['s'] - t)); st = h['e']
+            nx = [x for x in segs[f] if h['e'] - 0.05 <= x['s'] < h['e'] + 4 and HEAD.search(x['t']) and len(x['t']) < 40]
+            if nx: st = nx[0]['e']                   # separate "1384 characters" segment
+            bound[n] = (f, st + 0.05, h['s'] - 0.1, 'heading')
+        else:
+            st = [x['s'] for x in segs[f]]; j = int(np.argmin([abs(a - t) for a in st])); t2 = st[j] if abs(st[j] - t) < 4 else t
+            bound[n] = (f, t2 - 0.2, t2 - 0.2, 'align')
+    order = {f: i for i, f in enumerate(files)}
+    for n in range(4, 29):
+        f, a, _, how = bound[n]
+        if n < 28: g, _, b, _ = bound[n + 1]
+        else: g, b = files[-1], dur[files[-1]]
+        pieces = [(f, a, b if g == f else dur[f])] + [(h, 0.0, dur[h]) for h in files[order[f] + 1:order[g]]] + ([(g, 0.0, b)] if g != f else [])
+        pieces = [p for p in pieces if p[2] - p[1] > 0.3]
+        out = f'{MP}/audio/part{n:02d}.mp3'; args, fc, words, off = [], '', [], 0.0
+        for i, (h, x, y) in enumerate(pieces):
+            args += ['-ss', f'{x:.3f}', '-to', f'{y:.3f}', '-i', f'{MP}/audio/{h}']; fc += f'[{i}:a]'
+            words += [dict(s=w['s'] - x + off, e=w['e'] - x + off, t=w['t']) for w in segs[h] if x - 0.01 <= w['s'] < y]; off += y - x
+        subprocess.run([FF, '-y', '-loglevel', 'error', *args, '-filter_complex', f'{fc}concat=n={len(pieces)}:v=0:a=1[a]', '-map', '[a]',
+                        '-c:a', 'libmp3lame', '-q:a', '2', out], check=True)
+        json.dump(words, open(out[:-4] + '_words.json', 'w'), ensure_ascii=False)
+        print(f'part{n:02d} {how:7s} {f}@{a:.1f} -> {g}@{b:.1f}  {off:.0f}s  | {words[0]["t"][:45] if words else ""}', flush=True)
 
 if __name__ == '__main__':
     r = align()
