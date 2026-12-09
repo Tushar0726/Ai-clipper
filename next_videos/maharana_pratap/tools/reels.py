@@ -91,7 +91,7 @@ def analyse(st, du):
     cen = np.zeros(n); ys = np.zeros((n, 2))
     for a, b in zip(cuts[:-1], cuts[1:]):
         if b <= a: continue
-        cs = []; bb = np.median([bars(fr[k]) for k in range(a, b, 3)], 0); ys[a:b] = (bb + [2, -2]) * SH / h
+        cs = []; bb = np.median([bars(fr[k]) for k in range(a, b, 3)], 0); bb[1] = min(bb[1], h * .85); ys[a:b] = (bb + [2, -2]) * SH / h
         for k in range(a, b, 3):
             g = fr[k][int(bb[0]) + 6:int(bb[1]) - 6]
             e = np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(g, cv2.CV_32F, 0, 1))
