@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.."
 FF=../../studio/bin/ffmpeg
 while pgrep -f "final/ch1.py" >/dev/null || ! grep -q SAMPLE_DONE final/render1.log 2>/dev/null; do sleep 20; done
-pgrep -f "gen_xl.py all" >/dev/null || python3 tools/gen_xl.py all > xl_all.log 2>&1
+sleep 60; pgrep -f "gen_xl.py" >/dev/null || python3 tools/gen_xl.py all > xl_all.log 2>&1
 while pgrep -f "gen_xl.py" >/dev/null; do sleep 20; done
 echo "IMAGES DONE $(ls assets/xl/x*_?.png | wc -l)"
 python3 - <<'PY'
