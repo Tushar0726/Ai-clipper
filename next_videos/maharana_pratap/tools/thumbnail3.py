@@ -36,7 +36,7 @@ def T(xy, s, f, fill, st=6, sf=(0, 0, 0), anchor='la'):
     d.text(xy, s, font=f, fill=fill, stroke_width=st, stroke_fill=sf, anchor=anchor)
 # top tagline strip
 d.rectangle([0, 22, TW + 40, 82], fill=(15, 8, 4)); d.rectangle([0, 82, TW + 40, 86], fill=(220, 160, 40))
-T((40, 52), 'ADAMYA SAAHAS · ATOOT SWABHIMAAN', fit('Mukta-ExtraBold.ttf', 34, 'ADAMYA SAAHAS · ATOOT SWABHIMAAN'), (255, 230, 170), 2, anchor='lm')
+T((40, 52), 'POORI KAHANI · FULL DOCUMENTARY', fit('Mukta-ExtraBold.ttf', 40, 'POORI KAHANI · FULL DOCUMENTARY'), (255, 230, 170), 2, anchor='lm')
 T((36, 105), 'MAHARANA', fit('Khand-Bold.ttf', 170, 'MAHARANA'), (255, 255, 255), 7)
 T((30, 250), 'PRATAP', fit('Khand-Bold.ttf', 260, 'PRATAP'), (255, 196, 30), 10, (60, 10, 0))
 # red banner
