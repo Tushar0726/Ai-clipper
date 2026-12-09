@@ -6,7 +6,8 @@ FF=../../studio/bin/ffmpeg
 while pgrep -f "retx.py|WhisperModel" >/dev/null; do sleep 20; done
 for c in 2 3 4 5 6 7 8; do
   if [ ! -f final/v3_ch$c.ok ]; then
-    python3 final/chapters.py $c 3 2>&1 | grep -E "chapter|done|Error|Traceback" && [ -f final/Ch$c.mp4 ] && touch final/v3_ch$c.ok
+    python3 final/chapters.py $c 3 > final/v3_ch$c.log 2>&1; grep -E "^chapter|^done|Error" final/v3_ch$c.log
+    grep -q "^done" final/v3_ch$c.log && touch final/v3_ch$c.ok || { echo "CH$c FAILED"; tail -5 final/v3_ch$c.log; exit 1; }
   fi
   echo "CH$c OK"
 done
