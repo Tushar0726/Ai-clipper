@@ -112,11 +112,11 @@ def S_word(text, key=None, g='bw', size=104, font='Cinzel.ttf', col=GOLD, sub=No
     def r(t, d):
         f = (grade(cam(img(key), 1.2 + 0.05 * t / max(d, 1), .5, .5), g) * 0.25 * VIG) if key else np.zeros((H, W, 3), np.float32)
         f = ch1.anim20.screen(f, MOTES['ash'].draw(t) * 0.35)
-        spr = tsprite(text, font, size, col, track=4); s = min(1.0, 1700 / spr.shape[1])
-        put(f, spr, W / 2, H / 2 - (30 if sub else 0), ease(t / 0.35), s * (1.12 - 0.12 * ease(t / 0.5)))
-        if sub: put(f, tsprite(sub, 'Cormorant.ttf', 46, CREAM), W / 2, H / 2 + 80, ease((t - 0.6) / 0.5))
+        spr = tsprite(text, font, size, col, track=4); s = min(1.0, 1700 / spr.shape[1]); t = t - getattr(r, '_delay', 0.0)   # wait for the chapter card
+        if t > 0: put(f, spr, W / 2, H / 2 - (30 if sub else 0), ease(t / 0.35), s * (1.12 - 0.12 * ease(t / 0.5)))
+        if sub and t > 0: put(f, tsprite(sub, 'Cormorant.ttf', 46, CREAM), W / 2, H / 2 + 80, ease((t - 0.6) / 0.5))
         return f
-    return r
+    r._word = True; return r
 def S_parch():
     def r(t, d):
         if 'paper' not in _T: ch1.E_frame(np.zeros((H, W, 3), np.float32), 0, 1)
@@ -432,7 +432,9 @@ def build(ch):
         spec = S[n]
         rl = REAL.get(n, []); scenes = stylize(n, sorted([x for x in spec['scenes'] if x[0] == 0 or all(abs(x[0] - r[0]) >= 0.5 for r in rl)] + rl, key=lambda x: x[0]))
         for i, (ln, r, tr) in enumerate(scenes):
-            SC.append((t if i == 0 else lt(ln), r, 'dip' if i == 0 else tr, 0.8 if i == 0 else TRDUR[tr]))
+            s0 = t if i == 0 else lt(ln)
+            if getattr(r, '_word', False) and s0 < p0 + 3.0: r._delay = p0 + 3.1 - s0   # big text never on top of the chapter card
+            SC.append((s0, r, 'dip' if i == 0 else tr, 0.8 if i == 0 else TRDUR[tr]))
         num, big, sub = card_title(n)
         OV.append(lambda f, tt, a=t + 0.2, b=p0 + 3.0, num=num, big=big, sub=sub: chapter(f, tt, a, b, num, big, sub))
         for ln, span, fn in spec['over']:
