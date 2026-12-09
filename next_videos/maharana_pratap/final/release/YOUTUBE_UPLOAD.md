@@ -13,33 +13,33 @@ Is documentary mein asli jagahon ki photos, 400+ saal purani paintings, aur cine
 
 ⏱️ Chapters
 0:00 Ek Raja jo kabhi nahi jhuka (Hook)
-1:05 Mewar: Jhukna Jiske Khoon Mein Nahi Tha
-2:24 Panna Dai: Ek Maa Ki Sabse Badi Qurbani
-3:57 Janm Aur Kika Ka Bachpan
-5:31 Ajabde: Rani Nahi, Saathi
-6:47 Shakti Singh: Jab Bhai, Bhai Ka Dushman Bana
-8:13 Chittor: Jab Mewar Ka Dil Toota
-9:34 Jauhar, Saka Aur Akbar Ka Sammaan
-11:01 Takht Ka Drama: Jagmal Ka Dhokha
-12:36 Akbar Ke Chaar Doot Aur Man Singh Ka Apmaan
-14:08 Jung Ki Taiyaari: Sena, Jisme Har Rang Tha
-15:30 Haldighati: Pehla Vaar
-16:54 Chetak Aur Man Singh Ka Aamna-Saamna
-18:06 Jhala Maan: Jisne Apna Sir Diya, Taaki Raja Bache
-19:36 Chetak Ki Aakhri Daud Aur Neela Ghoda Ra Asvaar
-21:06 Haldighati Ke Baad: Kaun Jeeta?
-22:19 Pratigya: Patte Ki Thaali, Ghaas Ka Bistar
-23:14 Bhil: Jungle Ki Ankhein
-24:12 Ghaas Ki Roti: Sabse Mushkil Pal
-25:39 Prithviraj Rathore Ka Khat: Jisne Aag Phir Se Jala Di
-27:08 Bhamashah: Jisne Apna Sab Kuch De Diya
-28:25 Dewair: Jab Ek Vaar Mein Ghoda Aur Sawaar Dono Kate
-30:01 Rahim Ka Parivaar: Dushman Ki Auraton Ki Bhi Izzat
-31:24 Chavand: Yoddha Se Raja Tak
-32:35 Aakhri Saans Aur Aakhri Chinta
-33:59 Jab Akbar Ki Aankhein Bhi Bhar Aayi
-35:08 Virasat: Unhe Itna Kyun Maana Jaata Hai
-36:35 Ant + Outro
+0:57 Mewar: Jhukna Jiske Khoon Mein Nahi Tha
+2:15 Panna Dai: Ek Maa Ki Sabse Badi Qurbani
+3:48 Janm Aur Kika Ka Bachpan
+5:23 Ajabde: Rani Nahi, Saathi
+6:38 Shakti Singh: Jab Bhai, Bhai Ka Dushman Bana
+8:05 Chittor: Jab Mewar Ka Dil Toota
+9:25 Jauhar, Saka Aur Akbar Ka Sammaan
+10:52 Takht Ka Drama: Jagmal Ka Dhokha
+12:27 Akbar Ke Chaar Doot Aur Man Singh Ka Apmaan
+13:59 Jung Ki Taiyaari: Sena, Jisme Har Rang Tha
+15:21 Haldighati: Pehla Vaar
+16:46 Chetak Aur Man Singh Ka Aamna-Saamna
+17:57 Jhala Maan: Jisne Apna Sir Diya, Taaki Raja Bache
+19:28 Chetak Ki Aakhri Daud Aur Neela Ghoda Ra Asvaar
+20:58 Haldighati Ke Baad: Kaun Jeeta?
+22:10 Pratigya: Patte Ki Thaali, Ghaas Ka Bistar
+23:05 Bhil: Jungle Ki Ankhein
+24:04 Ghaas Ki Roti: Sabse Mushkil Pal
+25:30 Prithviraj Rathore Ka Khat: Jisne Aag Phir Se Jala Di
+26:59 Bhamashah: Jisne Apna Sab Kuch De Diya
+28:16 Dewair: Jab Ek Vaar Mein Ghoda Aur Sawaar Dono Kate
+29:52 Rahim Ka Parivaar: Dushman Ki Auraton Ki Bhi Izzat
+31:15 Chavand: Yoddha Se Raja Tak
+32:27 Aakhri Saans Aur Aakhri Chinta
+33:51 Jab Akbar Ki Aankhein Bhi Bhar Aayi
+34:59 Virasat: Unhe Itna Kyun Maana Jaata Hai
+36:26 Ant + Outro
 
 📚 Sources: Akbarnama (Abul Fazl), Muntakhab-ut-Tawarikh (Badauni, jo khud Haldighati mein maujood the), James Tod: Annals and Antiquities of Rajasthan, G.N. Sharma aur Rima Hooja jaise itihaaskaron ka kaam.
 
