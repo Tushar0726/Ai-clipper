@@ -70,6 +70,9 @@ def cut_parts(res):
         else:
             st = [x['s'] for x in segs[f]]; j = int(np.argmin([abs(a - t) for a in st])); t2 = st[j] if abs(st[j] - t) < 4 else t
             bound[n] = (f, t2 - 0.2, t2 - 0.2, 'align')
+    hp = f'{MP}/audio/heads.json'
+    if os.path.exists(hp):                       # exact word-level heading boundaries (tools/headings.py)
+        for k, (f, hs, cs) in json.load(open(hp)).items(): bound[int(k)] = (f, cs, hs, 'exact')
     order = {f: i for i, f in enumerate(files)}
     for n in range(4, 29):
         f, a, _, how = bound[n]
@@ -80,7 +83,7 @@ def cut_parts(res):
         out = f'{MP}/audio/part{n:02d}.mp3'; args, fc, words, off = [], '', [], 0.0
         for i, (h, x, y) in enumerate(pieces):
             args += ['-ss', f'{x:.3f}', '-to', f'{y:.3f}', '-i', f'{MP}/audio/{h}']; fc += f'[{i}:a]'
-            words += [dict(s=w['s'] - x + off, e=w['e'] - x + off, t=w['t']) for w in segs[h] if x - 0.01 <= w['s'] < y]; off += y - x
+            words += [dict(s=max(0.0, w['s'] - x) + off, e=w['e'] - x + off, t=w['t']) for w in segs[h] if x - 0.6 <= w['s'] < y - 0.3]; off += y - x
         subprocess.run([FF, '-y', '-loglevel', 'error', *args, '-filter_complex', f'{fc}concat=n={len(pieces)}:v=0:a=1[a]', '-map', '[a]',
                         '-c:a', 'libmp3lame', '-q:a', '2', out], check=True)
         json.dump(words, open(out[:-4] + '_words.json', 'w'), ensure_ascii=False)
