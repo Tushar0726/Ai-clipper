@@ -15,15 +15,18 @@ xs0, xs1 = max(0, px), min(W, px + sw); ys1 = min(H, py + sh)
 src[py:ys1, xs0:xs1] = s2[:ys1 - py, xs0 - px:xs1 - px]; dep[py:ys1, xs0:xs1] = d2[:ys1 - py, xs0 - px:xs1 - px]
 fill = s2[:40].mean((0, 1)); ramp = np.clip((np.arange(H) - py) / 90, 0, 1)[:, None, None]   # feather the top seam
 src = fill + (src - fill) * ramp
-fg = np.clip((dep - 0.45) / 0.15, 0, 1)                                   # near = horse and rider
+fg = np.clip((dep - 0.36) / 0.10, 0, 1)                                   # near = horse and rider
 fg = np.asarray(Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32)[..., None] / 255
 # fiery sky: glow behind rider, deep red edges
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-r = np.sqrt(((xx - 860) / 700) ** 2 + ((yy - 250) / 520) ** 2)
-glow = np.clip(1 - r, 0, 1) ** 1.4
-sky = np.stack([0.35 + 0.65 * glow, 0.05 + 0.62 * glow ** 1.3, 0.02 + 0.25 * glow ** 2.5], -1)
+r = np.sqrt(((xx - 930) / 760) ** 2 + ((yy - 230) / 560) ** 2)
+glow = np.clip(1 - r, 0, 1) ** 1.1
+sky = np.stack([0.45 + 0.6 * glow, 0.07 + 0.75 * glow ** 1.2, 0.02 + 0.35 * glow ** 2.2], -1)
 lum = src.mean(-1, keepdims=True)
-bg = np.clip(sky * (0.55 + 0.6 * lum), 0, 1)
+bg = np.clip(sky * (0.7 + 0.45 * lum), 0, 1)
+sun = np.sqrt((xx - 1010) ** 2 + (yy - 175) ** 2)                      # blazing sun behind the rider
+bg = np.clip(bg + (np.clip(1 - sun / 135, 0, 1) ** 0.6)[..., None] * np.array([1.0, 0.92, 0.6])
+             + (np.exp(-sun / 210) * 0.55)[..., None] * np.array([1.0, 0.6, 0.15]), 0, 1)
 # silhouette with warm rim light
 sil = src * np.array([0.30, 0.17, 0.10]) * 0.55
 edge = np.clip(np.asarray(Image.fromarray((fg[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255 * 3, 0, 1)[..., None]
