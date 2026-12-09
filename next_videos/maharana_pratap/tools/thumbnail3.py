@@ -1,16 +1,17 @@
 """YouTube thumbnail v3: painted Maharana Pratap portrait (right), huge Devanagari title (left), poster style."""
-import os, numpy as np
+import os, sys, numpy as np
+KEY = sys.argv[1] if len(sys.argv) > 1 else 'th_a'; CX = int(sys.argv[2]) if len(sys.argv) > 2 else 90; SH = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 MP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FO = f'{MP}/../../bharat_itihaas/assets/fonts'
 W, H = 1280, 720
-src = Image.open(f'{MP}/assets/xl/th_a.png').convert('RGB')
+src = Image.open(f'{MP}/assets/xl/{KEY}.png').convert('RGB')
 src = ImageEnhance.Contrast(src).enhance(1.15); src = ImageEnhance.Color(src).enhance(1.15)
 # background: blurred, warm, darker version of the same painting
 bg = src.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(18))
 bg = Image.blend(bg, Image.new('RGB', (W, H), (40, 12, 0)), 0.45)
 # portrait on the right
-p = src.crop((90, 0, 1150, 768)); s = H / 768; p = p.resize((int(p.width * s), H), Image.LANCZOS)
-px = W - p.width + 40
+p = src.crop((CX, 0, 1344, 768)); s = H / 768; p = p.resize((int(p.width * s), H), Image.LANCZOS)
+px = W - p.width + SH
 m = np.ones((H, p.width), np.float32); ramp = np.clip(np.arange(p.width) / 260, 0, 1); m *= ramp
 im = bg.copy(); im.paste(p, (px, 0), Image.fromarray((m * 255).astype(np.uint8)))
 a = np.asarray(im, np.float32) / 255
@@ -37,4 +38,4 @@ T((30, 265), 'PRATAP', F('Khand-Bold.ttf', 250), (255, 196, 30), 10, (60, 10, 0)
 d.polygon([(20, 560), (640, 560), (610, 640), (0, 640)], fill=(185, 20, 15))
 T((40, 598), 'JO JHUKA NAHI...', F('Mukta-ExtraBold.ttf', 56), (255, 255, 255), 3, anchor='lm')
 T((W - 30, H - 30), 'HALDIGHATI 1576', F('Mukta-ExtraBold.ttf', 40), (255, 220, 120), 4, anchor='rb')
-im.save(f'{MP}/final/release/thumbnail.jpg', quality=93); print('ok')
+im.save(f'{MP}/final/release/thumbnail_{KEY}.jpg', quality=93); print('ok')
