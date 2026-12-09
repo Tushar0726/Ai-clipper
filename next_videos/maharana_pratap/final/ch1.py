@@ -178,13 +178,13 @@ def S_para(key, fx, z0, z1, pan0, pan1, dolly, sway, g, extra=()):
     def r(t, d):
         p = ease(t / d); sh = para(key, fx)
         pan = (pan0[0] + (pan1[0] - pan0[0]) * p, pan0[1] + (pan1[1] - pan0[1]) * p)
-        f = sh.render(t, z0 + (z1 - z0) * p, pan, 0.3 * dolly * p, (0.3 * sway * math.sin(t * 0.4), 0.1 * sway * math.cos(t * 0.3)))
+        f = sh.render(t, z0 + (z1 - z0) * p, pan, 0.3 * dolly * p, (0.0, 0.0))
         f = grade(f, g)
         for e in extra: f = e(f, t, d)
         return f
     return r
 def S_kb(key, z0, z1, c0, c1, g, rot=0.0, shk=0.0, blur=0, vblur=0, extra=()):
-    z0, z1 = min(z0, 1.16), min(z1, 1.16); shk = min(shk, 2.5); blur = vblur = 0; rot = 0.0   # clean, steady camera
+    z0, z1 = min(z0, 1.16), min(z1, 1.16); shk = 0; blur = vblur = 0; rot = 0.0   # clean, steady camera
     def r(t, d):
         p = ease(t / d); sx, sy = shake(t, shk)
         f = cam(img(key), z0 + (z1 - z0) * p, c0[0] + (c1[0] - c0[0]) * p + sx / 2000, c0[1] + (c1[1] - c0[1]) * p + sy / 1200, rot * (p - 0.5))
@@ -236,7 +236,7 @@ def S_shout():
             for i in range(4):
                 e = k - i * 0.22
                 if e > 0: put(f, tsprite('"HO... NEELA GHODA RA ASVAAR!"', 'RozhaOne-Regular.ttf', 96, GOLD), W / 2, H / 2 - 20, max(0, 0.5 - e * 0.35) / (i + 1), 1 + e * 0.25)
-            sx, sy = shake(k, 14 * math.exp(-k * 2), 30)
+            sx, sy = 0.0, 0.0
             put(f, tsprite('"HO... NEELA GHODA RA ASVAAR!"', 'RozhaOne-Regular.ttf', 96, GOLD), W / 2 + sx, H / 2 - 20 + sy, ease(k / 0.15), 1.15 - 0.15 * ease(k / 0.3))
             caption(f, t, ts + 0.6, d + 1, '(Rajasthani: "O neele ghode ke sawaar!")', 'Cormorant.ttf', 44, H / 2 + 100, CREAM)
         return f
