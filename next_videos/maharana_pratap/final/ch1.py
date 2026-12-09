@@ -126,14 +126,20 @@ def put(f, spr, cx, cy, alpha=1.0, scale=1.0, anchor='c'):
 def fade_win(t, a, b, fi=0.5, fo=0.5):
     return ease((t - a) / fi) * (1 - ease((t - (b - fo)) / fo))
 GOLD, CREAM, RED = (236, 190, 105), (245, 232, 205), (220, 60, 45)
+_LTG = None
 def lower_third(f, t, a, b, name, sub):
+    """Name tag, top-left: big gold name + white line, outlined and on a soft dark corner so it reads on any picture."""
+    global _LTG
     if not (a - 0.1 < t < b + 0.1): return f
     p = ease((t - a) / 0.7); q = 1 - ease((t - (b - 0.6)) / 0.6); al = p * q
-    x = 130 - 60 * (1 - p); y = H - 250
-    bar = np.zeros((6, int(560 * p) + 1, 4), np.float32); bar[..., :3] = np.array(GOLD) / 255; bar[..., 3] = 1
-    put(f, bar, x, y + 55, al, anchor='l')
-    put(f, tsprite(name, 'Cinzel.ttf', 64, GOLD, track=6), x - 20, y, al, anchor='l')
-    put(f, tsprite(sub, 'Cormorant.ttf', 40, CREAM), x - 20, y + 98, al, anchor='l')
+    if _LTG is None:
+        yy, xx = np.mgrid[0:420, 0:1100].astype(np.float32); _LTG = np.clip(1 - np.hypot(xx / 1100, yy / 420), 0, 1)[..., None] ** 1.3
+    f[:420, :1100] *= 1 - 0.75 * al * _LTG
+    x = 90 - 50 * (1 - p); y = 215
+    bar = np.zeros((6, int(520 * p) + 1, 4), np.float32); bar[..., :3] = np.array(GOLD) / 255; bar[..., 3] = 1
+    put(f, bar, x + 6, y + 52, al, anchor='l')
+    put(f, tsprite(name, 'Cinzel.ttf', 80, GOLD, 4, (0, 0, 0), track=5), x, y, al, anchor='l')
+    put(f, tsprite(sub, 'Mukta-ExtraBold.ttf', 40, (255, 255, 255), 3, (0, 0, 0)), x + 4, y + 100, al, anchor='l')
     return f
 def caption(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM, mode='fade', track=0):
     if not (a - 0.1 < t < b + 0.1): return f
@@ -148,15 +154,15 @@ _TOPG = np.clip(1 - np.arange(260, dtype=np.float32) / 260, 0, 1)[:, None, None]
 def topcap(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM, mode='fade', track=0):
     """Subtitle/caption pinned at the top on a soft dark band: always readable, never covers the centre of the frame."""
     if not (a - 0.1 < t < b + 0.1): return f
-    al = fade_win(t, a, b, 0.3, 0.3); f[:260] *= 1 - 0.85 * al * _TOPG
+    al = fade_win(t, a, b, 0.3, 0.3); f[H - 260:] *= 1 - 0.85 * al * _TOPG[::-1]   # subtitles live at the BOTTOM: heads stay free
     font, size, track = 'Mukta-ExtraBold.ttf', 64, 1                       # bold, outlined: readable on any picture
     color = (255, 214, 110) if color == GOLD else (255, 255, 255)
     spr = tsprite(txt, font, size, color, 5, (0, 0, 0), track); sc = min(1.0, 1760 / spr.shape[1])
     if mode == 'type':
         n = max(1, int(len(txt) * min(1, (t - a) / max(0.6, (b - a) * 0.5)))); part = tsprite(txt[:n], font, size, color, 5, (0, 0, 0), track)
-        return put(f, part, W / 2 - spr.shape[1] * sc / 2, 105, al, sc, anchor='l')
+        return put(f, part, W / 2 - spr.shape[1] * sc / 2, H - 105, al, sc, anchor='l')
     if mode == 'pop': sc *= 1.12 - 0.12 * ease((t - a) / 0.3)
-    return put(f, spr, W / 2, 105, al, sc)
+    return put(f, spr, W / 2, H - 105, al, sc)
 def chapter(f, t, a, b, num, title, sub):
     if not (a < t < b): return f
     al = fade_win(t, a, b, 0.6, 0.7); f *= (1 - 0.45 * al)
@@ -188,8 +194,9 @@ MOTES = {k: Motes(n, k, i) for i, (k, n) in enumerate([('dust', 90), ('ember', 7
 def S_para(key, fx, z0, z1, pan0, pan1, dolly, sway, g, extra=()):
     def r(t, d):
         p = ease(t / d); sh = para(key, fx)
-        pan = (pan0[0] + (pan1[0] - pan0[0]) * p, pan0[1] + (pan1[1] - pan0[1]) * p)
-        f = sh.render(t, z0 + (z1 - z0) * p, pan, 0.3 * dolly * p, (0.0, 0.0))
+        z = z0 + (z1 - z0) * p
+        pan = (pan0[0] + (pan1[0] - pan0[0]) * p, min(pan0[1] + (pan1[1] - pan0[1]) * p, -(sh.h / 2 - H / (2 * z)) + 3))   # head-safe: keep top edge
+        f = sh.render(t, z, pan, 0.3 * dolly * p, (0.0, 0.0))
         f = grade(f, g)
         for e in extra: f = e(f, t, d)
         return f
@@ -197,8 +204,11 @@ def S_para(key, fx, z0, z1, pan0, pan1, dolly, sway, g, extra=()):
 def S_kb(key, z0, z1, c0, c1, g, rot=0.0, shk=0.0, blur=0, vblur=0, extra=()):
     z0, z1 = min(z0, 1.16), min(z1, 1.16); shk = 0; blur = vblur = 0; rot = 0.0   # clean, steady camera
     def r(t, d):
-        p = ease(t / d); sx, sy = shake(t, shk)
-        f = cam(img(key), z0 + (z1 - z0) * p, c0[0] + (c1[0] - c0[0]) * p + sx / 2000, c0[1] + (c1[1] - c0[1]) * p + sy / 1200, rot * (p - 0.5))
+        p = ease(t / d); sx, sy = shake(t, shk); src = img(key); z = z0 + (z1 - z0) * p
+        cy = c0[1] + (c1[1] - c0[1]) * p + sy / 1200
+        hv = H / (src.shape[0] * max(W / src.shape[1], H / src.shape[0]) * z)          # visible height as fraction of source
+        cy = min(cy, hv / 2 + 0.005)                                                    # head-safe: never crop the top of the picture
+        f = cam(src, z, c0[0] + (c1[0] - c0[0]) * p + sx / 2000, cy, rot * (p - 0.5))
         f = mblur(f, blur); f = mblur(f, vblur, True); f = grade(f, g)
         for e in extra: f = e(f, t, d)
         return f
@@ -271,9 +281,9 @@ def S_real(name, label, kind='place', fb=None, g='warm', move='push'):
             f = cv2.remap(a, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         f = grade(f, g); f = f * VIG; f = anim20.screen(f, MOTES['dust'].draw(t) * 0.5)
         al = fade_win(t, 0.6, d - 0.2, 0.6, 0.4) * 0.9
-        put(f, tsprite(label, 'Mukta-ExtraBold.ttf', 34, (255, 214, 110), 4, (0, 0, 0), 1), 64, H - 92, al, anchor='l')
-        put(f, tsprite('asli photo · Wikimedia Commons' if kind == 'place' else 'asli purani painting · Wikimedia Commons',
-                       'Mukta-ExtraBold.ttf', 22, (225, 225, 225), 3, (0, 0, 0), 0), 66, H - 56, al * 0.8, anchor='l')
+        l1 = tsprite(label, 'Mukta-ExtraBold.ttf', 34, (255, 214, 110), 4, (0, 0, 0), 1)       # top-right, clear of subtitles
+        l2 = tsprite('asli photo · Wikimedia Commons' if kind == 'place' else 'asli purani painting · Wikimedia Commons', 'Mukta-ExtraBold.ttf', 22, (225, 225, 225), 3, (0, 0, 0), 0)
+        put(f, l1, W - 64 - l1.shape[1], 70, al, anchor='l'); put(f, l2, W - 64 - l2.shape[1], 108, al * 0.8, anchor='l')
         return f
     return r
 
@@ -505,13 +515,13 @@ def audio(path):
         i = e0 + int(dl * SR); v[i:i + len(sh)] += sh[:max(0, min(len(sh), n - i))] * g
     v = v / (np.abs(v).max() + 1e-6) * 0.9
     env = np.convolve(np.abs(v), np.ones(int(0.4 * SR)) / int(0.4 * SR), 'same'); env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1)
-    duck = 1 - 0.65 * np.convolve(env, np.ones(int(0.6 * SR)) / int(0.6 * SR), 'same')
+    duck = 1 - 0.55 * np.clip(np.convolve(env, np.ones(int(2.0 * SR)) / int(2.0 * SR), 'same') * 1.6, 0, 1)   # slow, even ducking: no music swell in pauses
     m = np.zeros(n, np.float32)
     beds = [('Lightless_Dawn.mp3', 0, N(50.0), 0, 0.30), ('Heroic_Age.mp3', N(49.0), N(66.0), 0, 0.42), ('Teller_of_the_Tales.mp3', N(63.0), N(139.0), 0, 0.28),
             ('Meditation_Impromptu_02.mp3', GAP2 - 1.0, N(222.0), 0, 0.30), ('Heroic_Age.mp3', N(221.0), TOTAL, 20, 0.36)]
     for name, a, b, ofs, g in beds:
         x = load(f'{MUS}/{name}')[int(ofs * SR):]; L = int((b - a) * SR); x = np.resize(x, L) if len(x) < L else x[:L]
-        fd = int(1.5 * SR); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
+        fd = int(3.0 * SR); x[:fd] *= np.sin(np.linspace(0, np.pi / 2, fd)); x[-fd:] *= np.cos(np.linspace(0, np.pi / 2, fd))   # long equal-power crossfade
         i = int(a * SR); m[i:i + L] += x[:n - i] * g
     m *= duck
     s = np.zeros(n, np.float32); r = np.random.default_rng(3)
@@ -524,16 +534,13 @@ def audio(path):
     def wind(d): m_ = int(d * SR); w = lp(r.normal(0, 1, m_), 140); w /= np.abs(w).max() + 1e-6; return w * np.sin(np.pi * np.arange(m_) / m_)
     def clang(): tt = np.arange(int(1.2 * SR)) / SR; return sum(np.sin(2 * np.pi * f * tt) for f in (1250, 2730, 4110)) * np.exp(-tt * 6) / 3
     add(N(0), wind(15), 0.25)
-    for at, _k, _g, _tx in MONTAGE: add(at, boom(1.6, 58), 0.7); add(at, whoosh(0.4), 0.4)
+    for at, _k, _g, _tx in MONTAGE: add(at, boom(1.6, 58), 0.5)
     for at in (1.2, 2.3, 3.3): add(at + 0.15, clang(), 0.3)
     for k in np.arange(0.0, 5.3, 0.55): add(k, thump(48, 0.3), 0.6)
     for at in (5.5, 6.4): add(at, thump(40, 0.5), 0.9)
     add(7.3, boom(3.0, 40), 0.9)
     for k in np.arange(N(4.6), N(14.8), 0.38):
         for off in (0, 0.08, 0.17): add(k + off, thump(85, 0.07), 0.35)
-    for st, rr, kind, td in SC:
-        if kind in ('whip', 'zoom', 'glitch'): add(st - 0.35, whoosh(), 0.55)
-        if kind in ('flash', 'burn'): add(st - 0.2, whoosh(1.0), 0.35)
     add(N(9.6), clang(), 0.25); add(N(19.2), boom(2.0, 60), 0.5); add(N(52.3), boom(3.0), 0.8); add(N(111.8), boom(1.2, 70), 0.3)
     add(N(120.3), boom(2.0, 48), 0.5); add(N(122.8), boom(2.0, 44), 0.4)
     for k in np.arange(N(171.2), N(184.0), 0.9): add(k, thump(55), 0.5); add(k + 0.18, thump(50), 0.35)

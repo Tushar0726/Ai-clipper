@@ -8,7 +8,8 @@ def ts(x): x = int(x); return f'{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}' i
 # ---- timeline: part -> (file, start-in-file, start-in-film)
 files = [l.split("'")[1] for l in open(f'{MP}/final/film.txt') if l.strip()]
 P, off = {}, 0.0
-for k, (a, b) in enumerate(ch1.SEGS): P[k + 1] = (files[0], a + ch1.OFF[k] if k else 0.0)
+TRIM = 8.6                                        # silent cold-open cut from the film: narration starts at once
+for k, (a, b) in enumerate(ch1.SEGS): P[k + 1] = (files[0], a + ch1.OFF[k] - TRIM if k else 0.0)
 P = {n: (f, s, off + s) for n, (f, s) in P.items()}; off += dur(f'{MP}/final/{files[0]}')
 for ch, f in zip(range(2, 9), files[1:]):
     t = 0.0
@@ -56,18 +57,25 @@ Maharana Pratap, Haldighati yuddh, Chetak, Maharana Pratap story in Hindi, Mewar
 """
 open(f'{REL}/YOUTUBE_UPLOAD.md', 'w').write(desc)
 # ---- shorts (50-60 s each)
-SH = [(1, 0.0, 58, 'Ek Raja jo 25 saal tak Mughalon ke saamne nahi jhuka'),
-      (3, 0.0, 58, 'Panna Dai: ek maa ne apne bete ki qurbani di'),
-      (10, 0.5, 57, 'Akbar ne 4 baar doot bheje... jawab ek hi tha'),
-      (13, 0.5, 57, 'Haldighati: jab Chetak ne Man Singh ke haathi par vaar kiya'),
-      (14, 0.5, 57, 'Jhala Maan ne raja ka mukut pehna... aur jaan de di'),
-      (15, 0.5, 58, 'Chetak ki aakhri chhalaang'),
-      (19, 0.5, 56, 'Ghaas ki roti: Maharana Pratap ka sabse mushkil pal'),
-      (26, 0.5, 56, 'Jab Akbar ki aankhein bhi bhar aayi')]
+# (part, story from, story to, teaser from, teaser to, hook title) - seconds in the part's own narration
+SH = [(1, 0.0, 53.9, None, None, 'Ek Raja jo 25 saal tak Mughalon ke saamne nahi jhuka'),
+      (3, 157.3, 211.4, 198.6, 203.3, 'Panna Dai: ek maa ne apne bete ki qurbani di'),
+      (10, 12.3, 59.4, 75.3, 79.4, 'Akbar ne 4 baar doot bheje... jawab ek hi tha'),
+      (13, H13[0], 56.4, 42.5, H13[1], 'Haldighati: jab Chetak ne Man Singh ke haathi par vaar kiya'),
+      (14, 29.3, 82.9, 65.8, 69.6, 'Jhala Maan ne raja ka chhatra uthaya... aur jaan de di'),
+      (15, 0.7, 55.8, 29.7, 32.7, 'Chetak ki aakhri chhalaang'),
+      (19, 5.5, 55.0, 30.3, 35.7, 'Ghaas ki roti: Maharana Pratap ka sabse mushkil pal'),
+      (26, 0.3, S26, 30.3, 33.4, 'Jab Akbar ki aankhein bhi bhar aayi')]
+def film_t(n, x):
+    f, s, g = P[n]
+    if n <= 3:
+        k = n - 1; return x + ch1.OFF[k] - TRIM
+    return g + C.GAP + x
 spec = []
-for n, a, d, t in SH:
-    f, s, g = P[n]; spec.append(dict(src='Maharana_Pratap_FULL.mp4', start=round(g + a, 2), dur=d, title=t, part=n))
+for n, a, b, ha, hb, t in SH:
+    segs = ([[round(film_t(n, ha) - 0.1, 2), round(hb - ha + 0.2, 2)]] if ha is not None else []) + [[round(film_t(n, a) - 0.15, 2), round(b - a + 0.15, 2)]]
+    spec.append(dict(src='Maharana_Pratap_FULL.mp4', segs=segs, title=t, part=n))
 json.dump(spec, open(f'{REL}/shorts.json', 'w'), indent=1, ensure_ascii=False)
 for i, s in enumerate(spec, 1):
-    if not os.path.exists(f'{REL}/Short_{i:02d}.mp4'): shorts.make(i, f"{MP}/final/{s['src']}", s['start'], s['dur'], s['title'])
+    if not os.path.exists(f'{REL}/Short_{i:02d}.mp4'): shorts.make(i, f"{MP}/final/{s['src']}", s['segs'], s['title'])
 print('RELEASE DONE', ts(TOTAL), flush=True)

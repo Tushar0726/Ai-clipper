@@ -69,7 +69,9 @@ def timing(n):
 MOVES = {'push': (1.05, 1.25, (.5, .5), (.5, .48)), 'pull': (1.25, 1.05, (.5, .48), (.5, .5)), 'panL': (1.2, 1.22, (.6, .5), (.4, .5)),
          'panR': (1.2, 1.22, (.4, .5), (.6, .5)), 'tiltU': (1.3, 1.25, (.5, .7), (.5, .35)), 'tiltD': (1.3, 1.25, (.5, .35), (.5, .65)),
          'drift': (1.12, 1.18, (.47, .5), (.53, .48)), 'slam': (1.0, 1.35, (.5, .5), (.5, .45))}
-EX = dict(dust=ch1.E_dust, ember=ch1.E_ember, ash=ch1.E_ash, bloom=ch1.E_bloom, lb=ch1.E_lb, leak=ch1.E_leak, rays=ch1.E_rays,
+def E_lb_safe(f, t, d):                                     # letterbox that slides the picture down instead of hiding the top (heads)
+    b = int(H * 0.12); out = np.zeros_like(f); out[b:H - b] = f[:H - 2 * b]; return out
+EX = dict(dust=ch1.E_dust, ember=ch1.E_ember, ash=ch1.E_ash, bloom=ch1.E_bloom, lb=E_lb_safe, leak=ch1.E_leak, rays=ch1.E_rays,
           torch=ch1.E_torch, vig=ch1.E_vigd, heart=ch1.E_heart, redpulse=ch1.E_redpulse, frame=ch1.E_frame)
 def E_silent(f, t, d):                                      # 1920s projector: flicker, vertical scratches, gate weave, dust
     r = np.random.default_rng(abs(int(t * 24))); f = f * (0.9 + 0.1 * r.random())
@@ -88,11 +90,11 @@ def K(key, g, move='drift', *ex, shk=0, blur=0):
 STYLE_FX = dict(silent=('silentfx',), hologram=('scan',))
 STYLE_PLAN = {   # art-style mix per part (mood-matched); applied to every 2nd AI still so the look keeps changing
     4: ['watercolor', 'pencil'], 5: ['watercolor', 'miniature'], 6: ['miniature', 'engraving'], 7: ['woodcut', 'silent', 'engraving'],
-    8: ['shadow', 'silent'], 9: ['miniature', 'chalk'], 10: ['chalk', 'blueprint', 'hologram'], 11: ['engraving', 'comic'],
-    12: ['blueprint', 'silhouette', 'tiltshift'], 13: ['woodcut', 'comic', 'neon'], 14: ['silent', 'oil'], 15: ['shadow', 'silhouette', 'oil'],
-    16: ['pencil', 'engraving'], 17: ['chalk', 'watercolor'], 18: ['silent', 'shadow'], 19: ['watercolor', 'pencil'],
+    8: ['woodcut', 'silent'], 9: ['miniature', 'chalk'], 10: ['chalk', 'blueprint', 'hologram'], 11: ['engraving', 'comic'],
+    12: ['blueprint', 'engraving', 'tiltshift'], 13: ['woodcut', 'comic', 'neon'], 14: ['silent', 'oil'], 15: ['woodcut', 'pencil', 'oil'],
+    16: ['pencil', 'engraving'], 17: ['chalk', 'watercolor'], 18: ['silent', 'chalk'], 19: ['watercolor', 'pencil'],
     20: ['engraving', 'pencil'], 21: ['oil', 'comic'], 22: ['miniature', 'popart'], 23: ['comic', 'woodcut'], 24: ['watercolor', 'tiltshift'],
-    25: ['silhouette', 'shadow'], 26: ['engraving', 'silent'], 27: ['oil', 'neon', 'popart'], 28: ['silhouette', 'miniature']}
+    25: ['engraving', 'watercolor'], 26: ['engraving', 'silent'], 27: ['oil', 'neon', 'popart'], 28: ['oil', 'miniature']}
 def stylize(n, scenes):
     out, j, k = [], 0, 0
     for ln, r, tr in scenes:
@@ -147,7 +149,7 @@ def S_titlecard(key):
 # overlays: fn(f, t, a, b)
 def LT(name, sub): return lambda f, t, a, b: lower_third(f, t, a, b, name, sub)
 def CAP(text, font='Cormorant.ttf', size=58, y=None, col=CREAM, mode='fade', track=0):
-    return lambda f, t, a, b: topcap(f, t, a, b, text, font, size, y, col, mode, track)
+    fn = lambda f, t, a, b: topcap(f, t, a, b, text, font, size, y, col, mode, track); fn._cap = True; return fn
 def Q(text, size=64, y=None): return CAP(text, 'Playfair.ttf', size, H / 2 if y is None else y, CREAM, 'type')
 def POP(text, size=96, y=None, col=GOLD): return CAP(text, 'Khand-Bold.ttf', size, H / 2 if y is None else y, col, 'pop', 3)
 def INKT(text, y, size=60, font='Cormorant.ttf'):
@@ -257,10 +259,10 @@ S[12] = dict(music='Five_Armies.mp3', scenes=[
        (13, 1, CAP('Muntakhab-ut-Tawarikh mein khud likha', size=48, y=170, col=GOLD))],
  sfx=[(5, 'wind'), (6, 'gallop'), (6, 'boom'), (9, 'clang'), (9.5, 'boom')])
 S[13] = dict(music='Clash_Defiant.mp3', scenes=[
- (0, S_word('IS YUDDH KA SABSE MASHHOOR PAL', None, size=80, col=CREAM), 'dip'), (1, P('x13_a', 'gold', 'push', 'dust', 'lb'), 'burn'),
- (3, K('x13_a', 'sepia', 'drift', 'frame'), 'ink'), (4, K('x13_b', 'red', 'tiltU', 'lb', shk=6), 'whip'), (7, K('x13_c', 'gold', 'slam', 'lb', shk=12, blur=5), 'flash'),
+ (0, S_word('IS YUDDH KA SABSE MASHHOOR PAL', None, size=80, col=CREAM), 'dip'), (1, P('x15_a', 'gold', 'pull', 'dust'), 'fade'),
+ (3, K('x12_b', 'sepia', 'pull', 'frame'), 'fade'), (4, K('x13_b', 'red', 'tiltU', 'lb', shk=6), 'whip'), (7, K('x13_c', 'gold', 'slam', 'lb', shk=12, blur=5), 'flash'),
  (8, K('x13_c', 'red', 'push', 'redpulse'), 'zoom'), (9, K('x13_d', 'teal', 'panR', blur=9), 'whip'), (10, K('x13_b', 'bw', 'drift'), 'dip'),
- (11, K('x13_c', 'red', 'push', shk=8), 'glitch'), (12, K('x13_a', 'bw', 'pull', 'ash'), 'dip')],
+ (11, K('x13_c', 'red', 'push', shk=8), 'glitch'), (12, K('x12_b', 'bw', 'pull', 'ash'), 'dip')],
  over=[(1, 2, LT('CHETAK', 'neela-safed Kathiawari ghoda')), (3, 1, CAP('Kehte hain: muh par haathi ki soond jaisa mukhauta', size=50)),
        (5, 1, LT('RAJA MAN SINGH', 'Mughal senapati  ·  oonche hauday mein')), (7, 1, POP('CHETAK HAWA MEIN UDA!', 100)),
        (10, 1, CAP('Mahavat maara gaya  ·  Man Singh bach gaye')), (12, 1, Q('"Chetak ladkhadaya. Lekin gira nahi."', 66, H - 200))],
@@ -423,7 +425,7 @@ REAL = {   # only key real places / famous period paintings (Wikimedia Commons);
 
 def build(ch):
     """Return timeline (SC, OVER, TOTAL, voice track pieces, sfx list, music beds)."""
-    SC, OV, VO, SFX, BEDS = [], [], [], [], []; t = 0.0
+    SC, OV, VO, SFX, BEDS, CAPS = [], [], [], [], [], []; t = 0.0
     for n in CHAPTERS[ch]:
         st, dur, v = timing(n); p0 = t + GAP; L = len(st)
         lt = lambda x: p0 + (st[int(x)] + (x - int(x)) * ((st[int(x) + 1] if int(x) + 1 < L else dur) - st[int(x)]) if x < L else dur)
@@ -437,11 +439,21 @@ def build(ch):
             a = lt(ln) + 0.15; b = lt(min(L, ln + span)) - 0.1
             a = max(a, p0 + 3.1)                                   # never on top of the chapter card
             if b - a < 1.2: continue
+            if getattr(fn, '_cap', False): CAPS.append([a, b, fn]); continue
             OV.append(lambda f, tt, a=a, b=b, fn=fn: fn(f, tt, a, b))
         if v is not None: VO.append((p0, v))
         for ln, kind in spec['sfx']: SFX.append((lt(ln) + 0.1, kind))
         BEDS.append((spec['music'], t, p0 + dur + GAP * 0.5))
         t = p0 + dur
+    CAPS.sort(key=lambda c: c[0]); prev = None                  # top subtitles never overlap: each one ends before the next starts
+    for c in CAPS:
+        if prev is not None and c[0] < prev[1] + 0.15:
+            if c[0] - prev[0] >= 1.6: prev[1] = c[0] - 0.15
+            else: c[0] = prev[1] + 0.15
+        if c[1] - c[0] >= 1.0: prev = c
+        else: c[2] = None
+    for a, b, fn in CAPS:
+        if fn is not None: OV.append(lambda f, tt, a=a, b=b, fn=fn: fn(f, tt, a, b))
     return SC, OV, t + 3.5, VO, SFX, BEDS
 
 def frame_at(i, SC, OV, TOTAL):
@@ -468,11 +480,11 @@ def audio(path, SC, TOTAL, VO, SFX, BEDS):
         i = int(at * SR); k = min(len(x), n - i); v[i:i + k] += x[:k]
     if np.abs(v).max() > 0: v = v / np.abs(v).max() * 0.9
     env = np.convolve(np.abs(v), np.ones(int(0.4 * SR)) / int(0.4 * SR), 'same'); env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1) if env.max() > 0 else env
-    duck = 1 - 0.65 * np.convolve(env, np.ones(int(0.6 * SR)) / int(0.6 * SR), 'same')
+    duck = 1 - 0.55 * np.clip(np.convolve(env, np.ones(int(2.0 * SR)) / int(2.0 * SR), 'same') * 1.6, 0, 1)   # slow, even ducking: no music swell in pauses
     m = np.zeros(n, np.float32)
     for name, a, b in BEDS:
         x = load(f'{MUS}/{name}'); L = int((b - a + 1.5) * SR); x = np.resize(x, L)
-        fd = int(1.5 * SR); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
+        fd = int(3.0 * SR); x[:fd] *= np.sin(np.linspace(0, np.pi / 2, fd)); x[-fd:] *= np.cos(np.linspace(0, np.pi / 2, fd))   # long equal-power crossfade
         i = max(0, int((a - 0.75) * SR)); k = min(L, n - i); m[i:i + k] += x[:k] * (0.30 if VO else 0.55)
     m *= duck
     s = np.zeros(n, np.float32); r = np.random.default_rng(3); lp = lambda x, k: np.convolve(x, np.ones(k) / k, 'same')
@@ -483,13 +495,10 @@ def audio(path, SC, TOTAL, VO, SFX, BEDS):
     def boom(d=2.5, f0=52): tt = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (f0 * tt - 10 * tt ** 2)) * np.exp(-tt * 1.8) + lp(r.normal(0, 1, len(tt)), 60) * np.exp(-tt * 4) * 0.5
     def thump(f0=60, d=0.18): tt = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 28)
     def clang(): tt = np.arange(int(1.2 * SR)) / SR; return sum(np.sin(2 * np.pi * f * tt) for f in (1250, 2730, 4110)) * np.exp(-tt * 6) / 3
-    for st, rr, kind, td in SC:
-        if kind in ('whip', 'zoom', 'glitch'): add(st - 0.35, whoosh(), 0.55)
-        if kind in ('flash', 'burn'): add(st - 0.2, whoosh(1.0), 0.35)
     for at, kind in SFX:
         if kind == 'boom': add(at, boom(), 0.6)
         elif kind == 'clang': add(at, clang(), 0.3)
-        elif kind == 'whoosh': add(at, whoosh(), 0.6)
+        elif kind == 'whoosh': pass
         elif kind == 'shot': add(at, boom(0.6, 120), 0.5); add(at, lp(r.normal(0, 1, int(0.2 * SR)), 3) * np.exp(-np.arange(int(0.2 * SR)) / SR * 25), 0.6)
         elif kind == 'gallop':
             for k in np.arange(at, at + 5, 0.38):
@@ -526,6 +535,11 @@ if __name__ == '__main__':
         for s0, *_ in SC: Image.fromarray(frame_at(int((s0 + 1.2) * FPS), SC, OV, TOTAL)).resize((480, 270)).save(f'{HERE}/stills/c{ch}_{s0:06.1f}.jpg')
         sys.exit()
     tag = '' if VO else '_preview'
+    if len(sys.argv) > 3 and sys.argv[3] == 'remix':           # new audio mix only, keep rendered video
+        audio(f'{HERE}/ch{ch}_audio.wav', SC, TOTAL, VO, SFX, BEDS); out = f'{HERE}/Ch{ch}.mp4'; tmp = f'{HERE}/Ch{ch}_remix.mp4'
+        subprocess.run([FF, '-y', '-loglevel', 'error', '-i', out, '-i', f'{HERE}/ch{ch}_audio.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', tmp], check=True)
+        os.replace(tmp, out); print('remixed', out, flush=True); sys.exit()
     audio(f'{HERE}/ch{ch}_audio.wav', SC, TOTAL, VO, SFX, BEDS)
     import multiprocessing as mpc
     cuts = np.linspace(0, nf, nw + 1).astype(int); parts = [(cuts[i], cuts[i + 1], f'{HERE}/c{ch}_part_{i}.mp4') for i in range(nw)]

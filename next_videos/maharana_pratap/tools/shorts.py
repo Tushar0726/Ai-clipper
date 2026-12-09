@@ -23,16 +23,20 @@ def overlay_png(path, title, sub):
     fc = ImageFont.truetype(f'{FO}/Cinzel.ttf', 44); c = 'TY CHRONICLES'; tw = d.textlength(c, font=fc)
     d.text(((1080 - tw) / 2, 1650), c, font=fc, fill=(236, 190, 105), stroke_width=3, stroke_fill=(0, 0, 0))
     im.save(path)
-def make(i, src, start, dur, title, sub='Poori kahani channel par'):
+def make(i, src, segs, title, sub='Poori kahani channel par'):
+    """segs = [(start, dur), ...] in film seconds: first a 3-5 s voice teaser from the climax, then the story (voice from frame 1)."""
     png = f'{REL}/.short{i}.png'; overlay_png(png, title, sub); out = f'{REL}/Short_{i:02d}.mp4'
-    fc = ('[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.18[bg];'
-          '[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2+40[v0];[v0][1:v]overlay=0:0,'
-          f'fade=t=in:d=0.4,fade=t=out:st={dur - 0.8}:d=0.8[v];'
-          f'[0:a]afade=t=in:d=0.3,afade=t=out:st={dur - 1.0}:d=1.0[au]')
-    subprocess.run([FF, '-y', '-loglevel', 'error', '-ss', str(start), '-t', str(dur), '-i', src, '-loop', '1', '-i', png,
-                    '-filter_complex', fc, '-map', '[v]', '-map', '[au]', '-t', str(dur), '-c:v', 'libx264', '-crf', '20',
-                    '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-r', '30', out], check=True)
-    os.remove(png); print('short', out, flush=True)
+    dur = sum(d for _, d in segs); n = len(segs); args = []
+    for st, d in segs: args += ['-ss', f'{st:.2f}', '-t', f'{d:.2f}', '-i', src]
+    args += ['-loop', '1', '-i', png]
+    cat = ''.join(f'[{k}:v][{k}:a]' for k in range(n)) + f'concat=n={n}:v=1:a=1[cv][ca];'
+    fc = (cat + '[cv]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.18[bg];'
+          f'[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2+40[v0];[v0][{n}:v]overlay=0:0,'
+          f'fade=t=out:st={dur - 0.8}:d=0.8[v];'
+          f'[ca]afade=t=in:d=0.05,afade=t=out:st={dur - 1.0}:d=1.0[au]')
+    subprocess.run([FF, '-y', '-loglevel', 'error'] + args + ['-filter_complex', fc, '-map', '[v]', '-map', '[au]', '-t', f'{dur:.2f}',
+                    '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-r', '30', out], check=True)
+    os.remove(png); print('short', out, round(dur, 1), flush=True)
 if __name__ == '__main__':
     spec = json.load(open(f'{REL}/shorts.json'))
-    for i, s in enumerate(spec, 1): make(i, f"{MP}/final/{s['src']}", s['start'], s['dur'], s['title'])
+    for i, s in enumerate(spec, 1): make(i, f"{MP}/final/{s['src']}", s['segs'], s['title'])
