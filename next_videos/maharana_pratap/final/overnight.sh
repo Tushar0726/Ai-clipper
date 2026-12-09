@@ -17,6 +17,7 @@ rm -f final/Ch2_preview.mp4 final/Ch3_preview.mp4 final/Ch4_preview.mp4 final/Ch
 for c in 2 3 4 5 6 7 8; do
   [ -f final/Ch${c}.mp4 ] || python3 final/chapters.py $c 3 2>&1 | grep -E "chapter|done|Error|Traceback"
 done
+while pgrep -f "final/ch1.py" >/dev/null; do sleep 30; done
 if [ ! -f final/ch1_v2.ok ]; then
   echo "CH1 RERENDER START"; python3 final/ch1.py 3 > final/render1b.log 2>&1 && touch final/ch1_v2.ok || echo "CH1 FAILED"
 fi
