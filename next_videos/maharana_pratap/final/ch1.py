@@ -145,10 +145,12 @@ _TOPG = np.clip(1 - np.arange(260, dtype=np.float32) / 260, 0, 1)[:, None, None]
 def topcap(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM, mode='fade', track=0):
     """Subtitle/caption pinned at the top on a soft dark band: always readable, never covers the centre of the frame."""
     if not (a - 0.1 < t < b + 0.1): return f
-    al = fade_win(t, a, b, 0.4, 0.4); f[:260] *= 1 - 0.72 * al * _TOPG
-    size = min(size, 64); spr = tsprite(txt, font, size, color, track=track); sc = min(1.0, 1700 / spr.shape[1])
+    al = fade_win(t, a, b, 0.3, 0.3); f[:260] *= 1 - 0.85 * al * _TOPG
+    font, size, track = 'Mukta-ExtraBold.ttf', 64, 1                       # bold, outlined: readable on any picture
+    color = (255, 214, 110) if color == GOLD else (255, 255, 255)
+    spr = tsprite(txt, font, size, color, 5, (0, 0, 0), track); sc = min(1.0, 1760 / spr.shape[1])
     if mode == 'type':
-        n = max(1, int(len(txt) * min(1, (t - a) / max(0.6, (b - a) * 0.5)))); part = tsprite(txt[:n], font, size, color, track=track)
+        n = max(1, int(len(txt) * min(1, (t - a) / max(0.6, (b - a) * 0.5)))); part = tsprite(txt[:n], font, size, color, 5, (0, 0, 0), track)
         return put(f, part, W / 2 - spr.shape[1] * sc / 2, 105, al, sc, anchor='l')
     if mode == 'pop': sc *= 1.12 - 0.12 * ease((t - a) / 0.3)
     return put(f, spr, W / 2, 105, al, sc)
