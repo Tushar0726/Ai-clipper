@@ -9,7 +9,7 @@ import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import ch1
 from ch1 import (W, H, FPS, SR, F, ease, img, cam, grade, bloom, VIG, GRAIN, letterbox, shake, mblur, leak, tsprite, put,
-                 fade_win, GOLD, CREAM, RED, lower_third, caption, chapter, para, MOTES, trans, load, MP, FF, MUS, X, Y, _T)
+                 fade_win, GOLD, CREAM, RED, lower_third, caption, topcap, chapter, para, MOTES, trans, load, MP, FF, MUS, X, Y, _T)
 import anim20
 
 INK = (60, 35, 20)
@@ -117,7 +117,7 @@ def S_titlecard(key):
 # overlays: fn(f, t, a, b)
 def LT(name, sub): return lambda f, t, a, b: lower_third(f, t, a, b, name, sub)
 def CAP(text, font='Cormorant.ttf', size=58, y=None, col=CREAM, mode='fade', track=0):
-    return lambda f, t, a, b: caption(f, t, a, b, text, font, size, y, col, mode, track)
+    return lambda f, t, a, b: topcap(f, t, a, b, text, font, size, y, col, mode, track)
 def Q(text, size=64, y=None): return CAP(text, 'Playfair.ttf', size, H / 2 if y is None else y, CREAM, 'type')
 def POP(text, size=96, y=None, col=GOLD): return CAP(text, 'Khand-Bold.ttf', size, H / 2 if y is None else y, col, 'pop', 3)
 def INKT(text, y, size=60, font='Cormorant.ttf'):

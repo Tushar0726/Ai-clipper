@@ -141,6 +141,17 @@ def caption(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM,
     if mode == 'pop': sc = 1.25 - 0.25 * ease((t - a) / 0.35); al = min(al, ease((t - a) / 0.2))
     if mode == 'slow': sc = 1.0 + 0.04 * (t - a) / (b - a)
     return put(f, tsprite(txt, font, size, color, track=track), W / 2, y, al, sc)
+_TOPG = np.clip(1 - np.arange(260, dtype=np.float32) / 260, 0, 1)[:, None, None] ** 1.6
+def topcap(f, t, a, b, txt, font='Cormorant.ttf', size=58, y=None, color=CREAM, mode='fade', track=0):
+    """Subtitle/caption pinned at the top on a soft dark band: always readable, never covers the centre of the frame."""
+    if not (a - 0.1 < t < b + 0.1): return f
+    al = fade_win(t, a, b, 0.4, 0.4); f[:260] *= 1 - 0.72 * al * _TOPG
+    size = min(size, 64); spr = tsprite(txt, font, size, color, track=track); sc = min(1.0, 1700 / spr.shape[1])
+    if mode == 'type':
+        n = max(1, int(len(txt) * min(1, (t - a) / max(0.6, (b - a) * 0.5)))); part = tsprite(txt[:n], font, size, color, track=track)
+        return put(f, part, W / 2 - spr.shape[1] * sc / 2, 105, al, sc, anchor='l')
+    if mode == 'pop': sc *= 1.12 - 0.12 * ease((t - a) / 0.3)
+    return put(f, spr, W / 2, 105, al, sc)
 def chapter(f, t, a, b, num, title, sub):
     if not (a < t < b): return f
     al = fade_win(t, a, b, 0.6, 0.7); f *= (1 - 0.45 * al)
@@ -338,26 +349,26 @@ SCENES = [
 ]
 SC = [(at(s), r, tr, td) for s, r, tr, td in SCENES]
 OVER = [  # overlays on the global (new) timeline
- lambda f, t: caption(f, t, N(0.6), N(4.2), 'JUN 1576  ·  ARAVALLI KI EK GHAATI', 'Cormorant.ttf', 44, H - 200, CREAM, 'type', 6),
- lambda f, t: caption(f, t, N(26.5), N(32.9), 'Woh uska apna bhai tha...', 'Cormorant.ttf', 62, H - 200, CREAM, 'fade'),
- lambda f, t: caption(f, t, N(44.5), N(50.2), '25 SAAL  ·  SIR NAHI JHUKA', 'Khand-Bold.ttf', 96, H / 2, GOLD, 'pop', 4),
+ lambda f, t: topcap(f, t, N(0.6), N(4.2), 'JUN 1576  ·  ARAVALLI KI EK GHAATI', 'Cormorant.ttf', 44, H - 200, CREAM, 'type', 6),
+ lambda f, t: topcap(f, t, N(26.5), N(32.9), 'Woh uska apna bhai tha...', 'Cormorant.ttf', 62, H - 200, CREAM, 'fade'),
+ lambda f, t: topcap(f, t, N(44.5), N(50.2), '25 SAAL  ·  SIR NAHI JHUKA', 'Khand-Bold.ttf', 96, H / 2, GOLD, 'pop', 4),
  lambda f, t: chapter(f, t, GAP1 + 0.2, N(64.4), 'ADHYAY  1', 'MEWAR', 'Jhukna jiske khoon mein nahi tha'),
  lambda f, t: lower_third(f, t, N(68.5), N(75.0), 'MEWAR', 'Dakshin Rajasthan · Aravalli ke pahad'),
- lambda f, t: caption(f, t, N(83.0), N(91.0), '"Raja nahi, Ekling ji ke DIWAN"', 'Playfair.ttf', 64, H - 200, GOLD, 'fade'),
+ lambda f, t: topcap(f, t, N(83.0), N(91.0), '"Raja nahi, Ekling ji ke DIWAN"', 'Playfair.ttf', 64, H - 200, GOLD, 'fade'),
  lambda f, t: lower_third(f, t, N(92.0), N(98.8), 'BAPPA RAWAL', 'Mewar vansh ke mahaan purvaj'),
  lambda f, t: lower_third(f, t, N(99.4), N(105.0), 'RANA KUMBHA', '32 kile · Vijay Stambh, Chittor'),
  lambda f, t: lower_third(f, t, N(109.2), N(111.6), 'RANA SANGA', 'Mewar ke Maharana'),
- lambda f, t: caption(f, t, N(122.5), N(126.8), 'KHANWA  ·  1527  ·  RANA SANGA vs BABUR', 'Khand-Bold.ttf', 72, H - 210, CREAM, 'pop', 3),
+ lambda f, t: topcap(f, t, N(122.5), N(126.8), 'KHANWA  ·  1527  ·  RANA SANGA vs BABUR', 'Khand-Bold.ttf', 72, H - 210, CREAM, 'pop', 3),
  lambda f, t: chapter(f, t, GAP2 + 0.2, N(149.0), 'ADHYAY  2', 'PANNA DAI', 'Ek maa ki sabse badi qurbani'),
  lambda f, t: lower_third(f, t, N(160.7), N(164.0), 'UDAI SINGH', 'Maharana Pratap ke hone wale pita'),
  lambda f, t: lower_third(f, t, N(164.3), N(170.8), 'PANNA DAI', 'Udai Singh ki daai maa'),
  lambda f, t: lower_third(f, t, N(171.8), N(178.5), 'BANVEER', 'Gaddi hadapne aaya'),
- lambda f, t: caption(f, t, N(198.8), N(203.4), 'Apne khud ke bete CHANDAN ko lita diya', 'Cormorant.ttf', 58, H - 200, CREAM, 'fade'),
- lambda f, t: caption(f, t, N(204.6), N(207.0), '"Udai Singh kahan hai?"', 'RozhaOne-Regular.ttf', 80, H / 2, (255, 210, 200), 'type'),
- lambda f, t: caption(f, t, N(217.1), N(222.0), 'Bina ek aansu bahaye.', 'Playfair.ttf', 66, H - 200, CREAM, 'slow'),
- lambda f, t: caption(f, t, N(227.2), N(230.2), '...aur janm liya MAHARANA PRATAP ne', 'Cinzel.ttf', 60, H - 200, GOLD, 'fade', 2),
- lambda f, t: caption(f, t, N(230.6), TOTAL - 0.3, 'Ek qurbani se shuru hui kahani', 'Playfair.ttf', 76, H / 2, CREAM, 'slow'),
- lambda f, t: caption(f, t, TOTAL - 3.0, TOTAL - 0.2, 'Jaari hai...  ·  ADHYAY 3: KIKA', 'Cormorant.ttf', 44, H - 140, GOLD, 'fade', 4),
+ lambda f, t: topcap(f, t, N(198.8), N(203.4), 'Apne khud ke bete CHANDAN ko lita diya', 'Cormorant.ttf', 58, H - 200, CREAM, 'fade'),
+ lambda f, t: topcap(f, t, N(204.6), N(207.0), '"Udai Singh kahan hai?"', 'RozhaOne-Regular.ttf', 80, H / 2, (255, 210, 200), 'type'),
+ lambda f, t: topcap(f, t, N(217.1), N(222.0), 'Bina ek aansu bahaye.', 'Playfair.ttf', 66, H - 200, CREAM, 'slow'),
+ lambda f, t: topcap(f, t, N(227.2), N(230.2), '...aur janm liya MAHARANA PRATAP ne', 'Cinzel.ttf', 60, H - 200, GOLD, 'fade', 2),
+ lambda f, t: topcap(f, t, N(230.6), TOTAL - 0.3, 'Ek qurbani se shuru hui kahani', 'Playfair.ttf', 76, H / 2, CREAM, 'slow'),
+ lambda f, t: topcap(f, t, TOTAL - 3.0, TOTAL - 0.2, 'Jaari hai...  ·  ADHYAY 3: KIKA', 'Cormorant.ttf', 44, H - 140, GOLD, 'fade', 4),
 ]
 
 # ---------------- transitions ----------------
