@@ -13,8 +13,8 @@ if not os.path.exists(js):
     subprocess.run([py, '-c', f'''
 from faster_whisper import WhisperModel; import json
 m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
-segs, _ = m.transcribe({f"{MP}/audio/test_upload.mp3"!r}, language="hi", vad_filter=True, condition_on_previous_text=False)
-json.dump([dict(s=s.start, e=s.end, t=s.text) for s in segs], open({js!r}, "w"), ensure_ascii=False)'''], check=True)
+segs, _ = m.transcribe({f"{MP}/audio/test_upload.mp3"!r}, language="hi", vad_filter=True, condition_on_previous_text=False, word_timestamps=True)
+json.dump([dict(s=w.start, e=w.end, t=w.word) for s in segs for w in s.words], open({js!r}, "w"), ensure_ascii=False)'''], check=True)
 segs = json.load(open(js))
 for k, (a, b) in enumerate(ch1.SEGS):
     n = k + 1; L = C.PARTS[n]['lines']
@@ -23,6 +23,26 @@ for k, (a, b) in enumerate(ch1.SEGS):
     tt = np.array([max(a, s['s']) for s in sg] + [min(b, sg[-1]['e'])])
     sc = np.concatenate([[0], np.cumsum([len(l) for l in L])]) / sum(len(l) for l in L)
     st = np.interp(sc, tc, tt); st[0] = max(a, st[0])
+    import difflib, re as _re
+    CON = dict(zip('कखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह', ['k','kh','g','gh','ch','chh','j','jh','t','th','d','dh','n','t','th','d','dh','n','p','ph','b','bh','m','y','r','l','v','sh','sh','s','h']))
+    VOW = dict(zip('अआइईउऊएऐओऔािीुूेैोौं', ['a','aa','i','i','u','u','e','ai','o','au','aa','i','i','u','u','e','ai','o','au','n']))
+    def rom(t):                                      # crude Devanagari -> Roman skeleton
+        o = ''
+        for ch in t:
+            if ch in CON: o += CON[ch]
+            elif ch in VOW: o += VOW[ch]
+        return o
+    def sk(t): t = _re.sub(r'[^a-z ]', '', t.lower().replace('w', 'v').replace('z', 'j').replace('q', 'k')); return _re.sub(r'([aeiou])\1+', r'\1', t).replace(' ', '')
+    R = [sk(rom(w['t'])) for w in sg]
+    for i in range(1, len(L)):                       # find where the line's first words are actually spoken
+        key = sk(' '.join(L[i].split()[:3]))
+        best, bt = 0.0, None
+        for j, w in enumerate(sg):
+            if not (st[i] - 6 < w['s'] < st[i] + 6 and w['s'] > st[i - 1] + 0.8): continue
+            cand = ''.join(R[j:j + 4])[:len(key) + 2]
+            r = difflib.SequenceMatcher(None, key, cand).ratio() - abs(w['s'] - st[i]) * 0.015
+            if r > best: best, bt = r, w['s']
+        if bt is not None and best > 0.45: st[i] = bt
     for i, l in enumerate(L):
         out.append(dict(n=n, i=i, s=float(st[i] + ch1.OFF[k] - TRIM), e=float(st[i + 1] + ch1.OFF[k] - TRIM), hi=l))
 # ---- chapters 2-8
@@ -33,7 +53,7 @@ for ch, f in zip(range(2, 9), files[1:]):
     for n in C.CHAPTERS[ch]:
         st, d, _ = C.timing(n); L = C.PARTS[n]['lines']; st = st + [d]
         for i, l in enumerate(L):
-            out.append(dict(n=n, i=i, s=off + t + st[i], e=off + t + st[i + 1], hi=l))
+            out.append(dict(n=n, i=i, s=off + t + C.GAP + st[i], e=off + t + C.GAP + st[i + 1], hi=l))   # voice starts GAP after the part (chapter card)
         t = t + C.GAP + d
     off += dur(f'{MP}/final/{f}')
 json.dump(out, open(f'{MP}/final/release/subs_lines.json', 'w'), ensure_ascii=False, indent=0)
