@@ -435,6 +435,8 @@ def build(ch):
         OV.append(lambda f, tt, a=t + 0.2, b=p0 + 3.0, num=num, big=big, sub=sub: chapter(f, tt, a, b, num, big, sub))
         for ln, span, fn in spec['over']:
             a = lt(ln) + 0.15; b = lt(min(L, ln + span)) - 0.1
+            a = max(a, p0 + 3.1)                                   # never on top of the chapter card
+            if b - a < 1.2: continue
             OV.append(lambda f, tt, a=a, b=b, fn=fn: fn(f, tt, a, b))
         if v is not None: VO.append((p0, v))
         for ln, kind in spec['sfx']: SFX.append((lt(ln) + 0.1, kind))
