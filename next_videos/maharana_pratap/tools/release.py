@@ -65,7 +65,14 @@ SH = [(1, 0.0, 53.9, None, None, 'Ek Raja jo 25 saal tak Mughalon ke saamne nahi
       (14, 34.5, 87.4, 65.7, 68.0, 'Jhala Maan ne raja ka chhatra uthaya... aur jaan de di'),
       (15, 0.2, 56.9, 29.4, 32.4, 'Chetak ki aakhri chhalaang'),
       (19, 0.2, 48.1, 30.3, 35.5, 'Ghaas ki roti: Maharana Pratap ka sabse mushkil pal'),
-      (26, 0.5, 47.6, 41.7, 47.5, 'Jab Akbar ki aankhein bhi bhar aayi')]
+      (26, 0.5, 47.6, 41.7, 47.5, 'Jab Akbar ki aankhein bhi bhar aayi'),
+      (6, 11.1, 59.5, 42.8, 47.9, 'Do bhaiyon ki talwarein... aur ek purohit ki qurbani'),
+      (8, 0.1, 52.7, 41.8, 46.4, 'Chittor ka Saka: jab Jaimal kandhon par baithkar lade'),
+      (9, 10.3, 65.1, 58.9, 62.3, 'Jab sardaron ne Jagmal ko takht se utaar diya'),
+      (17, 0.0, 52.3, 17.6, 22.2, 'Maharana Pratap ki pratigya: patton par khaana, ghaas par sona'),
+      (21, 11.5, 66.3, 50.9, 53.4, 'Bhamashah: jisne apna sab kuch Mewar par luta diya'),
+      (22, 22.9, 72.2, 45.7, 51.0, 'Dewair: ek vaar, aur ghoda-savaar dono do hisson mein'),
+      (25, 28.0, 80.7, 51.1, 56.9, 'Maharana Pratap ki aakhri chinta')]
 def film_t(n, x):
     f, s, g = P[n]
     if n <= 3:
