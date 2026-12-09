@@ -84,6 +84,7 @@ for n, a, b, ha, hb, t in SH:
     segs = ([[round(film_t(n, ha) - 0.1, 2), round(hb - ha + 0.2, 2)]] if ha is not None else []) + [[round(film_t(n, a) - 0.15, 2), round(b - a + 0.15, 2)]]
     spec.append(dict(src='Maharana_Pratap_FULL.mp4', segs=segs, title=t, part=n))
 json.dump(spec, open(f'{REL}/shorts.json', 'w'), indent=1, ensure_ascii=False)
+NM = f'{MP}/final/film_nomusic.wav'                     # Shorts: voice + sfx only, music is added in the app
 for i, s in enumerate(spec, 1):
-    if not os.path.exists(f'{REL}/Short_{i:02d}.mp4'): shorts.make(i, f"{MP}/final/{s['src']}", s['segs'], s['title'])
+    if not os.path.exists(f'{REL}/Short_{i:02d}.mp4'): shorts.make(i, f"{MP}/final/{s['src']}", s['segs'], s['title'], aud=NM if os.path.exists(NM) else None)
 print('RELEASE DONE', ts(TOTAL), flush=True)

@@ -524,6 +524,7 @@ def audio(path):
         fd = int(3.0 * SR); x[:fd] *= np.sin(np.linspace(0, np.pi / 2, fd)); x[-fd:] *= np.cos(np.linspace(0, np.pi / 2, fd))   # long equal-power crossfade
         i = int(a * SR); m[i:i + L] += x[:n - i] * g
     m *= duck
+    if os.environ.get('NOMUSIC'): m[:] = 0                    # voice + sfx only (Shorts: music added in the app)
     s = np.zeros(n, np.float32); r = np.random.default_rng(3)
     def add(at, sig, g=1.0):
         i = int(at * SR); k = min(len(sig), n - i); s[i:i + k] += sig[:k] * g

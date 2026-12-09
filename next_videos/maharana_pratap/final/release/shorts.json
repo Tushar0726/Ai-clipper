@@ -1,58 +1,223 @@
 [
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 0.0,
-  "dur": 58,
+  "segs": [
+   [
+    0.25,
+    54.05
+   ]
+  ],
   "title": "Ek Raja jo 25 saal tak Mughalon ke saamne nahi jhuka",
   "part": 1
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 144.1,
-  "dur": 58,
+  "segs": [
+   [
+    187.9,
+    4.9
+   ],
+   [
+    146.55,
+    54.25
+   ]
+  ],
   "title": "Panna Dai: ek maa ne apne bete ki qurbani di",
   "part": 3
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 756.88,
-  "dur": 57,
+  "segs": [
+   [
+    823.89,
+    5.2
+   ],
+   [
+    761.74,
+    52.35
+   ]
+  ],
   "title": "Akbar ne 4 baar doot bheje... jawab ek hi tha",
   "part": 10
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 1015.16,
-  "dur": 57,
+  "segs": [
+   [
+    1051.18,
+    2.0
+   ],
+   [
+    1008.53,
+    53.75
+   ]
+  ],
   "title": "Haldighati: jab Chetak ne Man Singh ke haathi par vaar kiya",
   "part": 13
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 1086.56,
-  "dur": 57,
-  "title": "Jhala Maan ne raja ka mukut pehna... aur jaan de di",
+  "segs": [
+   [
+    1145.68,
+    2.5
+   ],
+   [
+    1114.43,
+    53.05
+   ]
+  ],
+  "title": "Jhala Maan ne raja ka chhatra uthaya... aur jaan de di",
   "part": 14
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 1177.48,
-  "dur": 58,
+  "segs": [
+   [
+    1200.3,
+    3.2
+   ],
+   [
+    1171.05,
+    56.85
+   ]
+  ],
   "title": "Chetak ki aakhri chhalaang",
   "part": 15
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 1453.29,
-  "dur": 56,
+  "segs": [
+   [
+    1477.0,
+    5.4
+   ],
+   [
+    1446.85,
+    48.05
+   ]
+  ],
   "title": "Ghaas ki roti: Maharana Pratap ka sabse mushkil pal",
   "part": 19
  },
  {
   "src": "Maharana_Pratap_FULL.mp4",
-  "start": 2040.29,
-  "dur": 56,
+  "segs": [
+   [
+    2075.41,
+    6.0
+   ],
+   [
+    2034.16,
+    47.25
+   ]
+  ],
   "title": "Jab Akbar ki aankhein bhi bhar aayi",
   "part": 26
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    444.0,
+    5.3
+   ],
+   [
+    412.25,
+    48.55
+   ]
+  ],
+  "title": "Do bhaiyon ki talwarein... aur ek purohit ki qurbani",
+  "part": 6
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    610.12,
+    4.8
+   ],
+   [
+    568.37,
+    52.75
+   ]
+  ],
+  "title": "Chittor ka Saka: jab Jaimal kandhon par baithkar lade",
+  "part": 8
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    714.17,
+    3.6
+   ],
+   [
+    665.52,
+    54.95
+   ]
+  ],
+  "title": "Jab sardaron ne Jagmal ko takht se utaar diya",
+  "part": 9
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    1350.74,
+    4.8
+   ],
+   [
+    1333.09,
+    52.45
+   ]
+  ],
+  "title": "Maharana Pratap ki pratigya: patton par khaana, ghaas par sona",
+  "part": 17
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    1673.4,
+    2.7
+   ],
+   [
+    1633.95,
+    54.95
+   ]
+  ],
+  "title": "Bhamashah: jisne apna sab kuch Mewar par luta diya",
+  "part": 21
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    1744.92,
+    5.5
+   ],
+   [
+    1722.07,
+    49.45
+   ]
+  ],
+  "title": "Dewair: ek vaar, aur ghoda-savaar dono do hisson mein",
+  "part": 22
+ },
+ {
+  "src": "Maharana_Pratap_FULL.mp4",
+  "segs": [
+   [
+    2000.77,
+    6.0
+   ],
+   [
+    1977.62,
+    52.85
+   ]
+  ],
+  "title": "Maharana Pratap ki aakhri chinta",
+  "part": 25
  }
 ]
