@@ -46,7 +46,7 @@ def timing(n):
     path = f'{MP}/audio/part{n:02d}.mp3'
     est = [len(l) / CPS + 0.35 + p for l, p in zip(L, P['pauses'])]
     if not os.path.exists(path):
-        st = np.concatenate([[0], np.cumsum(est)[:-1]]); return list(st), float(sum(est)), None
+        st = np.concatenate([[0], np.cumsum(est)[:-1]]); return [float(x) for x in st], float(sum(est)), None
     v = load(path); segs = whisper(path)
     cut = [(s['s'], s['e']) for s in segs if s['s'] < 15 and HEADING.search(s['t'])]   # spoken heading / char count
     t0 = max([e for _, e in cut], default=0.0) + (0.05 if cut else 0)
@@ -63,7 +63,7 @@ def timing(n):
         if j is not None and abs(starts[j] - st[i]) < 1.6: st[i] = starts[j]
         st[i] = max(st[i], st[i - 1] + 0.4)
     st[0] = 0.0
-    return st, dur, v
+    return [float(x) for x in st], float(dur), v
 
 # ---------------- shot helpers ----------------
 MOVES = {'push': (1.05, 1.25, (.5, .5), (.5, .48)), 'pull': (1.25, 1.05, (.5, .48), (.5, .5)), 'panL': (1.2, 1.22, (.6, .5), (.4, .5)),
@@ -401,14 +401,14 @@ def build(ch):
 def frame_at(i, SC, OV, TOTAL):
     t = i / FPS; k = max(j for j, s in enumerate(SC) if s[0] <= t + 1e-9)
     s0, r0, _, _ = SC[k]; d0 = (SC[k + 1][0] if k + 1 < len(SC) else TOTAL) - s0
-    f = r0(t - s0, d0)
+    f = r0(float(t - s0), float(d0))
     if k + 1 < len(SC):
         s1, r1, tr, td = SC[k + 1]
-        if t > s1 - td / 2: d1 = (SC[k + 2][0] if k + 2 < len(SC) else TOTAL) - s1; f = trans(f, r1(t - s1, d1), (t - (s1 - td / 2)) / td, tr, t)
+        if t > s1 - td / 2: d1 = (SC[k + 2][0] if k + 2 < len(SC) else TOTAL) - s1; f = trans(f, r1(float(t - s1), float(d1)), float((t - (s1 - td / 2)) / td), tr, t)
     if k > 0:
         tr, td = SC[k][2], SC[k][3]
         if t < s0 + td / 2:
-            sp, rp, _, _ = SC[k - 1]; f = trans(rp(t - sp, s0 - sp), f, (t - (s0 - td / 2)) / td, tr, t)
+            sp, rp, _, _ = SC[k - 1]; f = trans(rp(float(t - sp), float(s0 - sp)), f, float((t - (s0 - td / 2)) / td), tr, t)
     if t < 1.0: f = f * ease(t / 1.0)
     f = np.ascontiguousarray(f, dtype=np.float32)
     for o in OV: f = o(f, t)
