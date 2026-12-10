@@ -122,6 +122,7 @@ The existing renderer already has all of these (`ch1.py`, `chapters.py`: `S_para
   - end card in the last 3 s: "Poori kahani YouTube par" + "TY CHRONICLES".
 - **No music** in Shorts (voice + sfx only) — I add trending music in the app.
 - QA every Short: contact sheet of 3+ frames each — no cut words, no cut heads, captions readable, colours correct (watch RGB/BGR), voice at 0 s.
+- **Use the 15 moments, titles, descriptions and tags already written in `next_videos/KARNA_SHORTS_TITLES_DESC.txt`** (same order; adjust only if a moment is missing from the final script).
 - Deliver `SHORTS_TITLES_DESC.txt` (title with emoji + #Shorts, 2-line description, common block "Poori kahani dekhne ke liye channel par full documentary dekho", hashtags, common + per-short tags) and `INSTA_CAPTIONS.txt` (caption, "link bio mein", 8–10 hashtags, bio suggestion).
 
 ## 8. Delivery
