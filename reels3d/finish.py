@@ -1,7 +1,8 @@
-# python3 finish.py <topic> <lang> : captions, big numbers, music, effects -> <topic>/out_<lang>.mp4
+# python3 finish.py <topic> <lang> [voice] : (no narration unless 'voice' is given; also writes a caption-free copy)
+# captions, big numbers, music, effects -> <topic>/out_<lang>.mp4
 import json,sys,subprocess,re,os,wave
 import numpy as np
-T,L=sys.argv[1:3]; TL=json.load(open(f'{T}/timeline.json'))[L]; X=json.load(open(f'{T}/overlay.json')); D=TL[-1]['end']; SR=48000
+T,L=sys.argv[1:3]; VOICE='voice' in sys.argv[3:]; TL=json.load(open(f'{T}/timeline.json'))[L]; X=json.load(open(f'{T}/overlay.json')); D=TL[-1]['end']; SR=48000
 # ---- captions ----
 def ts(t): t=max(0,t); return f'{int(t//3600)}:{int(t//60)%60:02d}:{t%60:05.2f}'
 ev=[]
@@ -47,9 +48,10 @@ open(f'{T}/{L}.ass','w').write(hd+'\n'.join(ev))
 # ---- sound ----
 N=int(D*SR); t=np.arange(N)/SR; rng=np.random.default_rng(3); vo=np.zeros(N)
 def dec(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
-for i,l in enumerate(TL):
+for i,l in enumerate(TL if VOICE else []):
     a=dec(f'{T}/audio/{L}/{i:02d}.mp3')[int(l['trim']*SR):int((l['trim']+l['dur']+.12)*SR)].copy(); f=min(600,len(a)); a[-f:]*=np.linspace(1,0,f); s=int(l['at']*SR); a=a[:N-s]; vo[s:s+len(a)]+=a
-vo*=.19/np.sqrt(np.mean(vo[np.abs(vo)>.01]**2)); vo=np.tanh(vo*1.25)/1.1
+if VOICE: vo*=.19/np.sqrt(np.mean(vo[np.abs(vo)>.01]**2))
+vo=np.tanh(vo*1.25)/1.1
 mu=np.zeros(N); bpm=100; b=60/bpm
 def add(buf,s,x,g=1):
     s=int(s*SR); 
@@ -75,6 +77,8 @@ for a in X.get('booms',[]):
 m=vo+mu+fx; m[-int(.8*SR):]*=np.linspace(1,0,int(.8*SR)); m=np.tanh(m*1.05); m/=max(1,np.abs(m).max()/.95)
 with wave.open(f'{T}/{L}.wav','wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((m*32767).astype('<i2').tobytes())
 z='+'.join(f"gte(t,{l['start']:.3f})*exp(-8*(t-{l['start']:.3f}))" for l in TL)
-vf=f"[0]scale=w='trunc(1080*(1+0.06*({z}))/2)*2':h=-2:eval=frame,crop=1080:1920,unsharp=5:5:0.4,ass={T}/{L}.ass:fontsdir=fonts,scale=out_range=tv,format=yuv420p[v]"
-subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'{T}/frames/{L}/%05d.jpg','-i',f'{T}/{L}.wav','-filter_complex',vf,'-map','[v]','-map','1:a','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-c:v','libx264','-crf','20','-maxrate','12M','-bufsize','24M','-preset','fast','-c:a','aac','-b:a','192k','-t',str(D),'-movflags','+faststart',f'{T}/out_{L}.mp4'],check=True)
-print('done',D,os.path.getsize(f'{T}/out_{L}.mp4')//1000,'KB')
+for name,sub in (('out',f'ass={T}/{L}.ass:fontsdir=fonts,'),('clean','')):
+    vf=f"[0]scale=w='trunc(1080*(1+0.06*({z}))/2)*2':h=-2:eval=frame,crop=1080:1920,unsharp=5:5:0.4,{sub}scale=out_range=tv,format=yuv420p[v]"
+    out=f'{T}/{name}_{L}.mp4'
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'{T}/frames/{L}/%05d.jpg','-i',f'{T}/{L}.wav','-filter_complex',vf,'-map','[v]','-map','1:a','-af',f'loudnorm=I={-14 if VOICE else -20}:TP=-1.5','-ar','48000','-c:v','libx264','-crf','20','-maxrate','5M','-bufsize','10M','-preset','fast','-c:a','aac','-b:a','192k','-t',str(D),'-movflags','+faststart',out],check=True)
+    print(name,D,os.path.getsize(out)//1000,'KB')
