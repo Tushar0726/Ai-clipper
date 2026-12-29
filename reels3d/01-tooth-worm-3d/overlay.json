@@ -1,0 +1,49 @@
+{
+ "disclaimer": "Sirf jaankari ke liye. Dard ho to dentist ko dikhao.",
+ "scenes": {
+  "hook": [
+   "Dekha? Daant se keeda nikalta hua! Lekin ruko bhai, ye keeda hai hi nahi!",
+   "KEEDA?:3 | *NAHI:8 *BHAI!:8"
+  ],
+  "shock": [
+   "Tumhare daant mein abhi, is waqt, surang ban rahi hai, aur tumhe pata bhi nahi hai!",
+   "*ABHI:3 *SURANG:6 | BAN:7 RAHI:8 HAI:9"
+  ],
+  "city": [
+   "Delhi ho ya Mumbai, Lucknow ho ya Patna, har sheher mein yehi haal hai!",
+   "HAR:8 *SHEHER:9 MEIN:10 | YEHI:11 *HAAL:12"
+  ],
+  "paper": [
+   "Ye paper dekho, research kehti hai, har 10 mein se 9 logon ko cavity hoti hai!",
+   "10:7 MEIN:8 SE:9 | *9:10 *LOG:11"
+  ],
+  "villain": [
+   "Villain keeda nahi, iska naam hai Streptococcus mutans. Ye bacteria hai!",
+   "ASLI:0 VILLAIN:0 | *BACTERIA:9"
+  ],
+  "sugar": [
+   "Tumne chai pi, biscuit khaya, sirf 3 minute mein inhone acid bana diya!",
+   "SIRF:5 | #3:6 *MINUTE:7"
+  ],
+  "attack": [
+   "Aur ye acid 30 minute tak daant ko ghulata raha. Tumhe pata bhi nahi chala!",
+   "#30:3 *MINUTE:4 | TAK:5 ATTACK:6"
+  ],
+  "pain": [
+   "Surang nerve tak pahunchi, phir raat ko dard ne jagaya. Hota hai na aisa?",
+   "RAAT:5 KO:6 | *DARD:7 KYUN?:9"
+  ],
+  "clove": [
+   "Laung ka tel? Paper par saaf likha hai, sirf nerve sunn hoti hai, ilaaj nahi hota!",
+   "LAUNG:0 TEL:2 =:2 | *ILAJ:13 *NAHI:14"
+  ],
+  "truth": [
+   "Enamel dobara nahi banta, bhai. Surang ban gayi to bharwana hi hoga.",
+   "ENAMEL:0 DOBARA:1 | *NAHI:2 *BANTA:3"
+  ],
+  "cta": [
+   "Meetha khao to kulla, raat ko brush, saal mein ek baar dentist. Follow kar lo, roz aise hi sach bataunga!",
+   "*FOLLOW:t7.2 *KARO:t7.4 | @avyukt.clips:t7.7"
+  ]
+ }
+}
