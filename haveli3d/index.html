@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8">
+<title>Haveli bagh 3D</title>
+<meta name="claude:search" content="An interactive 3D scene of a Rajasthani haveli courtyard garden with a stone fountain, pergola, flowering trees and domed chhatris in morning light. Drag to look around, play a cinematic camera tour, or compare the 3D view with the original photo. Three.js walkthrough, photo to 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d9cdb8;color:#fff8ea;color-scheme:dark;font:16px/1.4 Mukta,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#photo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .35s}
+#photo.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#7c4a35;transition:opacity .8s;padding:16px}
+#load h1{font:400 clamp(36px,8vw,52px)/1.05 "Rozha One",serif;margin:0 0 8px}#load p{margin:0}
+#load.off{opacity:0;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+button{font:600 16px Mukta,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:#4a281ce0;color:#fff8ea;cursor:pointer}
+button[aria-pressed=true]{background:#fff3da;color:#4a281c}button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+body.clean nav{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<img id="photo" src="photo.jpg" alt="Asli photo: haveli ka bagh aur fountain">
+<div id="load" role="status"><h1>Haveli ka bagh</h1><p id="msg">3D scene ban raha hai…</p></div>
+<nav><button id="tour" aria-pressed="false">Cinematic tour</button><button id="home">Photo wala angle</button><button id="cmp" aria-pressed="false">Asli photo</button></nav>
+<script type="module" src="scene.js"></script>
+</body></html>
