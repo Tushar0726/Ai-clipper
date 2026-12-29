@@ -10,3 +10,6 @@ r?.log
 *.ass
 prev.png
 s?.log
+asset/
+photos/
+voice_script*.txt

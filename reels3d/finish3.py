@@ -94,7 +94,8 @@ m=np.tanh((mu*.62+fx)*1.05); m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR)); m/=ma
 with wave.open(f'{T}/mix.wav' if L=='hi' else f'{T}/mix_{L}.wav','wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((m*32767).astype('<i2').tobytes())
 W=f'{T}/mix.wav' if L=='hi' else f'{T}/mix_{L}.wav'
 if 'check' in sys.argv: print('\n'.join(script)); sys.exit()
+FPS=round(len([f for f in os.listdir(f'{T}/frames') if f.endswith('.jpg')])/D); MB="tmix=frames=2:weights='1 2'," if FPS>=50 else ''; print('fps',FPS)
 def enc(name,sub):
     out=f'{T}/{name}.mp4'
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','60','-i',f'{T}/frames/%05d.jpg','-i',W,'-filter_complex',f"[0]tmix=frames=2:weights='1 2',{sub}scale=out_range=tv,format=yuv420p[v]",'-map','[v]','-map','1:a','-af','loudnorm=I=-20:TP=-1.5','-ar','48000','-c:v','libx264','-crf','20','-maxrate','5200k','-bufsize','10M','-preset','fast','-c:a','aac','-b:a','160k','-t',str(D),'-movflags','+faststart',out],check=True); print(out,os.path.getsize(out)//1000,'KB')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{T}/frames/%05d.jpg','-i',W,'-filter_complex',f"[0]{MB}{sub}scale=out_range=tv,format=yuv420p[v]",'-map','[v]','-map','1:a','-af','loudnorm=I=-20:TP=-1.5','-ar','48000','-c:v','libx264','-crf','20','-maxrate','5200k','-bufsize','10M','-preset','fast','-c:a','aac','-b:a','160k','-t',str(D),'-movflags','+faststart',out],check=True); print(out,os.path.getsize(out)//1000,'KB')
 enc(sys.argv[2] if len(sys.argv)>2 else 'final',f'ass={T}/{L}.ass:fontsdir=fonts,')
