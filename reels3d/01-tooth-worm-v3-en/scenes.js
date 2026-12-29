@@ -1,5 +1,6 @@
 // Photo reel: each photo is split into depth-displaced layers + cut-out pieces, with real 3D particles and motion graphics on top.
 import * as THREE from 'three';
+{ const P = CanvasRenderingContext2D.prototype, arc = P.arc; P.arc = function (x, y, r, ...q) { return arc.call(this, x, y, Math.max(0, r), ...q); }; } // rounding can leave a radius of -1e-15
 const W = innerWidth, H = innerHeight, AR = 1152 / 2048, D = 1.6, ZR = .34, { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, A = '/01-tooth-worm-v3/asset/';
 const cl = (x, a = 0, b = 1) => min(b, max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, back = x => { x = cl(x) - 1; return 1 + 2.7 * x ** 3 + 1.7 * x * x; }, V = (x, y, z) => new THREE.Vector3(x, y, z);
 let sd = 7; const rnd = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, R = (a, b) => a + (b - a) * rnd();
