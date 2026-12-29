@@ -1,0 +1,11 @@
+node_modules
+frames/
+sheet/
+*.mp4
+*.wav
+*.tgz
+__pycache__/
+r?.log
+*.png
+*.ass
+prev.png

@@ -1,0 +1,11 @@
+{"handle":{"hi":"@avyukt.clips","en":"@avyuktclips.en"},"disclaimer":{"hi":"Sirf jaankari ke liye. Daant dard ho to dentist ko dikhayein.","en":"For education only. See a dentist if you have symptoms."},
+"booms":[["hook",0.6],["pain",0.13],["clove",0.66],["end",0.47]],
+"hook":[{"hi":"KEEDA?","en":"WORM?","s":"Bad","w":0,"d":1.9}],
+"twist":[{"t":"S. MUTANS","s":"Lab","w":{"hi":6,"en":7},"d":3.2}],
+"food":[{"t":"= SUGAR","s":"Big","w":{"hi":10,"en":10},"d":2}],
+"acid":[{"t":"3 MIN","w":{"hi":6,"en":10},"d":2.4}],
+"erode":[{"t":"30 MIN","w":{"hi":3,"en":2},"d":3}],
+"clove":[{"hi":"NAS SUNN","en":"NERVE NUMB","s":"Lab","w":{"hi":6,"en":4},"d":1.7}],
+"kids":[{"hi":"2 MEIN SE 1","en":"1 IN 2","w":{"hi":4,"en":3},"d":2.6,"s":"Bad"}],
+"heal":[{"t":"FLUORIDE","s":"Lab","w":{"hi":3,"en":7},"d":2.2},{"hi":"KABHI NAHI","en":"NEVER","s":"Bad","w":{"hi":13,"en":12},"d":1.8}],
+"end":[{"t":"ACID","w":{"hi":11,"en":12},"d":3}]}

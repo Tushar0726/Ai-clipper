@@ -1,0 +1,2 @@
+# prev.sh <topic> <lang> t1 t2.. : captions over test stills (writes prev.png)
+T=$1;L=$2;shift 2;i=0;A="";for a in "$@";do t=${a%%:*};f=${a##*:};ffmpeg -y -loglevel error -loop 1 -framerate 24 -t 0.1 -i $T/sheet/$f.jpg -vf "scale=1080:1920,setpts=PTS+$t/TB,ass=$T/$L.ass:fontsdir=fonts,scale=400:-1" -frames:v 1 /tmp/pv$i.png;A="$A -i /tmp/pv$i.png";i=$((i+1));done;ffmpeg -y -loglevel error $A -filter_complex hstack=$i $T/prev.png
