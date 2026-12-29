@@ -1,7 +1,7 @@
 # python3 finish3.py <topic> [check] : captions + music + effects over frames/ (60 fps) for the 82 s script. No narration.
 import json,sys,subprocess,os,wave
 import numpy as np
-T=sys.argv[1]; L='hi'; VO=sys.argv[3] if len(sys.argv)>3 else None; O=json.load(open(f'{T}/overlay.json')); SR=48000; SC=[];a=0
+T=sys.argv[1]; L='hi'; VO=sys.argv[3] if len(sys.argv)>3 else None; O=json.load(open(f'{T}/overlay.json')); L=O.get('lang','hi'); SR=48000; SC=[];a=0
 for k,d in json.load(open(f'{T}/timeline.json'))['all']: SC.append((k,a,d));a+=d
 D=a; at={k:(s,d) for k,s,d in SC}
 ts=lambda t:f'{int(t//3600)}:{int(t//60)%60:02d}:{max(0,t)%60:05.2f}'

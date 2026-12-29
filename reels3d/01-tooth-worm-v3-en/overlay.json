@@ -1,0 +1,63 @@
+{
+ "lang": "en",
+ "disclaimer": "For information only. If it hurts, see a dentist.",
+ "scenes": {
+  "hook": [
+   "See that? A worm coming out of the tooth! Wait brother, this is not a worm at all.",
+   ""
+  ],
+  "shock": [
+   "A tunnel is forming inside your tooth right now. And you do not even know it.",
+   ""
+  ],
+  "city": [
+   "Delhi or Mumbai, Lucknow or Patna, Jaipur or anywhere, every city has the same story.",
+   ""
+  ],
+  "paper": [
+   "Look at this paper, research says 9 out of 10 people have cavities.",
+   ""
+  ],
+  "villain": [
+   "The villain is not a worm, its name is Streptococcus mutans. It is bacteria.",
+   ""
+  ],
+  "sugar": [
+   "You drank tea, you ate a biscuit, in just 3 minutes they made acid.",
+   ""
+  ],
+  "attack": [
+   "And that acid kept dissolving your tooth for 30 minutes. You did not even notice.",
+   ""
+  ],
+  "pain": [
+   "The tunnel reached the nerve, then pain woke you at 2 am. Has that happened to you?",
+   ""
+  ],
+  "clove": [
+   "Clove oil numbs the nerve. Yes. Cure? No. It only numbs. It does not cure.",
+   ""
+  ],
+  "truth": [
+   "Enamel never grows back, brother. Once the tunnel forms, filling is the only cure.",
+   ""
+  ],
+  "cta": [
+   "Rinse after sweets, brush at night, dentist once a year. Follow me. I will tell you such truths every day.",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "WORM?:1.26 | *NOT:4.68 *A:4.94 *WORM!:5.06",
+  "shock": "A:6.22 *TUNNEL:6.3 | IS:6.66 FORMING:6.9 *NOW:8.08",
+  "city": "EVERY:15.02 *CITY:15.34 | SAME:15.96 *STORY:16.28",
+  "paper": "*9:18.74 OUT:19.42 OF:19.64 | 10:19.78 *PEOPLE:20.08",
+  "villain": "REAL:21.55 VILLAIN:21.68 | *BACTERIA:25.6",
+  "sugar": "JUST:28.72 | #3:28.9 *MINUTES:29.24",
+  "attack": "#30:32.99 *MINUTES:33.43 | OF:33.6 ACID:33.75 ATTACK:33.9",
+  "pain": "*PAIN:37.33 | AT:38.09 *2:38.23 *AM:38.41",
+  "clove": "CLOVE:40.25 OIL:40.63 | *NOT:43.09 A:43.25 *CURE:43.4",
+  "truth": "ENAMEL:46.07 *NEVER:46.43 | GROWS:46.83 *BACK:47.11",
+  "cta": "*FOLLOW:54.63 *ME:54.83 | @avyuktclips.en:55.35"
+ }
+}
