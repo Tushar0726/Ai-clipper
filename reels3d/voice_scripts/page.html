@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><title>Hindi voice script</title>
+<meta name="claude:search" content="A Hindi (Roman script) voice-over script for ten short health videos. Pick a day to see each spoken line with its emotion, how to say it and its time in the video, then copy the whole day's script. A red and white recording sheet, like a teleprompter or dubbing script.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b0c);--ink:light-dark(#1d0f10,#fbeeee);--soft:light-dark(#6d5455,#cfb0b0);--line:light-dark(#ecd9d9,#43272a);--red:#b3121d;--rt:light-dark(#b3121d,#ff8b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:26px max(16px,calc(50vw - 380px)) 22px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:36px}header p{margin:8px 0 18px;max-width:60ch}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+button{font:600 16px/1.2 Mukta,system-ui,sans-serif;min-height:46px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;padding:6px 10px}
+nav button[aria-pressed=true]{background:#fff;color:var(--red)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+main{padding:24px max(16px,calc(50vw - 380px)) 60px}
+h2{font-size:30px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.act button{background:var(--red);border-color:var(--red);flex:1 1 210px}
+.act button+button{background:transparent;color:var(--rt);border-color:var(--rt)}
+#msg{min-height:26px;margin:0;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-top:1px solid var(--line)}
+time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px;padding-top:2px}
+b{color:var(--rt);font-weight:700}small{font-size:15px;color:var(--soft)}
+li p{margin:2px 0 0;font-size:21px;line-height:1.4;font-weight:600}
+</style></head><body>
+<header><h1>Hindi voice script</h1><p>Din chuno, poori script copy karo, voice banao. Har din ki alag audio file bhejna.</p><nav id="nav" aria-label="Din chuno"></nav></header>
+<main><h2 id="name"></h2>
+<div class="act"><button id="copy">Emotion ke saath copy karo</button><button id="plain">Sirf dialogue copy karo</button></div>
+<p id="msg" role="status"></p><ol id="list"></ol></main>
+<script>{
+const DAYS=/*DAYS*/[];
+const HOW={shocked:'chaunk ke, thoda zor se',urgent:'tez aur zor dekar',pained:'dard mein, dheere',curious:'sawaal ki tarah',serious:'gambhir, aaram se',scared:'dabi awaaz, darr ke saath',confident:'pakke yakeen se',dramatic:'ruk-ruk ke, suspense',laughs:'halki hansi ke saath',firm:'seedha aur sakht',whispers:'phusphusa ke',hopeful:'narm, muskurate hue',excited:'josh mein'};
+const $=i=>document.getElementById(i);let cur=DAYS[0];
+$('nav').innerHTML=DAYS.map(d=>`<button data-d="${d[0]}">Day ${d[0]}</button>`).join('');
+const show=n=>{cur=DAYS.find(d=>d[0]===n)||DAYS[0];$('name').textContent=`Day ${cur[0]}: ${cur[1]}`;$('msg').textContent='';
+$('list').innerHTML=cur[2].map(([t,e,s])=>`<li><time>${t}</time><div><b>${e}</b> <small>${HOW[e]}</small><p>${s}</p></div></li>`).join('');
+for(const b of $('nav').children)b.setAttribute('aria-pressed',+b.dataset.d===cur[0])};
+const fromHash=()=>show(+(location.hash.match(/^#day-(\d+)$/)||[])[1]||1);
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#day-'+b.dataset.d);show(+b.dataset.d)}});
+addEventListener('hashchange',fromHash);
+const copy=async tags=>{const t=cur[2].map(([,e,s])=>(tags?`[${e}] `:'')+s).join('\n\n');try{await navigator.clipboard.writeText(t);$('msg').textContent=`Day ${cur[0]} copy ho gaya.`}catch{const r=document.createRange();r.selectNodeContents($('list'));getSelection().removeAllRanges();getSelection().addRange(r);$('msg').textContent='Copy nahi hua. Text select kar diya hai, wahan se copy karo.'}};
+$('copy').addEventListener('click',()=>copy(true));$('plain').addEventListener('click',()=>copy(false));
+fromHash();
+}</script></body></html>
