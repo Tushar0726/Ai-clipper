@@ -1,0 +1,624 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Dard ya soojan ho to dentist ko dikhao.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "push": [
+   "",
+   ""
+  ],
+  "gum": [
+   "",
+   ""
+  ],
+  "lock": [
+   "",
+   ""
+  ],
+  "days": [
+   "",
+   ""
+  ],
+  "trap": [
+   "",
+   ""
+  ],
+  "infect": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "city": [
+   "",
+   ""
+  ],
+  "small": [
+   "",
+   ""
+  ],
+  "xray": [
+   "",
+   ""
+  ],
+  "signs": [
+   "",
+   ""
+  ],
+  "salt": [
+   "",
+   ""
+  ],
+  "anti": [
+   "",
+   ""
+  ],
+  "notall": [
+   "",
+   ""
+  ],
+  "watch": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "decide": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "AKAL:0.5 DAADH:0.8 | *TEDHI!:2.6",
+  "push": "*DHAKKA:6.2 | DE:6.6 RAHI:6.75 HAI!:6.9",
+  "gum": "*MASOODA:8.7 | SOOJ:9.2 JATA:9.45 HAI:9.65",
+  "lock": "MUH:11.5 | *KHULTA:11.8 *NAHI!:12.2",
+  "days": "DO:14.6 DIN:14.8 MEIN:15.0 | *THEEK?:15.6",
+  "trap": "AADHA:17.6 *BAHAR:17.9 | AADHA:18.5 *ANDAR:18.8",
+  "infect": "KHANA:21.0 PHASA:21.4 | =:23.0 *INFECTION:23.4",
+  "paper": "*RESEARCH:25.6 | KYA:26.6 KEHTI:26.8 HAI?:27.0",
+  "city": "HAR:32.3 JAGAH:32.6 | *YEHI:33.2 *HAAL:33.5",
+  "small": "JABDA:35.6 *CHHOTA:35.9 | DAANT:36.8 #32:37.2",
+  "xray": "*X-RAY:42.3 | SAB:43.0 BATATA:43.2 HAI:43.5",
+  "signs": "YE:45.4 *SIGNS:45.6 | IGNORE:46.3 MAT:46.6 KARNA:46.8",
+  "salt": "SIRF:48.8 NAMAK:49.0 PAANI?:49.3 | *KAAFI:50.3 *NAHI:50.6",
+  "anti": "BINA:52.4 DOCTOR:52.7 | *ANTIBIOTIC:53.3 *NAHI!:54.0",
+  "notall": "HAR:55.8 DAADH:56.1 NIKALNA:56.5 | *ZAROORI:57.2 *NAHI:57.6",
+  "watch": "KUCH:59.4 SIRF:59.7 | *WATCH:60.2 KARTE:60.6 HAIN:60.8",
+  "check": "*CHECKLIST:62.9 | SAVE:63.4 KAR:63.6 LO:63.8",
+  "decide": "PEHLE:69.8 *X-RAY:70.1 | PHIR:71.0 *DECISION:71.3",
+  "end": "*FOLLOW:77.0 *KARO:77.3 | @avyukt.clips:77.7"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.33,
+    "boom"
+   ],
+   [
+    0.35,
+    "crack"
+   ],
+   [
+    2.35,
+    "whoosh"
+   ],
+   [
+    2.5,
+    "boom",
+    1.1
+   ],
+   [
+    2.8,
+    "pop"
+   ],
+   [
+    3.2,
+    "heart"
+   ]
+  ],
+  "push": [
+   [
+    0.55,
+    "crack"
+   ],
+   [
+    0.57,
+    "boom",
+    0.8
+   ],
+   [
+    1.7,
+    "crack"
+   ],
+   [
+    1.72,
+    "boom",
+    0.8
+   ],
+   [
+    2.85,
+    "crack"
+   ]
+  ],
+  "gum": [
+   [
+    0.3,
+    "boom",
+    0.7
+   ],
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    1.0,
+    "heart"
+   ]
+  ],
+  "lock": [
+   [
+    0.7,
+    "crack"
+   ],
+   [
+    0.72,
+    "boom",
+    0.5
+   ],
+   [
+    1.1,
+    "pop"
+   ],
+   [
+    1.55,
+    "crack"
+   ],
+   [
+    2.4,
+    "crack"
+   ]
+  ],
+  "days": [
+   [
+    0,
+    "pop"
+   ],
+   [
+    0.55,
+    "paper"
+   ],
+   [
+    1.25,
+    "paper"
+   ],
+   [
+    1.42,
+    "boom"
+   ],
+   [
+    1.7,
+    "tick"
+   ],
+   [
+    1.8,
+    "ding",
+    0.7
+   ]
+  ],
+  "trap": [
+   [
+    0.45,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    1.2,
+    "fizz",
+    0.8
+   ],
+   [
+    2.2,
+    "whoosh"
+   ]
+  ],
+  "infect": [
+   [
+    0.9,
+    "pop",
+    0.7
+   ],
+   [
+    1.2,
+    "pop",
+    0.7
+   ],
+   [
+    1.4,
+    "ticks"
+   ],
+   [
+    2.0,
+    "fizz"
+   ],
+   [
+    2.35,
+    "ticks"
+   ],
+   [
+    2.9,
+    "boom",
+    1.2
+   ],
+   [
+    2.95,
+    "alarm"
+   ]
+  ],
+  "paper": [
+   [
+    0.1,
+    "paper"
+   ],
+   [
+    0.35,
+    "paper"
+   ],
+   [
+    0.7,
+    "whoosh"
+   ],
+   [
+    1.45,
+    "boom"
+   ],
+   [
+    1.5,
+    "ticks"
+   ],
+   [
+    1.8,
+    "pop"
+   ],
+   [
+    1.95,
+    "pop"
+   ]
+  ],
+  "city": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    0.37,
+    "boom",
+    0.5
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.22,
+    "boom",
+    0.5
+   ],
+   [
+    2.05,
+    "pop"
+   ],
+   [
+    2.07,
+    "boom",
+    0.5
+   ],
+   [
+    2.8,
+    "pop"
+   ],
+   [
+    2.82,
+    "boom",
+    0.5
+   ],
+   [
+    3.6,
+    "whoosh"
+   ],
+   [
+    4.0,
+    "ding"
+   ]
+  ],
+  "small": [
+   [
+    0.7,
+    "crack"
+   ],
+   [
+    0.95,
+    "crack"
+   ],
+   [
+    1.6,
+    "ticks"
+   ],
+   [
+    2.6,
+    "boom"
+   ],
+   [
+    3.5,
+    "whoosh"
+   ],
+   [
+    3.8,
+    "pop"
+   ],
+   [
+    4.08,
+    "pop"
+   ],
+   [
+    4.36,
+    "pop"
+   ],
+   [
+    4.64,
+    "pop"
+   ],
+   [
+    5.0,
+    "crack"
+   ],
+   [
+    5.15,
+    "horn"
+   ],
+   [
+    5.55,
+    "horn"
+   ]
+  ],
+  "xray": [
+   [
+    0.1,
+    "scan"
+   ],
+   [
+    1.2,
+    "boom",
+    0.8
+   ],
+   [
+    1.4,
+    "pop"
+   ],
+   [
+    1.9,
+    "ding"
+   ]
+  ],
+  "signs": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    0.4,
+    "alarm"
+   ],
+   [
+    1.15,
+    "pop"
+   ],
+   [
+    1.95,
+    "pop"
+   ],
+   [
+    1.97,
+    "boom",
+    0.7
+   ],
+   [
+    2.1,
+    "alarm",
+    0.7
+   ]
+  ],
+  "salt": [
+   [
+    0.1,
+    "ding"
+   ],
+   [
+    0.6,
+    "fizz",
+    0.7
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.75,
+    "slash"
+   ],
+   [
+    1.9,
+    "boom",
+    0.6
+   ]
+  ],
+  "anti": [
+   [
+    0.15,
+    "paper"
+   ],
+   [
+    0.2,
+    "whoosh"
+   ],
+   [
+    1.6,
+    "boom",
+    1.2
+   ],
+   [
+    1.75,
+    "slash"
+   ],
+   [
+    1.8,
+    "alarm"
+   ]
+  ],
+  "notall": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.4,
+    "ding",
+    0.7
+   ],
+   [
+    1.75,
+    "boom"
+   ],
+   [
+    1.8,
+    "chord"
+   ]
+  ],
+  "watch": [
+   [
+    0.15,
+    "pop"
+   ],
+   [
+    0.5,
+    "ding"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    1.5,
+    "ding"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "paper"
+   ],
+   [
+    0.5,
+    "whoosh"
+   ],
+   [
+    1.3,
+    "ding"
+   ],
+   [
+    3.6,
+    "ding"
+   ],
+   [
+    4.4,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.5,
+    "boom"
+   ]
+  ],
+  "decide": [
+   [
+    0.1,
+    "scan"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.05,
+    "ding"
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    1.65,
+    "chord",
+    0.7
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.6,
+    "pop"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    0.9,
+    "ding"
+   ],
+   [
+    3.7,
+    "pop"
+   ],
+   [
+    3.72,
+    "boom",
+    0.6
+   ],
+   [
+    5.1,
+    "tick",
+    4
+   ],
+   [
+    5.15,
+    "chord",
+    1.3
+   ],
+   [
+    5.2,
+    "coin"
+   ]
+  ]
+ }
+}

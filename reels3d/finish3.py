@@ -59,7 +59,8 @@ plop=lambda f=420:np.sin(2*np.pi*(f*z_(.14)+1300*z_(.14)**2))*np.exp(-24*z_(.14)
 for k,s,d in SC[1:]: add(fx,s-.27,wh(),.26)
 for h in hits: add(fx,h,boom(),.38); add(fx,h,plop(),.12)
 J=json.load(open(f'{T}/timeline.json')); OA={}; a=0
-for k,d in J['old']: OA[k]=a; a+=d
+for k,d in J['old']:
+    OA[k]=a; a+=d; J['warp'].setdefault(k,[[0,0],[at[k][1],d]])
 A=lambda k:OA[k]
 _x=[OA[k]+u for k in OA for q,u in J['warp'][k]]; _y=[at[k][0]+q for k in OA for q,u in J['warp'][k]]
 for q in range(1,len(_x)): _x[q]=max(_x[q],_x[q-1]+1e-4)
@@ -78,25 +79,34 @@ slash=lambda s:(cue(fx,s,noise(.2,11.6,.8)*np.sin(np.pi*np.linspace(0,1,int(.2*S
 tick=lambda s,g=.04,f=1700:cue(fx,s,ping(f)[:int(.06*SR)],g)
 def chord(s,F,g=.07,st=.09):
     for i,f in enumerate(F): cue(fx,s+i*st,ping(f),g)
-s=A('hook'); cue(fx,s,wh(.6),.25); cue(fx,s+.55,plop(260),.5); cue(fx,s+.57,boom(),.7); slash(s+2.35); slash(s+2.47); fizz(s+3,2,.16)
-s=A('shock'); [crack(s+.3+i*.2+rng.uniform(0,.08)) for i in range(16)]; cue(fx,s+1.0,ping(880),.1); cue(fx,s+3.55,boom(),.75); heart(s+3.9,s+5,.6,.35)
-s=A('city')
-for i,c in enumerate((.35,1.15,2.15,2.95,3.85)): cue(fx,s+c-.12,wh(.22),.16); cue(fx,s+c,plop(330+40*i),.3); cue(fx,s+c+.02,ping(620+90*i),.13)
-cue(fx,s+4.7,boom(),.6)
-s=A('paper'); cue(fx,s+.2,noise(.5,12.4,.8)*np.sin(np.pi*np.linspace(0,1,int(.5*SR))),.16); cue(fx,s+1.25,noise(1.1,12.9,.5)*np.sin(np.pi*np.linspace(0,1,int(1.1*SR)))**.5,.12); cue(fx,s+2.72,boom(),.8); chord(s+2.75,(523,784),.12)
-for i in range(9): cue(fx,s+3.25+.11*i,plop(230+18*i),.2)
-s=A('villain'); slash(s+.75); cue(fx,s+2.2,boom(),.6); [tick(s+2.35+i*.077,.05,2400) for i in range(20)]
-s=A('sugar'); cue(fx,s+.6,ping(1480)+.5*ping(2210),.16); cue(fx,s+.6,boom(),.3); cue(fx,s+1.47,plop(150),.4); crack(s+1.5,.25)
-for i in range(60): tick(s+1.9+i*.055+rng.uniform(0,.04),.018,rng.uniform(2600,4600))
-[tick(s+2.8+i*.14,.05,1500 if i%2 else 1900) for i in range(20)]; chord(s+5.6,(1046,1318),.14); fizz(s+3.6,4.3,.15)
-s=A('attack'); fizz(s,7.9,.16); [tick(s+.5+i*.1,.04,1500 if i%2 else 1900) for i in range(60)]; [crack(s+1+i*.42,.2) for i in range(13)]; cue(fx,s+6.4,boom(),.6); cue(fx,s+5.3,ping(300)-.4*ping(250),.14)
-s=A('pain'); heart(s+.1,s+1,.8,.28); cue(fx,s+1.15,boom(),.85); heart(s+1.5,s+8,.898,.42); [tick(s+3.3+i*.5,.05,1200) for i in range(9)]
-s=A('clove'); [cue(fx,s+c,plop(300+60*i),.35) for i,c in enumerate((.95,1.37,1.79))]; chord(s+1.2,(440,554,659),.06,.05); cue(fx,s+2.3,noise(.4,12.2,.8)*np.sin(np.pi*np.linspace(0,1,int(.4*SR))),.24); slash(s+4.0); slash(s+4.22)
-s=A('truth'); [crack(s+.35+i*.15,.25) for i in range(10)]; cue(fx,s+2.13,boom(),1.0); cue(fx,s+2.13,noise(.2,9.5,1.2)*np.exp(-z_(.2)*30),.5); chord(s+5.25,(660,880),.1)
-s=A('cta')
-for c in (.85,2.6,4.4): chord(s+c,(784,1046),.13,.07)
-for i in range(22): cue(fx,s+.1+i*.31,noise(.26,12.7,.6)*np.sin(np.pi*np.linspace(0,1,int(.26*SR))),.05)
-cue(fx,s+7.15,plop(300),.4); cue(fx,s+7.17,boom(),.4); tick(s+8.55,.3,900); chord(s+8.6,(523,659,784,1046),.12,.08)
+if 'sfx' in O:  # day reels: overlay.json lists [scene second, kind, gain] per scene
+    sw=lambda d,lo,wd:noise(d,lo,wd)*np.sin(np.pi*np.linspace(0,1,int(d*SR)))
+    K={'boom':lambda s,g:cue(fx,s,boom(),.7*g),'pop':lambda s,g:(cue(fx,s,plop(330),.34*g),cue(fx,s+.02,ping(720),.10*g)),'whoosh':lambda s,g:cue(fx,s-.12,wh(.45),.24*g),'crack':lambda s,g:crack(s,.25*g),'slash':lambda s,g:slash(s),
+       'tick':lambda s,g:tick(s,.05*g,1700),'ticks':lambda s,g:[tick(s+i*.08,.05*g,1500 if i%2 else 1900) for i in range(12)],'chord':lambda s,g:chord(s,(523,659,784),.10*g),'ding':lambda s,g:cue(fx,s,ping(1046),.13*g),'paper':lambda s,g:cue(fx,s,sw(.4,12.4,.8),.17*g),
+       'fizz':lambda s,g:fizz(s,2,.15*g),'alarm':lambda s,g:[cue(fx,s+i*.7,ping(300)-.4*ping(250),.13*g) for i in range(2)],'heart':lambda s,g:heart(s,s+1.9,.9,.38*g),'scan':lambda s,g:cue(fx,s,np.sin(2*np.pi*(260*z_(1.1)+330*z_(1.1)**2))*np.sin(np.pi*np.linspace(0,1,len(z_(1.1)))),.05*g),
+       'horn':lambda s,g:cue(fx,s,(np.sign(np.sin(2*np.pi*415*z_(.28)))+np.sign(np.sin(2*np.pi*523*z_(.28))))*np.minimum(1,np.minimum(z_(.28)/.02,(.28-z_(.28))/.04)),.035*g),'coin':lambda s,g:[cue(fx,s+i*.07,ping(1500+180*i),.06*g) for i in range(4)]}
+    for k in OA:
+        for c in O['sfx'].get(k,[]): K[c[1]](OA[k]+c[0],c[2] if len(c)>2 else 1)
+else:
+    s=A('hook'); cue(fx,s,wh(.6),.25); cue(fx,s+.55,plop(260),.5); cue(fx,s+.57,boom(),.7); slash(s+2.35); slash(s+2.47); fizz(s+3,2,.16)
+    s=A('shock'); [crack(s+.3+i*.2+rng.uniform(0,.08)) for i in range(16)]; cue(fx,s+1.0,ping(880),.1); cue(fx,s+3.55,boom(),.75); heart(s+3.9,s+5,.6,.35)
+    s=A('city')
+    for i,c in enumerate((.35,1.15,2.15,2.95,3.85)): cue(fx,s+c-.12,wh(.22),.16); cue(fx,s+c,plop(330+40*i),.3); cue(fx,s+c+.02,ping(620+90*i),.13)
+    cue(fx,s+4.7,boom(),.6)
+    s=A('paper'); cue(fx,s+.2,noise(.5,12.4,.8)*np.sin(np.pi*np.linspace(0,1,int(.5*SR))),.16); cue(fx,s+1.25,noise(1.1,12.9,.5)*np.sin(np.pi*np.linspace(0,1,int(1.1*SR)))**.5,.12); cue(fx,s+2.72,boom(),.8); chord(s+2.75,(523,784),.12)
+    for i in range(9): cue(fx,s+3.25+.11*i,plop(230+18*i),.2)
+    s=A('villain'); slash(s+.75); cue(fx,s+2.2,boom(),.6); [tick(s+2.35+i*.077,.05,2400) for i in range(20)]
+    s=A('sugar'); cue(fx,s+.6,ping(1480)+.5*ping(2210),.16); cue(fx,s+.6,boom(),.3); cue(fx,s+1.47,plop(150),.4); crack(s+1.5,.25)
+    for i in range(60): tick(s+1.9+i*.055+rng.uniform(0,.04),.018,rng.uniform(2600,4600))
+    [tick(s+2.8+i*.14,.05,1500 if i%2 else 1900) for i in range(20)]; chord(s+5.6,(1046,1318),.14); fizz(s+3.6,4.3,.15)
+    s=A('attack'); fizz(s,7.9,.16); [tick(s+.5+i*.1,.04,1500 if i%2 else 1900) for i in range(60)]; [crack(s+1+i*.42,.2) for i in range(13)]; cue(fx,s+6.4,boom(),.6); cue(fx,s+5.3,ping(300)-.4*ping(250),.14)
+    s=A('pain'); heart(s+.1,s+1,.8,.28); cue(fx,s+1.15,boom(),.85); heart(s+1.5,s+8,.898,.42); [tick(s+3.3+i*.5,.05,1200) for i in range(9)]
+    s=A('clove'); [cue(fx,s+c,plop(300+60*i),.35) for i,c in enumerate((.95,1.37,1.79))]; chord(s+1.2,(440,554,659),.06,.05); cue(fx,s+2.3,noise(.4,12.2,.8)*np.sin(np.pi*np.linspace(0,1,int(.4*SR))),.24); slash(s+4.0); slash(s+4.22)
+    s=A('truth'); [crack(s+.35+i*.15,.25) for i in range(10)]; cue(fx,s+2.13,boom(),1.0); cue(fx,s+2.13,noise(.2,9.5,1.2)*np.exp(-z_(.2)*30),.5); chord(s+5.25,(660,880),.1)
+    s=A('cta')
+    for c in (.85,2.6,4.4): chord(s+c,(784,1046),.13,.07)
+    for i in range(22): cue(fx,s+.1+i*.31,noise(.26,12.7,.6)*np.sin(np.pi*np.linspace(0,1,int(.26*SR))),.05)
+    cue(fx,s+7.15,plop(300),.4); cue(fx,s+7.17,boom(),.4); tick(s+8.55,.3,900); chord(s+8.6,(523,659,784,1046),.12,.08)
 if VO: # voice on top, music and effects step back while it speaks
     v=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',VO,'-af','highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)[:N].astype(float); V_=np.zeros(N); V_[:len(v)]=v
     k=int(.18*SR); e=np.sqrt(np.convolve(V_**2,np.ones(k)/k,'same')); g=1-.55*np.clip(e/.05,0,1); mu*=.62*g; fx*=.62*(1-.25*np.clip(e/.05,0,1)); m=np.tanh((mu*.62+fx)*1.05)*.8+V_/max(1e-6,np.abs(V_).max())*.95
