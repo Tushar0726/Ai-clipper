@@ -24,7 +24,7 @@ for q,g in enumerate(G):
     J.append(dict(id=f'g{q}',st='r',w=[flat[i][1] for i in g],on=-1)); E.append((s,e,f'g{q}'))
 os.makedirs(f'{T}/spr',exist_ok=True); json.dump(J,open(f'{T}/spr/jobs.json','w')); subprocess.run(['node',f'{R}/sprites.cjs',f'{T}/spr/jobs.json',f'{T}/spr'],check=True)
 im={j['id']:Image.open(f"{T}/spr/{j['id']}.png").convert('RGBA') for j in J}; HH=800; blank=bytes(1080*HH*4); cache={}
-low=[(s,s+d) for k,s,d in SC if k=='check']
+SY={'check':520,**json.load(open(f'{T}/overlay.json')).get('subY',{})}; low=[(s,s+d,SY[k]) for k,s,d in SC if k in SY]  # scenes whose subtitles sit lower
 dis=f"ass={T}/dis.ass:fontsdir={R}/fonts," if os.path.exists(f'{T}/{LG}.ass') else ''
 if dis: open(f'{T}/dis.ass','w').write('\n'.join(l for l in open(f'{T}/{LG}.ass').read().split('\n') if not (l.startswith('Dialogue') and ',Cap,' in l)))
 f0=int(t0*FPS); f1=int(round(t1*FPS))
@@ -34,7 +34,7 @@ for f in range(f0,f1):
     t=f/FPS; b=blank
     for s,e,id in E:
         if s<=t<e:
-            z=min(1,(t-s)/.13); k=round((.7+.3*(1+1.9*(z-1)**3+.9*(z-1)**2)) if z<1 else 1,2); y=520 if any(p<=t<q for p,q in low) else 400; key=(id,k,y)
+            z=min(1,(t-s)/.13); k=round((.7+.3*(1+1.9*(z-1)**3+.9*(z-1)**2)) if z<1 else 1,2); y=next((v for p,q,v in low if p<=t<q),400); key=(id,k,y)
             if key not in cache:
                 if len(cache)>40: cache.clear()
                 q=im[id]; q=q if k==1 else q.resize((int(1080*k),int(H*k)),Image.BILINEAR); I=Image.new('RGBA',(1080,HH)); I.paste(q,(540-q.width//2,y-q.height//2)); cache[key]=I.tobytes()
