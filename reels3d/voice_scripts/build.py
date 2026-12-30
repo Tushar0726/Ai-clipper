@@ -1,8 +1,8 @@
 # Hindi voice scripts for the ten reels: data -> NN-*.txt, index.html, and a per-scene check against timeline.json
 import json,re,os
 D={}
-D['01','Akal Daadh','wisdom']='''hook|shocked|Bhai, tumhari akal daadh seedhi nahi, tedhi nikal rahi hai!
-push|urgent|Aur ye chupchaap saamne wale daant ko dhakka de rahi hai!
+D['01','Akal Daadh','wisdom']='''hook|shocked|Bhai, tumhare jabde mein ek daant leta hua ho sakta hai, aur tumhe pata bhi nahi!
+push|urgent|Aur wo chupchaap saamne wale daant ko dhakka maar raha hai!
 gum|pained|Isiliye peeche masooda sooj jata hai...
 lock|pained|...muh khulta nahi hai.
 days|curious|Tum sochte ho, do din mein theek ho jayega, right?
@@ -23,8 +23,8 @@ check|firm|Muh khulna kam? Soojan ya badbu? Dentist ko dikhao.
 decide|confident|X-ray karwao, phir hi decide hoga nikalna hai ya nahi.
 end|hopeful|Time pe dikha diya, toh bada dard bach sakta hai.
 end|excited|Aisi body ki baatein roz chahiye, toh Avyukt Clips ko follow karo!'''
-D['02','Appendix','appendix']='''hook|shocked|Bhai, pet ke andar ek chhoti si nali phat sakti hai!
-urgent|urgent|Aur jab appendix phatta hai, time bilkul nahi milta!
+D['02','Appendix','appendix']='''hook|shocked|Bhai, pet ke is dard ko gas samjha, toh jaan ja sakti hai!
+urgent|urgent|Kyunki andar ek chhoti si nali phatne wali ho sakti hai!
 navel|pained|Pehle dard nabhi ke paas hota hai...
 right|pained|...phir right side neeche jaata hai.
 gas|curious|Tum sochte ho gas hai, khana heavy ho gaya hoga.
@@ -47,8 +47,8 @@ go|firm|Khana paani roko aur turant hospital jao, wait mat karo.
 doctor|confident|Doctor khoon test aur scan karke hi confirm karega.
 time|hopeful|Time pe pahunche, toh ilaaj se jaan bach sakti hai.
 end|excited|Aisi zaroori body baaton ke liye Avyukt Clips ko follow karo!'''
-D['03','Pitte ki Pathri','gallstones']='''hook|shocked|Bhai, tumhare pitte ke andar pathar ban rahe hain!
-plug|urgent|Aur ek pathri nali band kar de, toh dard phat padta hai!
+D['03','Pitte ki Pathri','gallstones']='''hook|shocked|Bhai, tumhare pet mein is waqt pathar ban rahe ho sakte hain, bina kisi dard ke!
+plug|urgent|Aur jis din ek pathar nali mein phasa, dard zameen par gira dega!
 food|pained|Raat ko tala khana khaya, phir right side upar dard utha.
 acid|curious|Tum sochte ho acidity hai, gas upar chadh gayi hogi.
 travel|serious|Lekin dard kandhe ya peeth tak jaye...
@@ -71,8 +71,8 @@ check|firm|Ulti, peeth tak dard, ya baar baar attack?
 nomed|confident|Ultrasound karwao, khud se ilaaj mat shuru karo.
 safe|hopeful|Time pe pata chala, toh complication bach sakta hai.
 end|excited|Roz body ke raaz jaanne ke liye Avyukt Clips ko follow karo!'''
-D['04','Slip Disc','slipdisc']='''hook|shocked|Bhai, tumhari kamar ki disc bahar nikal ke nas daba rahi hai!
-leg|urgent|Isiliye dard kamar se seedha pair tak bijli jaise jaata hai!
+D['04','Slip Disc','slipdisc']='''hook|shocked|Bhai, ek galat jhatka, aur kamar ki disc seedha nas par!
+leg|urgent|Phir dard kamar se pair tak bijli ki tarah daudta hai!
 lift|pained|Jhuk ke wazan uthaya, aur kamar mein kuch atak gaya.
 muscle|curious|Tum sochte ho sirf muscle khich gaya hoga, right?
 numb|serious|Lekin sunnpan, jhanjhanahat...
@@ -95,8 +95,8 @@ check|firm|Sunnpan, kamzori, ya khansi se dard badhta hai?
 mri|confident|Doctor ko dikhao, MRI sirf salah se karwao.
 posture|hopeful|Posture sudhara, toh kamar tumhe dhanyavaad degi.
 end|excited|Roz body ke raaz ke liye Avyukt Clips ko follow karo!'''
-D['05','Stroke','stroke']='''hook|shocked|Bhai, dimag ki ek nali band ho jaye...
-reveal|shocked|...toh stroke ho sakta hai!
+D['05','Stroke','stroke']='''hook|shocked|Bhai, dimag mein bas ek chhota sa thakka...
+reveal|shocked|...aur insaan bolna, chalna, sab bhool sakta hai!
 cells|urgent|Aur har minute mein dimag ki cells marne lagti hain!
 face|pained|Achanak chehra ek side latak gaya, muskurahat tedhi ho gayi.
 tired|curious|Tum sochte ho thakaan hai, so jayega toh theek hoga.
@@ -119,8 +119,8 @@ go|firm|Ek bhi gadbad ho, turant hospital pahuncho.
 early|confident|Jaldi ilaaj mile, toh dimag bachne ke chance badhte hain.
 minute|hopeful|Tumhari ek minute ki tezi, kisi ki zindagi badal sakti hai.
 end|excited|Aisi jaan bachane wali baaton ke liye Avyukt Clips ko follow karo!'''
-D['06','Piles (Bawaseer)','piles']='''hook|shocked|Bhai, toilet mein khoon dikha...
-hope|shocked|...aur tumne socha, chalo khud theek ho jayega?
+D['06','Piles (Bawaseer)','piles']='''hook|shocked|Bhai, toilet mein khoon dikha, aur tumne kisi ko bataya nahi?
+hope|shocked|Yahi chuppi sabse badi galti ban sakti hai!
 stop|urgent|Ruko!
 signal|urgent|Yeh bawaseer ka pehla signal ho sakta hai, ignore mat karo!
 myth|curious|Tum sochte ho bawaseer matlab sirf bahar nikli hui gaanth, hai na?
@@ -142,8 +142,8 @@ red2|urgent|...ya kaala stool aaye, turant doctor ko dikhao!
 health|serious|Yeh sharam wali baat nahi hai bhai, yeh sehat wali baat hai.
 check|hopeful|Aaj se fiber badhao, paani piyo... toilet mein zor mat lagao, roz chalo.
 end|excited|Checklist save kar lo, aur body ki sachchai ke liye Avyukt Clips ko follow karo!'''
-D['07','Tonsil Stones','tonsil']='''hook|shocked|Bhai, muh se badboo aa rahi hai...
-dots|shocked|...aur gale mein safed dane dikhe?
+D['07','Tonsil Stones','tonsil']='''hook|shocked|Bhai, roz brush karte ho, phir bhi muh se badboo?
+dots|shocked|Gale mein jhaanko, wahan safed pathar chhupe ho sakte hain!
 brush|urgent|Ruko, brush karne se yeh nahi jayega...
 reveal|urgent|...yeh tonsil stones ho sakte hain!
 myth|curious|Tum sochte ho yeh khana phasa hai ya infection hai, hai na?
@@ -165,8 +165,8 @@ check|hopeful|Paani piyo, namak paani se gargle karo...
 check|hopeful|...muh saaf rakho, aur baar-baar ho toh doctor ko dikhao.
 fresh|confident|Checklist save karo...
 end|excited|...aur body ke raaz ke liye Avyukt Clips ko follow karo!'''
-D['08','Fatty Liver','fattyliver']='''hook|shocked|Bhai, pet bahar nahi hai...
-reveal|shocked|...phir bhi liver par charbi jam sakti hai!
+D['08','Fatty Liver','fattyliver']='''hook|shocked|Bhai, patle ho? Phir bhi khush mat hona...
+reveal|shocked|...tumhare liver par charbi jam rahi ho sakti hai!
 silent|urgent|Aur sabse khatarnaak baat, shuru mein dard bhi nahi hota!
 myth|curious|Tum sochte ho fatty liver sirf sharab peene walon ko hota hai, hai na?
 sugar|serious|Nahi bhai, zyada meetha, cold drink...
@@ -188,8 +188,8 @@ cta|excited|Checklist save karo, aur body ki sachchai ke liye Avyukt Clips ko fo
 edu|firm|Yeh sirf education hai, ilaaj nahi.
 visit|firm|Report ho toh doctor se salah lo.
 end||'''
-D['09','Migraine','migraine']='''hook|shocked|Bhai, aadha sir aise dhadak raha hai...
-drum|shocked|...jaise andar drum baj raha ho?
+D['09','Migraine','migraine']='''hook|shocked|Bhai, aadha sir phat raha hai, aur log bolte hain natak mat kar?
+drum|shocked|Andar aisa lagta hai jaise koi drum baja raha ho!
 not|urgent|Yeh aam sir dard nahi, yeh migraine ka attack ho sakta hai!
 myth|curious|Tum sochte ho zyada sochne ya kam paani se sir dard hai, hai na?
 signals|serious|Migraine mein dimaag ke signals aur khoon ki nasein zyada sensitive ho jaati hain.
@@ -212,8 +212,8 @@ cta|excited|...aur body ke raaz ke liye Avyukt Clips ko follow karo!
 edu|firm|Yeh sirf education hai, ilaaj nahi.
 visit|firm|Baar-baar dard ho toh doctor ko dikhao.
 end||'''
-D['10','Sleep Paralysis','sleepparalysis']='''hook|scared|Bhai, aankhein khul gayi...
-frozen|scared|...par shareer hil hi nahi raha, saans bhaari hai?
+D['10','Sleep Paralysis','sleepparalysis']='''hook|scared|Bhai, aadhi raat, aankh khuli, aur shareer hil hi nahi raha!
+frozen|scared|Cheekhna chahte ho, par awaaz hi nahi nikalti!
 ghost|urgent|Ghabrao mat, yeh bhoot nahi hai, yeh sleep paralysis ho sakta hai!
 myth|curious|Tum sochte ho koi chhaati par baith gaya hai, hai na?
 awake|serious|Asal mein dimaag jaag jata hai...

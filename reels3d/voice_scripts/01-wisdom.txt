@@ -1,6 +1,6 @@
-[shocked] Bhai, tumhari akal daadh seedhi nahi, tedhi nikal rahi hai!
+[shocked] Bhai, tumhare jabde mein ek daant leta hua ho sakta hai, aur tumhe pata bhi nahi!
 
-[urgent] Aur ye chupchaap saamne wale daant ko dhakka de rahi hai!
+[urgent] Aur wo chupchaap saamne wale daant ko dhakka maar raha hai!
 
 [pained] Isiliye peeche masooda sooj jata hai...
 
