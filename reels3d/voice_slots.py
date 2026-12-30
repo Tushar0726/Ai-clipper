@@ -1,21 +1,23 @@
 # python3 voice_slots.py <topic> <hi|en> : free neural voice, each line fitted into its slot of the finished video -> <topic>/audio/voice_<lang>.wav + words_<lang>.json
 # reads <topic>/lines_<lang>.json : [[start, end, text, base rate %, pitch Hz], ...]
-import asyncio,json,os,subprocess,sys
+import asyncio,hashlib,json,os,pickle,subprocess,sys
 import certifi
 if os.path.exists("/root/.ccr/ca-bundle.crt"): certifi.where=lambda:"/root/.ccr/ca-bundle.crt"  # trust the sandbox proxy CA
 import edge_tts, numpy as np
-T,L=sys.argv[1:3]; X=json.load(open(f'{T}/lines_{L}.json')); VO={'hi':'hi-IN-MadhurNeural','en':'en-IN-PrabhatNeural'}[L]; SR=48000; SEM=asyncio.Semaphore(3)
-async def say(t,r,p):
+T,L=sys.argv[1:3]; X=json.load(open(f'{T}/lines_{L}.json')); VO=sys.argv[3] if len(sys.argv)>3 else {'hi':'hi-IN-MadhurNeural','en':'en-IN-PrabhatNeural'}[L]; SR=48000; SEM=asyncio.Semaphore(1); os.makedirs(f'{T}/audio',exist_ok=True)
+async def say(t,r,p):  # finished lines are cached, so a rerun only does what is missing
+    c=f'{T}/audio/'+hashlib.md5(repr((VO,t,r,p)).encode()).hexdigest()[:12]+'.pkl'
+    if os.path.exists(c): return pickle.load(open(c,'rb'))
     for k in range(8):
         try:
             au=b'';ws=[]
             async for ch in edge_tts.Communicate(t,VO,rate=f'{r:+d}%',pitch=f'{p:+d}Hz',boundary='WordBoundary').stream():
                 if ch['type']=='audio': au+=ch['data']
                 elif ch['type']=='WordBoundary': ws.append((ch['text'],ch['offset']/1e7,(ch['offset']+ch['duration'])/1e7))
-            assert ws; return au,ws
+            assert ws; pickle.dump((au,ws),open(c,'wb')); return au,ws
         except Exception as e:
             if k==7: raise SystemExit(f'{t[:20]}: {type(e).__name__}')
-            await asyncio.sleep(1.5)
+            await asyncio.sleep(3)
 async def one(l):
     a,b,t,r,p=l; room=b-a-.16
     async with SEM:
