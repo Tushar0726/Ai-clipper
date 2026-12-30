@@ -1,0 +1,555 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Baar-baar dard ho to doctor dikhao.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "drum": [
+   "",
+   ""
+  ],
+  "not": [
+   "",
+   ""
+  ],
+  "myth": [
+   "",
+   ""
+  ],
+  "signals": [
+   "",
+   ""
+  ],
+  "light": [
+   "",
+   ""
+  ],
+  "nausea": [
+   "",
+   ""
+  ],
+  "aura": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "city": [
+   "",
+   ""
+  ],
+  "trig1": [
+   "",
+   ""
+  ],
+  "trig2": [
+   "",
+   ""
+  ],
+  "fly": [
+   "",
+   ""
+  ],
+  "diary": [
+   "",
+   ""
+  ],
+  "hours": [
+   "",
+   ""
+  ],
+  "emerg": [
+   "",
+   ""
+  ],
+  "hosp": [
+   "",
+   ""
+  ],
+  "pain": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "relief": [
+   "",
+   ""
+  ],
+  "cta": [
+   "",
+   ""
+  ],
+  "edu": [
+   "",
+   ""
+  ],
+  "visit": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "*AADHA:0.35 SIR:0.63 | *DHADAK:0.91 RAHA:1.19 HAI?:1.47",
+  "drum": "JAISE:2.85 ANDAR:3.23 | *DRUM:3.61 BAJ:3.99 RAHA:4.37",
+  "not": "YE:5.85 *MIGRAINE:6.12 | KA:6.39 ATTACK:6.66 HO:6.94 SAKTA:7.21 HAI:7.48",
+  "myth": "KYA:8.85 SACH:9.23 MEIN:9.61 | YAHI:9.99 *WAJAH?:10.37",
+  "signals": "DIMAAG:11.85 KE:12.16 *SIGNALS:12.48 | *SENSITIVE:12.79 HO:13.11 JAATE:13.42 HAIN:13.74",
+  "light": "ROSHNI:15.35 *CHUBHTI:15.82 | AWAAZ:16.30 *BURI:16.77",
+  "nausea": "*ULTI:18.35 JAISA:18.73 | MANN:19.11 KARTA:19.49 HAI:19.87",
+  "aura": "PEHLE:21.35 *CHAMAKTI:21.73 | *LINES:22.11 DIKHTI:22.49 HAIN:22.87",
+  "paper": "*RESEARCH:24.35 | KYA:24.90 KEHTI:25.45 HAI?:26.00",
+  "city": "DOCTOR:27.85 *TRIGGERS:28.22 | PAR:28.58 ZOR:28.95 DETE:29.32 HAIN:29.68",
+  "trig1": "YE:31.35 HAIN:32.08 | *TRIGGER:32.82",
+  "trig2": "YE:34.85 BHI:35.33 | *TRIGGER:35.80 HAIN:36.27",
+  "fly": "SAB:37.85 *DIMAAG:38.33 | KI:38.80 TARAF:39.27",
+  "diary": "*DIARY:40.85 | BANAO:41.80",
+  "hours": "HILNE:43.85 SE:44.23 | *AUR:44.61 *BADHTA:44.99 HAI:45.37",
+  "emerg": "TOH:46.85 *RUKNA:47.58 | *MAT!:48.32",
+  "hosp": "GHAR:50.35 PAR:50.79 | *WAIT:51.23 *MAT:51.67 KARO:52.11",
+  "pain": "ZYADA:53.85 *DAWAI:54.40 | BHI:54.95 KHATRA:55.50",
+  "check": "*CHECKLIST:57.35 | DARD:57.90 KE:58.45 WAQT:59.00",
+  "relief": "*CHECKLIST:64.35 | SAVE:65.08 KARO:65.82",
+  "cta": "*FOLLOW:67.85 *KARO:68.58 | @avyukt.clips:69.32",
+  "edu": "YE:71.85 SIRF:72.40 | *EDUCATION:72.95 HAI:73.50",
+  "visit": "*DOCTOR:75.35 KO:75.90 | DIARY:76.45 DIKHAO:77.00",
+  "end": "*SAVE:78.85 KARO:79.40 | *SHARE:79.95 KARO:80.50"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.1,
+    "heart"
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.0,
+    "heart"
+   ],
+   [
+    1.8,
+    "heart"
+   ]
+  ],
+  "drum": [
+   [
+    0.0,
+    "boom",
+    0.7
+   ],
+   [
+    0.6,
+    "boom",
+    0.7
+   ],
+   [
+    1.2,
+    "boom",
+    0.8
+   ],
+   [
+    1.8,
+    "boom",
+    0.8
+   ],
+   [
+    2.4,
+    "boom",
+    0.9
+   ]
+  ],
+  "not": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    1.0,
+    "boom",
+    1.2
+   ],
+   [
+    1.1,
+    "alarm"
+   ]
+  ],
+  "myth": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.4,
+    "tick",
+    3
+   ],
+   [
+    1.2,
+    "pop"
+   ]
+  ],
+  "signals": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.9,
+    "fizz",
+    0.7
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    1.8,
+    "heart"
+   ]
+  ],
+  "light": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.3,
+    "ding"
+   ],
+   [
+    1.4,
+    "pop"
+   ],
+   [
+    1.6,
+    "horn",
+    0.7
+   ]
+  ],
+  "nausea": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.2,
+    "fizz",
+    0.6
+   ]
+  ],
+  "aura": [
+   [
+    0.3,
+    "scan"
+   ],
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.5,
+    "scan",
+    0.7
+   ]
+  ],
+  "paper": [
+   [
+    0.55,
+    "paper"
+   ],
+   [
+    1.05,
+    "paper"
+   ],
+   [
+    1.5,
+    "boom"
+   ],
+   [
+    1.55,
+    "ticks"
+   ]
+  ],
+  "city": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    2.05,
+    "pop"
+   ],
+   [
+    2.8,
+    "pop"
+   ]
+  ],
+  "trig1": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    1.8,
+    "pop"
+   ]
+  ],
+  "trig2": [
+   [
+    0.15,
+    "pop"
+   ],
+   [
+    0.6,
+    "boom",
+    0.6
+   ],
+   [
+    1.0,
+    "pop"
+   ]
+  ],
+  "fly": [
+   [
+    0.75,
+    "boom",
+    0.7
+   ],
+   [
+    1.17,
+    "boom",
+    0.7
+   ],
+   [
+    1.59,
+    "boom",
+    0.8
+   ],
+   [
+    2.01,
+    "boom",
+    0.8
+   ],
+   [
+    2.43,
+    "boom",
+    1
+   ]
+  ],
+  "diary": [
+   [
+    0.1,
+    "paper"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.9,
+    "ding",
+    0.6
+   ],
+   [
+    1.4,
+    "ding",
+    0.6
+   ],
+   [
+    2.0,
+    "ding",
+    0.6
+   ],
+   [
+    2.6,
+    "ding",
+    0.6
+   ]
+  ],
+  "hours": [
+   [
+    0.1,
+    "tick",
+    4
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.0,
+    "heart"
+   ]
+  ],
+  "emerg": [
+   [
+    0.45,
+    "boom",
+    1.3
+   ],
+   [
+    0.5,
+    "alarm"
+   ],
+   [
+    1.8,
+    "pop"
+   ],
+   [
+    2.4,
+    "crack"
+   ]
+  ],
+  "hosp": [
+   [
+    0.1,
+    "alarm"
+   ],
+   [
+    1.9,
+    "boom"
+   ]
+  ],
+  "pain": [
+   [
+    0.0,
+    "pop"
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.6,
+    "pop"
+   ],
+   [
+    1.6,
+    "alarm",
+    0.7
+   ],
+   [
+    2.2,
+    "heart"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding"
+   ],
+   [
+    2.2,
+    "ding"
+   ],
+   [
+    3.8,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.8,
+    "boom"
+   ]
+  ],
+  "relief": [
+   [
+    1.4,
+    "chord",
+    0.9
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "cta": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ],
+  "edu": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.4,
+    "pop"
+   ]
+  ],
+  "visit": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.0,
+    "paper"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.5,
+    "chord",
+    0.7
+   ]
+  ]
+ },
+ "cuts": false
+}
