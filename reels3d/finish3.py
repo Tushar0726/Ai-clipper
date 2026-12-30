@@ -23,7 +23,7 @@ for k,s,d in SC:
         w,st,t=x; ms=int((t-s-.05)*1000); fs={'':120,'*':160,'#':225}[st]
         if '@' in w: fs=100
         tx.append(f'{{\\fs{fs}\\alpha&HFF&\\fscx60\\fscy60\\t({ms},{ms+1},\\alpha&H00&)\\t({ms},{ms+90},\\fscx112\\fscy112)\\t({ms+90},{ms+160},\\fscx100\\fscy100)}}{w} ')
-    ev.append(f'Dialogue: 1,{ts(s+.05)},{ts(end)},Cap,,0,0,0,,'+''.join(tx).replace(' \\N','\\N').rstrip())
+    ev.append(f'Dialogue: 1,{ts(s+.05)},{ts(end)},Cap,,0,0,{400 if k=="check" else 0},,'+''.join(tx).replace(' \\N','\\N').rstrip())
 ev.append(f"Dialogue: 0,{ts(D-5)},{ts(D)},Dis,,0,0,0,,{O['disclaimer']}")
 open(f'{T}/{L}.ass','w').write('''[Script Info]
 ScriptType: v4.00+
