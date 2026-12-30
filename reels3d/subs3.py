@@ -29,7 +29,7 @@ dis=f"ass={T}/dis.ass:fontsdir={R}/fonts," if os.path.exists(f'{T}/{LG}.ass') el
 if dis: open(f'{T}/dis.ass','w').write('\n'.join(l for l in open(f'{T}/{LG}.ass').read().split('\n') if not (l.startswith('Dialogue') and ',Cap,' in l)))
 f0=int(t0*FPS); f1=int(round(t1*FPS))
 if t0>0: dis=''
-P=subprocess.Popen(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number',str(f0),'-i',f'{T}/frames/%05d.jpg','-f','rawvideo','-pix_fmt','rgba','-s',f'1080x{HH}','-r',str(FPS),'-i','-','-ss',str(t0),'-i',f'{T}/mix.wav','-filter_complex',f"[0]tmix=frames=2:weights='1 2'[b];[b][1]overlay=0:900:shortest=1,{dis}scale=out_range=tv,format=yuv420p[v]",'-map','[v]','-map','2:a','-frames:v',str(f1-f0),'-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','19','-maxrate','12M','-bufsize','24M','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
+P=subprocess.Popen(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number',str(f0),'-i',f'{T}/frames/%05d.jpg','-f','rawvideo','-pix_fmt','rgba','-s',f'1080x{HH}','-r',str(FPS),'-i','-','-ss',str(t0),'-i',f'{T}/mix.wav' if LG=='hi' else f'{T}/mix_{LG}.wav','-filter_complex',f"[0]tmix=frames=2:weights='1 2'[b];[b][1]overlay=0:900:shortest=1,{dis}scale=out_range=tv,format=yuv420p[v]",'-map','[v]','-map','2:a','-frames:v',str(f1-f0),'-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','19','-maxrate','12M','-bufsize','24M','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
 for f in range(f0,f1):
     t=f/FPS; b=blank
     for s,e,id in E:
