@@ -8,7 +8,7 @@ ts=lambda t:f'{int(t//3600)}:{int(t//60)%60:02d}:{max(0,t)%60:05.2f}'
 ev=[];hits=[];script=[]
 for k,s,d in SC:
     q=O['scenes'][k][:-1]+[O['captions'][k]]; line=q[-2].split(); n=len(line); sp=d-.75; w0=[s+.2+sp*i/n for i in range(n)]  # estimated moment of each spoken word
-    script.append(f'[{s} - {s+d} sec]\n'+'\n'.join(q[:-1])); end=s+d-.06 if k!='cta' else D
+    script.append(f'[{s} - {s+d} sec]\n'+'\n'.join(q[:-1])); end=s+d-.06 if (k,s,d)!=SC[-1] else D
     toks=[]
     for x in q[-1].split():
         if x=='|': toks.append(None); continue
