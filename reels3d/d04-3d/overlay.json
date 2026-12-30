@@ -34,10 +34,6 @@
    "",
    ""
   ],
-  "city": [
-   "",
-   ""
-  ],
   "cushion": [
    "",
    ""
@@ -123,25 +119,40 @@
  "sfx": {
   "hook": [
    [
-    0.2,
+    0.03,
+    "boom",
+    1.0
+   ],
+   [
+    0.1,
+    "alarm",
+    0.7
+   ],
+   [
+    1.15,
     "pop"
    ],
    [
-    0.75,
+    1.58,
     "boom",
     1.2
    ],
    [
-    0.77,
+    1.59,
     "crack"
    ],
    [
-    0.9,
+    1.69,
     "alarm"
    ],
    [
-    1.3,
+    2.0,
     "pop"
+   ],
+   [
+    1,
+    "boom",
+    0.8
    ]
   ],
   "leg": [
@@ -252,43 +263,19 @@
   ],
   "paper": [
    [
-    0.55,
-    "paper"
+    0.3,
+    "ticks",
+    1
    ],
    [
-    1.05,
-    "paper"
-   ],
-   [
-    1.5,
-    "boom"
-   ],
-   [
-    1.55,
-    "ticks"
-   ]
-  ],
-  "city": [
-   [
-    0.35,
-    "pop"
-   ],
-   [
-    1.2,
-    "pop"
-   ],
-   [
-    2.05,
-    "pop"
-   ],
-   [
-    2.8,
-    "pop"
-   ],
-   [
-    3.7,
+    1.15,
     "boom",
-    0.5
+    1
+   ],
+   [
+    1.3,
+    "chord",
+    0.8
    ]
   ],
   "cushion": [
@@ -554,5 +541,68 @@
    ]
   ]
  },
- "cuts": false
+ "cuts": false,
+ "theme": {
+  "bg": "#1c3a5c",
+  "floor": [
+   ".10,.14,.20",
+   ".16,.21,.28"
+  ]
+ },
+ "board": {
+  "bg": "#14181e",
+  "ink": "#ffffff",
+  "bar": "#ff7a1a",
+  "box": "#ff7a1a",
+  "frame": "#ff7a1a",
+  "hi": "PEHCHANO",
+  "en": "SPOT IT"
+ },
+ "pal": {
+  "gym": {},
+  "office": {
+   "low": "#2a5a8a",
+   "acc": "#ff7a1a"
+  },
+  "clinic": {
+   "low": "#4a78b0",
+   "up": "#e4ecf4",
+   "acc": "#ff8a3a",
+   "cur": "#ffc890",
+   "tile": [
+    "#8aa0b8",
+    "#7c92aa"
+   ]
+  },
+  "body": {
+   "col": "#142a4a",
+   "l1": "#60a8ff",
+   "l2": "#ff8030"
+  }
+ },
+ "place": {
+  "hook": "body",
+  "leg": "office:m",
+  "lift": "office:m",
+  "muscle": "gym:p",
+  "numb": "gym:p",
+  "weak": "clinic:m",
+  "pinch": "body",
+  "paper": "gym:p",
+  "cushion": "body",
+  "ring": "body",
+  "bulge": "body",
+  "burger": "kitchen:t",
+  "flagleg": "clinic:m",
+  "flagbl": "body",
+  "nolift": "office:p",
+  "noop": "clinic:p",
+  "physio": "gym:m",
+  "check": "gym:p",
+  "mri": "clinic:p",
+  "posture": "park:m",
+  "end": "body",
+  "go": "street"
+ },
+ "level": 1
 }

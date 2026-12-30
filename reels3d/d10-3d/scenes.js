@@ -12,6 +12,7 @@ import { brain, heart } from '/head3.js';
 import { ghead, HQ, cloud, moon } from '/mig3.js';
 import { room, lock, ghost, ear, alarmC, sun, shadow, sleeper, desk } from '/sleep3.js';
 import { say, ptr, lit, sheet, visit } from '/duo3.js';
+import { opening, hundred, big } from '/hook3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const beat = (t, r) => exp(-fract(t * r) * 5), shk = (a, t) => [a * sin(t * 47), a * cos(t * 39)];
 let RS; const rm = () => { if (RS) return RS; const r = room(), sh = shadow(r.s); sh.fade(0); return RS = { ...r, sh }; };
@@ -36,7 +37,7 @@ S.senses = () => { reseed(114); const s = lit(dark('#e8ecff', '#6f8fff', '#0c122
 /* 8. feeling a presence */
 S.presence = () => (u, t) => { const Q = rm(); Q.set(t, { br: 1.6, rate: 4, lx: -.55, sad: 1 }); const k = ss(.3, 1.6, u); Q.sh.fade(.95 * k); Q.sh.o.scale.setScalar(1.02); Q.sh.o.position.set(-1.45 + .25 * k, .15, -2.0 + .5 * k); Q.sh.o.rotation.y = .7; Q.sh.set(pose({ nod: .25 })); const c = cam(u, 3, [1.0, .7, 4.4, -.15, .15, -1.6, 42, .04], [.5, .6, 3.2, -.35, .20, -1.7, 42, -.05]); D3(Q.s, t, c, { ap: 3, exp: 1.2 }); return () => { say(L2('SAAYA DIKHTA HAI', 'A SHADOW FIGURE'), W / 2, H * .07, u, .8, '#8fb0ff', 30); }; };
 /* 9. study */
-S.paper = paper({ title: 'SLEEP PARALYSIS', src: 'Sharpless & Barber, Sleep Med Rev 2011', hl: ['At least once in life: 7.6% of people,', '28.3% of students'], hw: [980, 520], dots: 28, ov: v => { ring(W / 2, H * .19, 104, v, 28, L2('STUDENTS KO HO CHUKA HAI', 'OF STUDENTS HAVE HAD IT'), '#ffd23a', 0); T(L2('AAM LOGON MEIN: 7.6%', 'GENERAL PUBLIC: 7.6%'), W / 2, H * .19 + 196 * Z, 28, { k: back((v - .5) / .22) }); T('Source: Sharpless & Barber, Sleep Med Rev 2011', W / 2, H * .19 + 226 * Z, 14.5, { a: ss(.7, 1, v), f: 'Inter', ow: .1 }); } });
+S.paper = hundred({ icon: 'win', hits: 28, col: '#24305c', hot: '#ffb040', boost: 2.4, lift: 0, grow: 0, dim: .8, light: .8, dress: s => { const b = mesh(new THREE.BoxGeometry(4.6, 6.4, .8), phys({ color: '#39406a', roughness: .85 }), s); b.position.set(0, .1, -.42); mesh(new THREE.BoxGeometry(4.8, .2, 1.0), phys({ color: '#565f94', roughness: .7 }), s).position.set(0, 3.3, -.4); const m = moon(s); m.scale.setScalar(.7); m.position.set(2.9, 4.0, -5); }, at: i => [(i % 10 - 4.5) * .43, -2.6 + (i / 10 | 0) * .56, .0], size: .74, cams: [[2.2, -1.6, 7.4, 0, .5, 0, 38, 0], [-1.2, .2, 8.6, 0, .7, 0, 38, 0]], ov: v => big(v, '28.3%', L2('STUDENTS KO HO CHUKA HAI', 'OF STUDENTS HAVE HAD IT'), L2('AAM LOGON MEIN: 7.6%', 'GENERAL PUBLIC: 7.6%'), 'Source: Sharpless & Barber, Sleep Med Rev 2011') });
 /* 10. map */
 S.city = city(g => { const h = hospital(g); h.g.scale.setScalar(.22); h.g.position.y = .40; h.g.rotation.y = .3; });
 /* 11. risks around the bed */
@@ -68,4 +69,5 @@ S.edu = () => (u, t) => { const Q = rm(); Q.sh.fade(0); Q.set(t, { lamp: .5, shu
 S.visit = visit({ text: L2('BAAR-BAAR HO TO SLEEP DOCTOR', 'KEEPS COMING? SLEEP DOCTOR'), draw: c => { c.fillStyle = '#1b1e24'; c.font = '64px Anton'; c.fillText(L2('NEEND REPORT', 'SLEEP REPORT'), 50, 100); c.fillStyle = '#3060c0'; c.fillRect(50, 120, 600, 6); c.strokeStyle = '#3060c0'; c.lineWidth = 9; c.beginPath(); for (let i = 0; i <= 200; i++) { const X = 50 + i * 3, y = 330 + 90 * sin(i * .16) * (.3 + .7 * abs(sin(i * .035))); i ? c.lineTo(X, y) : c.moveTo(X, y); } c.stroke(); c.fillStyle = '#b8b4a8'; for (let i = 0; i < 7; i++) c.fillRect(50, 520 + i * 46, 380 + (i * 97) % 220, 14); } });
 /* 24. closing */
 S.end = () => (u, t) => { const Q = rm(); Q.sh.fade(0); Q.set(t, { shut: 1, br: 1, rate: 1.1, smile: .6, lamp: .25 }); const c = cam(u, 5.5, [.4, 1.0, 3.2, -.05, .15, -1.6, 42, .02], [1.4, 1.5, 5.0, 0, .20, -1.4, 42, -.02]); D3(Q.s, t, c, { ap: 2, exp: 1.15 }); return () => { say(L2('DARO MAT, SAMJHO', "DON'T FEAR IT, KNOW IT"), W / 2, H * .07, u, .4, '#4be08f', 32); }; };
+S.hook = opening(S.hook, { room: 'bed:f', d: .8, light: 1.3, face: u => ({ wide: 1, pain: .8, yell: .9 * ss(.05, .25, u) }) });
 run(S);

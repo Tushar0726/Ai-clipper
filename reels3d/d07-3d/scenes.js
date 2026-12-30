@@ -9,6 +9,7 @@ import { zap } from '/spine3.js';
 import { head, water } from '/head3.js';
 import { calendar, drop } from '/canal3.js';
 import { mouth, cutTonsil, stone, stGeo, stMat, germ, cloud, puff, brush, needle, finger } from '/mouth3.js';
+import { opening, hundred, big } from '/hook3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
 const ptr = (s, X, Y, p, u, a, c = '#ff4a34') => { line([[X, Y + (p[1] > Y ? 20 : -20) * Z], p], (u - a - .1) / .2, c, 2.4); say(s, X, Y, u, a, c); };
@@ -36,7 +37,7 @@ S.hard = () => { let f; return (u, t) => { const B = ct(); f ??= stone(B.s); con
 /* 9. bad breath */
 S.breath = () => (u, t) => { const B = hds(); B.set(t, { talk: .4 + .4 * sin(u * 5), sad: .7 }, 1.35 * ss(.2, .9, u)); B.h.g.rotation.set(.04, .5 - .15 * u, 0); B.h.g.position.set(-.30, -.05, 0); const c = cam(u, 3.5, [-.8, .1, 5.4, 0, -.15, 0, 38, .03], [.9, .1, 4.9, .05, -.18, 0, 38, -.03]); D3(B.s, t, c, { ap: 2 }); return () => { say(L2('SAANS KHARAB', 'RUINS YOUR BREATH'), W / 2, H * .07, u, .6, '#9fe060', 34); }; };
 /* 10. study */
-S.paper = paper({ title: 'TONSIL STONES ON CT', src: 'Oda et al., BMC Oral Health 2013', hl: ['Seen in 222 of 482 patients on CT', 'That is 46.1%'], hw: [940, 420], dots: 46, ov: v => { ring(W / 2, H * .19, 104, v, 46, L2('LOGON MEIN DIKHE', 'HAD THEM ON CT'), '#ffd23a', 0); T(L2('482 LOGON KA CT SCAN', 'CT SCANS OF 482 PEOPLE'), W / 2, H * .19 + 196 * Z, 28, { k: back((v - .5) / .22) }); T('Source: Oda et al., BMC Oral Health 2013', W / 2, H * .19 + 226 * Z, 14.5, { a: ss(.7, 1, v), f: 'Inter', ow: .1 }); } });
+S.paper = hundred({ icon: 'mouth', hits: 46, col: '#e88a8a', hot: '#7ee03a', boost: 1.2, pop: .2, lift: 0, dim: .8, dress: s => { const D = new THREE.InstancedMesh(new THREE.CircleGeometry(.17, 24).scale(1.4, .85, 1), phys({ color: '#2a0508', roughness: .5 }), 100), E = new THREE.InstancedMesh(new THREE.BoxGeometry(.26, .06, .05), phys({ color: '#fffaf0', roughness: .2, clearcoat: 1 }), 100), o = new THREE.Object3D(); s.add(D, E); return u => { for (let i = 0; i < 100; i++) { const k = max(.001, .62 * back((u - .05 - .006 * i) / .3)); o.scale.setScalar(k); o.position.set((i % 10 - 4.5) * .385 , -1.5 + (i / 10 | 0) * .36, -.01); o.updateMatrix(); D.setMatrixAt(i, o.matrix); o.position.y += .065 * k * 1.6; o.position.z = .02; o.updateMatrix(); E.setMatrixAt(i, o.matrix); } D.instanceMatrix.needsUpdate = E.instanceMatrix.needsUpdate = true; }; }, at: i => [(i % 10 - 4.5) * .385, -1.5 + (i / 10 | 0) * .36, 0], size: .62, grow: 0, cams: [[-1.4, .2, 6.6, 0, .45, 0, 38, 0], [1.0, .5, 6.8, 0, .55, 0, 38, 0]], ov: v => big(v, '46%', L2('LOGON MEIN DIKHE', 'HAD THEM ON CT'), L2('482 LOGON KA CT SCAN', 'CT SCANS OF 482 PEOPLE'), 'Source: Oda et al., BMC Oral Health 2013') });
 /* 11. map */
 S.city = city(g => { const h = hospital(g); h.g.scale.setScalar(.22); h.g.position.y = .40; h.g.rotation.y = .3; });
 /* 12. infections again and again */
@@ -61,4 +62,5 @@ S.check = checklist({ dur: 7, at: 5.7, stamp: L2('SAVE KAR LO', 'SAVE THIS'), po
 S.fresh = () => { let C; return (u, t) => { const B = hds(); C ??= cloud(B.s, 60, [.55, .85, 1]); B.set(t, { smile: ss(.2, .8, u) }); B.h.g.rotation.set(0, .30 - .15 * u, 0); B.h.g.position.set(0, -.05, 0); C.o.visible = true; C.set(t, puff(60, t, .9 * ss(.5, 1.2, u), [0, -.6, .9], [1.4, 1.3, 1.8])); const c = cam(u, 3.5, [.8, .1, 5.4, 0, -.15, 0, 38, -.03], [-.6, .1, 4.8, 0, -.18, 0, 38, .03]); D3(B.s, t, c, { ap: 2 }); C.o.visible = false; return () => { const m = wp(0, -.6, 1.2); burst(m, u, .8, { n: 60, r: 260, c: ['#cff4ff', '#fff', '#8effe0'], d: 1.2 }); burst(m, u, 1.9, { n: 50, r: 300, c: ['#cff4ff', '#fff', '#8effe0'], d: 1.2 }); say(L2('FRESH SAANS', 'FRESH BREATH'), W / 2, H * .07, u, .7, '#8fe8ff', 36); }; }; };
 /* 22. follow + healthy throat + disclaimer */
 S.end = () => (u, t) => { const B = mo(); B.set(t, { st: [0, 0, 0, 0, 0, 0] }); const c = u < 3.5 ? cam(u, 3.5, [-1.2, .5, 5.8, 0, .25, -.3, 40, .03], [.9, .5, 6.0, 0, .30, -.3, 40, -.02]) : cam(u - 3.5, 4.5, [.9, .5, 6.0, 0, .30, -.3, 40, -.02], [-1.0, .6, 6.4, 0, .30, -.3, 40, .02]); D3(B.s, t, c, { ap: 2 }); return () => follow(u, t, .4); };
+S.hook = opening(S.hook, { room: 'bath:f', d: 1.0, face: u => ({ wide: 1, sad: .6, pain: .3 }), arms: (h, V, u) => { const k = ss(.0, .25, u); h.arm('R', V(mix(-1.6, -.75, k), mix(-2.6, -.95, k), 1.25), V(-1, -.6, 0), V(.9, .35, .15)); } });
 run(S);

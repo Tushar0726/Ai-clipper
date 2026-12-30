@@ -38,10 +38,6 @@
    "",
    ""
   ],
-  "city": [
-   "",
-   ""
-  ],
   "trio": [
    "",
    ""
@@ -123,16 +119,31 @@
  "sfx": {
   "hook": [
    [
-    0.3,
+    0.03,
+    "boom",
+    1.0
+   ],
+   [
+    0.1,
+    "alarm",
+    0.7
+   ],
+   [
+    1.23,
     "pop"
    ],
    [
-    1.2,
+    1.92,
     "pop"
    ],
    [
-    1.3,
+    2.0,
     "heart"
+   ],
+   [
+    1,
+    "boom",
+    0.8
    ]
   ],
   "reveal": [
@@ -286,38 +297,19 @@
   ],
   "paper": [
    [
-    0.55,
-    "paper"
+    0.3,
+    "ticks",
+    1
    ],
    [
-    1.05,
-    "paper"
+    1.15,
+    "boom",
+    1
    ],
    [
-    1.5,
-    "boom"
-   ],
-   [
-    1.55,
-    "ticks"
-   ]
-  ],
-  "city": [
-   [
-    0.35,
-    "pop"
-   ],
-   [
-    1.2,
-    "pop"
-   ],
-   [
-    2.05,
-    "pop"
-   ],
-   [
-    2.8,
-    "pop"
+    1.3,
+    "chord",
+    0.8
    ]
   ],
   "trio": [
@@ -542,5 +534,81 @@
    ]
   ]
  },
- "cuts": false
+ "cuts": false,
+ "theme": {
+  "bg": "#5a4a0c",
+  "floor": [
+   ".16,.22,.10",
+   ".24,.31,.15"
+  ]
+ },
+ "board": {
+  "bg": "#fffbe6",
+  "ink": "#2a4a10",
+  "bar": "#f0a010",
+  "box": "#4a9a2a",
+  "frame": "#4a9a2a",
+  "hi": "LIVER PLAN",
+  "en": "LIVER PLAN"
+ },
+ "pal": {
+  "kitchen": {
+   "door": "#5a9a4a",
+   "wood": "#8a6a3a"
+  },
+  "office": {
+   "low": "#5a7a3a",
+   "up": "#f4f0d8",
+   "acc": "#f0a010"
+  },
+  "gym": {
+   "low": "#4a6a2a",
+   "acc": "#f0b010"
+  },
+  "clinic": {
+   "low": "#7ab060",
+   "up": "#f6f8e6",
+   "acc": "#e8a020",
+   "cur": "#d0e8a0",
+   "tile": [
+    "#b8c8a0",
+    "#a8b890"
+   ]
+  },
+  "living": {
+   "low": "#5a7a3a",
+   "up": "#f0e8c0",
+   "acc": "#e8a020"
+  },
+  "body": {
+   "col": "#3a2408",
+   "l1": "#ffc050",
+   "l2": "#ff7030"
+  }
+ },
+ "place": {
+  "hook": "office:m",
+  "reveal": "body",
+  "silent": "body",
+  "myth": "living:p",
+  "sugar": "kitchen:t",
+  "more": "gym:p",
+  "cell": "none",
+  "noidea": "clinic:m",
+  "paper": "kitchen:t",
+  "trio": "kitchen:p",
+  "layer": "body",
+  "grade": "clinic:p",
+  "signal": "office:m",
+  "ignore": "body",
+  "red": "clinic:p",
+  "powder": "kitchen:t",
+  "check": "kitchen:p",
+  "heal": "body",
+  "cta": "park:p",
+  "edu": "clinic:p",
+  "visit": "clinic:m",
+  "end": "park:p"
+ },
+ "level": 1
 }

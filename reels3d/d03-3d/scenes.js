@@ -5,7 +5,9 @@ import { inst } from '/jaw3.js';
 import { x, Z, pr, T, line, glowAt, tag, flash, jolt } from '/gfx2d.js';
 import { rings, burst, cross, check, stamp, alarm, follow, fract } from '/ov3.js';
 import { L2, lathe, canT, cam, D3, wp, rrect, noSign, paper, ring, city, checklist, thermo, clock, strip, hospital, glassM, pose, man, run } from '/kit3.js';
-import { torso, tube } from '/gut3.js';
+import { torso, tube, gut } from '/gut3.js';
+import { organs, manTorso } from '/organs3.js';
+import { opening, hundred, big } from '/hook3.js';
 import { stoneG, stoneM, gallCut, biliary, stomach, eyeball, screen, usound, probe, fried, salad, heat } from '/organ3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
@@ -15,7 +17,7 @@ const lit = (s, k = 2.2) => { const q = s.userData; q.k.position.set(-3, 6, 8); 
 let GS; const gall = () => { if (GS) return GS; reseed(12); const s = lit(dark('#fff1df', '#8fc0ff', '#13202c')), d = dust(s, 130, '#ffe0a8', [5, 5, 4], .03), B = gallCut(s), cr = inst(B.g, new THREE.OctahedronGeometry(1, 0).scale(.45, 1, .45), phys({ color: '#fff2c0', roughness: .08, clearcoat: 1, emissive: '#ffd870', emissiveIntensity: .35 }), 150), CD = Array.from({ length: 150 }, () => [R(.06, .50), sqrt(R(0, 1)) * .85 * (R(0, 1) < .5 ? -1 : 1), R(-.35, .05), R(.025, .06), R(0, 6.3), R(.5, 1.4)]); return GS = { s, B, CD, cr, set(t, o) { d(t); B.set(t, o); cr(() => null); } }; };
 const PC = gall().B.at(.575)[0], PL = [PC.x, PC.y, .2];
 /* body with liver and gallbladder */
-let BS; const body = () => { if (BS) return BS; reseed(11); const s = dark('#fff1df', '#8fc0ff', '#13202c'), { k, f } = s.userData; k.position.set(-4.5, 6, 7); k.intensity = 2.2; f.intensity = .7; s.environmentIntensity = .5; const d = dust(s, 130, '#ffd9b8', [5, 5, 4], .03), b = biliary(s), to = torso(s), L = new THREE.PointLight('#ffa030', 0, 3); s.add(L); b.g.scale.setScalar(.50); b.g.position.set(-.42, .40, .10); return BS = { s, b, to, L, U: to.m.uniforms, set(t, o = {}) { d(t); L.intensity = 0; to.m.uniforms.uB.value = 0; b.set(t, o); } }; };
+let BS; const body = () => { if (BS) return BS; reseed(11); const s = dark('#fff1df', '#8fc0ff', '#13202c'), { k, f } = s.userData; k.position.set(-4.5, 6, 7); k.intensity = 2.2; f.intensity = .7; s.environmentIntensity = .5; const d = dust(s, 130, '#ffd9b8', [5, 5, 4], .03), b = biliary(s), to = manTorso(s), gu = gut(s), og = organs(s), L = new THREE.PointLight('#ffa030', 0, 3); s.add(L); b.g.scale.setScalar(.50); b.g.position.set(-.42, .40, .10); og.V_.visible = og.gb.visible = false; return BS = { s, b, to, L, U: to.m.uniforms, set(t, o = {}) { d(t); L.intensity = 0; to.set({ pain: o.ok ? 0 : .8, smile: o.ok ? 1 : 0 }); og.set(t); gu.set(t, {}); to.m.uniforms.uB.value = 0; b.set(t, o); } }; };
 const GP = V(-1.0, .42, .95);
 
 /* 1. stones pop up inside */
@@ -34,7 +36,7 @@ S.vomit = () => { reseed(33); const s = lit(dark('#fff0de', '#8fc0ff', '#16221a'
 /* 7. the attack */
 S.attack = () => (u, t) => { const G = gall(), w = abs(sin(u * 3.4)); G.set(t, { lv: .7, pg: 1, sq: w, hot: .75 + .25 * w, th: .20 + .06 * ss(0, 2, u) }); const tr = .014 * sin(t * 53) * w, c = cam(u, 3.5, [.9, 1.3, 3.9, .1, .75, 0, 40, .06], [-1.6, .5, 6.4, -.55, -.05, 0, 40, -.04], [tr, tr]); D3(G.s, t, c, { ap: 6, glow: .55 }); return () => { rings(wp(...PL), u, .1, { r: 260, n: 4, gap: .45 }); alarm(u, .3, 4); say(L2('PATHRI KA ATTACK', 'GALLSTONE ATTACK'), W / 2, H * .10, u, .5, '#ff4a34', 36); }; };
 /* 8. study */
-S.paper = paper({ title: 'GALLSTONES WORLDWIDE', src: 'Wang et al., Clin Gastroenterol Hepatol 2024', hl: ['6.1% of people have gallstones', '(115 studies, 32.6 million people)'], hw: [900, 940], dots: 6, ov: v => { ring(W / 2, H * .22, 108, v, 6.1, L2('LOGON KO PATHRI HAI', 'OF PEOPLE HAVE STONES')); T(L2('115 STUDIES, 3.26 CRORE LOG', '115 STUDIES, 32.6 MILLION PEOPLE'), W / 2, H * .22 + 186 * Z, 26, { k: back((v - .6) / .22) }); T('Source: Wang et al., Clin Gastroenterol Hepatol 2024 (worldwide)', W / 2, H * .22 + 218 * Z, 14, { a: ss(.7, 1, v), f: 'Inter', ow: .1 }); } });
+S.paper = hundred({ icon: 'stone', hits: 6, col: '#5f9a3a', hot: '#ffc21a', at: i => [(i % 10 - 4.5) * .46, -.92, ((i / 10 | 0) - 5) * .46], size: .72, floor: -1.2, cams: [[1.2, 3.4, 4.4, 0, -.7, -.3, 38, 0], [-.8, 2.6, 5.0, 0, -.2, -.3, 38, 0]], ov: v => big(v, '6.1%', L2('LOGON KO PATHRI HAI', 'OF PEOPLE HAVE STONES'), L2('115 STUDIES, 3.26 CRORE LOG', '115 STUDIES, 32.6 MILLION PEOPLE'), 'Source: Wang et al., 2024 (worldwide)') });
 /* 9. map */
 S.city = city(g => { const p = probe(g); p.scale.setScalar(.26); p.position.y = .50; p.rotation.y = .5; });
 /* 10. what the gallbladder does */
@@ -66,5 +68,6 @@ S.nomed = () => { reseed(40); const s = dark('#fff2e4', '#9cc0ff', '#141c28'), d
 /* 22. caught in time */
 S.safe = () => { reseed(41); const s = dark('#fffbe8', '#a0e0ff', '#12281f'), d = dust(s, 140, '#e8ffd8', [5, 5, 3], .03); table(s, -1.35); s.environmentIntensity = .55; const p = salad(s), wm = phys({ color: '#e8f6ff', transparent: true, opacity: .25, roughness: .02, clearcoat: 1, envMapIntensity: 4, depthWrite: false, side: 2 }), g = new THREE.Group(); s.add(g); mesh(new THREE.CylinderGeometry(.42, .34, 1.35, 40, 1, true), wm, g, false).position.y = .68; const w = mesh(new THREE.CylinderGeometry(.385, .33, .95, 40), phys({ color: '#7ac8f0', transparent: true, opacity: .45, roughness: .04, clearcoat: 1, depthWrite: false }), g, false); w.position.y = .50; return (u, t) => { d(t); const k = back((u - .05) / .4); p.position.set(-.15, -1.27 + 2.2 * (1 - k), .3); p.rotation.y = .35 * u; g.position.set(1.35, -1.33 + 2.6 * (1 - back((u - .35) / .35)), -1.1); g.scale.setScalar(1.15); const c = cam(u, 3.5, [1.4, 2.6, 5.4, .1, -.95, 0, 38, .03], [-1.0, 1.7, 5.4, .1, -.9, 0, 38, -.03]); D3(s, t, c, { floor: -1.35, refl: .7, exp: 1.15 }); return () => { burst([W / 2, H * .3], u, .7, { n: 50, r: 260, c: ['#8effc0', '#ffffff', '#ffe08a'], d: 1.2 }); check(W / 2, H * .15, 44 * Z, u, .7, 20); }; }; };
 /* 23. follow + disclaimer */
-S.end = () => (u, t) => { const B = body(); B.set(t); B.U.uQ.value.copy(GP); B.U.uC.value.setRGB(.1, 1, .5); B.U.uR.value = 4; B.U.uB.value = .35 + .15 * sin(t * 3); const c = u < 3 ? cam(u, 3, [-2.6, .6, 5.6, -.4, .35, .1, 38, .03], [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02]) : cam(u - 3, 4.5, [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02], [-1.4, 1.2, 7.6, 0, .35, 0, 38, .01]); D3(B.s, t, c, { exp: 1.1, glow: .55, ap: 2 }); return () => follow(u, t, .4); };
+S.end = () => (u, t) => { const B = body(); B.set(t, { ok: 1 }); B.U.uQ.value.copy(GP); B.U.uC.value.setRGB(.1, 1, .5); B.U.uR.value = 4; B.U.uB.value = .35 + .15 * sin(t * 3); const c = u < 3 ? cam(u, 3, [-2.6, .6, 5.6, -.4, .35, .1, 38, .03], [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02]) : cam(u - 3, 4.5, [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02], [-1.4, 1.2, 7.6, 0, .35, 0, 38, .01]); D3(B.s, t, c, { exp: 1.1, glow: .55, ap: 2 }); return () => follow(u, t, .4); };
+S.hook = opening(S.hook, { room: 'living:f', d: 1.0, face: u => ({ pain: 1, yell: .9 * ss(.05, .2, u) }), arms: (h, V, u) => h.arm('R', V(-.55, -2.35, 1.35), V(-1, -.2, -.3), V(1, .1, .1)) });
 run(S);

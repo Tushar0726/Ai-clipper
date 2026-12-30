@@ -38,10 +38,6 @@
    "",
    ""
   ],
-  "city": [
-   "",
-   ""
-  ],
   "race": [
    "",
    ""
@@ -128,25 +124,40 @@
  "sfx": {
   "hook": [
    [
-    0.15,
+    0.03,
+    "boom",
+    1.0
+   ],
+   [
+    0.1,
+    "alarm",
+    0.7
+   ],
+   [
+    1.12,
     "pop"
    ],
    [
-    0.2,
+    1.15,
     "heart"
    ],
    [
-    1.05,
+    1.81,
     "boom",
     1.2
    ],
    [
-    1.1,
+    1.85,
     "alarm"
    ],
    [
-    1.15,
+    1.88,
     "pop"
+   ],
+   [
+    1,
+    "boom",
+    0.8
    ]
   ],
   "reveal": [
@@ -281,38 +292,19 @@
   ],
   "paper": [
    [
-    0.55,
-    "paper"
+    0.3,
+    "ticks",
+    1
    ],
    [
-    1.05,
-    "paper"
+    1.15,
+    "boom",
+    1
    ],
    [
-    1.5,
-    "boom"
-   ],
-   [
-    1.55,
-    "ticks"
-   ]
-  ],
-  "city": [
-   [
-    0.35,
-    "pop"
-   ],
-   [
-    1.2,
-    "pop"
-   ],
-   [
-    2.05,
-    "pop"
-   ],
-   [
-    2.8,
-    "pop"
+    1.3,
+    "chord",
+    0.8
    ]
   ],
   "race": [
@@ -588,5 +580,82 @@
    ]
   ]
  },
- "cuts": false
+ "cuts": false,
+ "theme": {
+  "bg": "#5a1420",
+  "floor": [
+   ".16,.05,.07",
+   ".24,.09,.11"
+  ]
+ },
+ "board": {
+  "bg": "#ffffff",
+  "ink": "#b00d1c",
+  "bar": "#111111",
+  "box": "#b00d1c",
+  "frame": "#c01020",
+  "hi": "BE FAST",
+  "en": "BE FAST"
+ },
+ "pal": {
+  "living": {
+   "low": "#7a2030",
+   "up": "#e8d0c4",
+   "acc": "#2f5a8a",
+   "acc2": "#f0c070"
+  },
+  "bed": {
+   "low": "#6a2434",
+   "up": "#d8b0a8",
+   "acc": "#c04050",
+   "cur": "#8a3040"
+  },
+  "clinic": {
+   "low": "#c05060",
+   "up": "#f6e8e6",
+   "acc": "#c03040",
+   "cur": "#f0b8b0",
+   "tile": [
+    "#c8b0b0",
+    "#b8a0a0"
+   ]
+  },
+  "kitchen": {
+   "door": "#a84848"
+  },
+  "body": {
+   "col": "#4a0a10"
+  },
+  "nerves": {
+   "col": "#26081c",
+   "a": "#ff5a6a",
+   "b": "#ffb05a"
+  }
+ },
+ "place": {
+  "hook": "living:m",
+  "reveal": "nerves",
+  "cells": "nerves",
+  "face": "living:f",
+  "tired": "bed:p",
+  "arm": "living:m",
+  "speech": "living:f",
+  "signs": "clinic:p",
+  "paper": "nerves",
+  "race": "clinic:p",
+  "mech": "body",
+  "bleed": "body",
+  "nomed": "clinic:p",
+  "fast": "living:p",
+  "call": "living:p",
+  "nofood": "kitchen:p",
+  "gone": "living:f",
+  "mini": "body",
+  "check": "clinic:p",
+  "early": "nerves",
+  "minute": "clinic:p",
+  "end": "nerves",
+  "go": "street"
+ },
+ "level": 1
 }

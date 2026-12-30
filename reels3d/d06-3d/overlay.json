@@ -42,10 +42,6 @@
    "",
    ""
   ],
-  "city": [
-   "",
-   ""
-  ],
   "risk1": [
    "",
    ""
@@ -123,24 +119,39 @@
  "sfx": {
   "hook": [
    [
-    0.35,
+    0.03,
+    "boom",
+    1.0
+   ],
+   [
+    0.1,
+    "alarm",
+    0.7
+   ],
+   [
+    1.27,
     "pop"
    ],
    [
-    0.63,
+    1.48,
     "pop"
    ],
    [
-    0.9,
+    1.69,
     "pop"
    ],
    [
-    1.4,
+    2.08,
     "boom"
    ],
    [
-    1.45,
+    2.12,
     "alarm"
+   ],
+   [
+    1,
+    "boom",
+    0.8
    ]
   ],
   "hope": [
@@ -272,38 +283,19 @@
   ],
   "paper": [
    [
-    0.55,
-    "paper"
+    0.3,
+    "ticks",
+    1
    ],
    [
-    1.05,
-    "paper"
+    1.15,
+    "boom",
+    1
    ],
    [
-    1.5,
-    "boom"
-   ],
-   [
-    1.55,
-    "ticks"
-   ]
-  ],
-  "city": [
-   [
-    0.35,
-    "pop"
-   ],
-   [
-    1.2,
-    "pop"
-   ],
-   [
-    2.05,
-    "pop"
-   ],
-   [
-    2.8,
-    "pop"
+    1.3,
+    "chord",
+    0.8
    ]
   ],
   "risk1": [
@@ -525,5 +517,78 @@
    ]
   ]
  },
- "cuts": false
+ "cuts": false,
+ "theme": {
+  "bg": "#5a2a5c",
+  "floor": [
+   ".30,.20,.28",
+   ".40,.28,.36"
+  ]
+ },
+ "board": {
+  "bg": "#fff6fa",
+  "ink": "#5a1a48",
+  "bar": "#ff5a9a",
+  "box": "#ff5a9a",
+  "frame": "#ffd0e2",
+  "hi": "4 AADATEIN",
+  "en": "4 HABITS"
+ },
+ "pal": {
+  "bath": {
+   "low": "#e88ab0",
+   "up": "#fdf0f4",
+   "acc": "#7a4ad0",
+   "fl": "#d8a0b8",
+   "wood": "#c89060"
+  },
+  "office": {
+   "low": "#8a4a80",
+   "up": "#f2e4ee",
+   "acc": "#ff5a9a"
+  },
+  "clinic": {
+   "low": "#d080b0",
+   "up": "#fbeef4",
+   "acc": "#a04a90",
+   "cur": "#f0b0d0",
+   "tile": [
+    "#d8b8cc",
+    "#caa8be"
+   ]
+  },
+  "kitchen": {
+   "door": "#c87aa8"
+  },
+  "body": {
+   "col": "#4a1030",
+   "l1": "#ff80a0",
+   "l2": "#a050ff"
+  }
+ },
+ "place": {
+  "hook": "body",
+  "hope": "bath:p",
+  "stop": "park:p",
+  "signal": "body",
+  "myth": "office:m",
+  "press": "body",
+  "swell": "body",
+  "symp": "office:m",
+  "shame": "clinic:m",
+  "paper": "bath:p:-1.9",
+  "risk1": "bath:m",
+  "risk2": "office:p",
+  "good": "kitchen:p",
+  "notall": "clinic:p",
+  "strain": "body",
+  "burn": "body",
+  "lump": "body",
+  "red1": "bath:p",
+  "red2": "clinic:p",
+  "health": "clinic:m",
+  "check": "bath:p",
+  "end": "body"
+ },
+ "level": 1
 }
