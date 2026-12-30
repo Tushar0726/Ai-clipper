@@ -1,5 +1,6 @@
 // node render.js            -> out/power-chain.mp4 (silent frames piped to ffmpeg)
 // node render.js 0.5 1.5    -> still frames at those times
+// node render.js --redo 7-9.2 18-19.1 -> re-render only those seconds, then re-encode
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { chromium } = require('playwright'), esbuild = require('esbuild');
 const FPS = 60, DURATION = 30, WORKERS = 4, OUT = path.join(__dirname, 'out');
@@ -17,16 +18,18 @@ const FPS = 60, DURATION = 30, WORKERS = 4, OUT = path.join(__dirname, 'out');
     await p.addScriptTag({ content: js }); await p.waitForFunction('window.ready'); return p;
   };
   const shot = async (p, t) => Buffer.from((await p.evaluate((x) => window.frame(x), t)).split(',')[1], 'base64');
-  const times = process.argv.slice(2).map(Number);
+  const redo = process.argv[2] === '--redo' ? process.argv.slice(3).map((r) => r.split('-').map(Number)) : null;
+  const times = redo ? [] : process.argv.slice(2).map(Number);
   if (times.length) {
     const p = await open();
     for (const t of times) { const s = Date.now(); fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await shot(p, t)); console.log(t, Date.now() - s, 'ms'); }
   } else {
-    const dir = path.join(OUT, 'frames'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
-    const n = FPS * DURATION; let next = 0;
+    const dir = path.join(OUT, 'frames'); if (!redo) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir); }
+    const todo = Array.from({ length: FPS * DURATION }, (_, i) => i).filter((i) => !redo || redo.some(([a, b]) => i / FPS >= a && i / FPS <= b));
+    const n = todo.length; let next = 0;
     await Promise.all(Array.from({ length: WORKERS }, async () => {
       const p = await open();
-      while (next < n) { const i = next++; fs.writeFileSync(path.join(dir, String(i).padStart(5, '0') + '.jpg'), await shot(p, i / FPS)); if (i % 300 === 0) console.log('frame', i); }
+      while (next < n) { const i = todo[next++]; fs.writeFileSync(path.join(dir, String(i).padStart(5, '0') + '.jpg'), await shot(p, i / FPS)); if (i % 300 === 0) console.log('frame', i); }
     }));
     const audio = path.join(OUT, 'audio.wav'), a = fs.existsSync(audio) ? ['-i', audio, '-c:a', 'aac', '-b:a', '256k'] : [];
     const args = ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%05d.jpg'), ...a, '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',

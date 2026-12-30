@@ -360,7 +360,7 @@ const docHand = group();
   cap(g, P.glove, V(2.2, -0.25, 0.25), V(1.72, -0.16, 0.38), 0.17); cap(g, P.glove, V(1.72, -0.16, 0.38), V(1.38, 0.02, 0.28), 0.15);
   cap(g, P.glove, V(2.8, 0.05, 0), V(3.5, -0.2, 0), 0.46);
   const cuff = add(g, new THREE.TorusGeometry(0.46, 0.09, 14, 40), P.glove); cuff.position.set(3.75, -0.28, 0); cuff.rotation.set(0, Math.PI / 2, 0); cuff.rotation.z = 0;
-  cap(g, P.skin, V(3.7, -0.27, 0), V(7.5, -1.6, 0), 0.4);
+  cap(g, P.skin, V(3.7, -0.27, 0), V(16, -4.7, 0), 0.4);
 }
 // Gloved thumbs-up. Origin is the fist; the arm leaves to the right.
 const thumb = group();
