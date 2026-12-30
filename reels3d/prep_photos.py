@@ -23,6 +23,7 @@ for n in sys.argv[3:]:
         if kind=='ball': a=a[0]; m=cv2.GaussianBlur(ell(a),(0,0),5); e=ell(a,1.12)
         elif kind=='cut': a=a[0]; m=cv2.GaussianBlur(cut(im,ell(a)),(0,0),1.1); e=cv2.dilate(m,np.ones((3,3)),iterations=9)
         elif kind=='poly': a=a[0]; m=cv2.GaussianBlur(cut(im,poly(a)),(0,0),1.3); e=cv2.dilate(m,np.ones((3,3)),iterations=10)
+        elif kind=='mask': a=a[0]; m=cv2.GaussianBlur(cv2.erode(poly(a),np.ones((3,3))),(0,0),1.6); e=cv2.dilate(poly(a),np.ones((3,3)),iterations=10)
         elif kind=='tube': t=tube(*a); m=cv2.GaussianBlur(t,(0,0),2.2); e=cv2.dilate(t,np.ones((3,3)),iterations=9)
         if (m>40).sum()<150: print(n,nm,'EMPTY'); continue
         ys,xs=np.where(m>4); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1; cv2.imwrite(f'{OUT}/{n}_{nm}.png',np.dstack([im[y0:y1,x0:x1],m[y0:y1,x0:x1]])); meta.append(dict(n=nm,x=int(x0),y=int(y0),w=int(x1-x0),h=int(y1-y0),d=round(float(np.median(D[m>128])),3)))
@@ -44,4 +45,4 @@ for n in sys.argv[3:]:
     cv2.imwrite(f'{OUT}/{n}_d.png',np.dstack([(cv2.GaussianBlur(bd,(0,0),3)*255),(cv2.resize(ex,(W,H),interpolation=2)*255),(fg*255)]).clip(0,255).astype(np.uint8))
     # surface normals from the float depth (the 8-bit map would show contour lines)
     q=cv2.GaussianBlur(cv2.resize(D,(576,1024),interpolation=3).astype(np.float32),(0,0),3.2); gx=cv2.Sobel(q,cv2.CV_32F,1,0,ksize=3)/8; gy=cv2.Sobel(q,cv2.CV_32F,0,1,ksize=3)/8; N=np.dstack([-gx,gy,np.full_like(q,.014)]); N/=np.linalg.norm(N,axis=2,keepdims=True); cv2.imwrite(f'{OUT}/{n}_n.png',((N[:,:,::-1]*.5+.5)*255+np.random.default_rng(1).uniform(-.5,.5,N.shape)).round().clip(0,255).astype(np.uint8))
-    json.dump(meta,open(f'{OUT}/{n}.json','w')); print(n,len(meta),end=' ',flush=True)
+    json.dump(meta,open(f'{OUT}/{n}.json','w')); print(n,len(meta),end=' ',flush=True); import subprocess; subprocess.run([sys.executable,"solid.py",T,n],check=True)
