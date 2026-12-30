@@ -1,43 +1,43 @@
-[shocked] Bhai, patle ho? Phir bhi khush mat hona...
+[serious] हर वक़्त थकान रहती है, पेट भारी लगता है?
 
-[shocked] ...tumhare liver par charbi jam rahi ho sakti hai!
+[urgent] पतले हो, तब भी लिवर में चर्बी हो सकती है।
 
-[urgent] Aur sabse khatarnaak baat, shuru mein dard bhi nahi hota!
+[whispers] और सबसे ख़तरनाक बात... शुरू में दर्द भी नहीं होता।
 
-[curious] Tum sochte ho fatty liver sirf sharab peene walon ko hota hai, hai na?
+[curious] तुम सोचते हो, ये सिर्फ़ शराब पीने वालों को होता है?
 
-[serious] Nahi bhai, zyada meetha, cold drink...
+[serious] नहीं। ज़्यादा मीठा, कोल्ड ड्रिंक...
 
-[serious] ...motapa aur diabetes bhi wajah ban sakte hain.
+[serious] ...मोटापा और डायबिटीज़ भी वजह बन सकते हैं।
 
-[dramatic] Liver ke cells ke andar chhoti-chhoti charbi ki boondein jamne lagti hain.
+[dramatic] लिवर की सेल्स के अंदर चर्बी की छोटी-छोटी बूँदें जमने लगती हैं।
 
-[whispers] Aur report aane tak tumhe pata bhi nahi chalta.
+[whispers] और रिपोर्ट आने तक तुम्हें पता भी नहीं चलता।
 
-[confident] Research kehti hai, India mein har das mein se lagbhag chaar adults ko fatty liver hai!
+[confident] रिसर्च कहती है, इंडिया में हर दस में से लगभग चार एडल्ट्स को फैटी लिवर है!
 
-[dramatic] Delhi, Mumbai, Lucknow aur Patna mein yeh case tezi se badh rahe hain.
+[dramatic] दिल्ली, मुंबई, लखनऊ और पटना में ये केस तेज़ी से बढ़ रहे हैं।
 
-[excited] Doctors bolte hain, weight, sugar aur cholesterol, teeno ko saath mein dekho!
+[confident] डॉक्टर बोलते हैं, वज़न, शुगर और कोलेस्ट्रॉल, तीनों को साथ में देखो।
 
-[serious] Dhyaan nahi diya, toh liver par charbi badhti hi jaati hai.
+[serious] ध्यान नहीं दिया, तो लिवर पर चर्बी बढ़ती ही जाती है।
 
-[firm] Lekin grade sunke ghabrana nahi, sahi jaanch aur salah zaroori hai.
+[firm] लेकिन ग्रेड सुनकर घबराना नहीं, सही जाँच और सलाह ज़रूरी है।
 
-[pained] Thakaan, pet ke right side bhaari-pan, yeh signal ho sakte hain, par hamesha nahi.
+[pained] थकान, पेट के राइट साइड भारीपन, ये सिग्नल हो सकते हैं, पर हमेशा नहीं।
 
-[scared] Agar ise lambe samay ignore kiya, sujan aur liver damage ka risk badh sakta hai.
+[scared] लंबे समय तक इग्नोर किया, तो सूजन और लिवर डैमेज का रिस्क बढ़ सकता है।
 
-[urgent] Aankhon ya skin mein peelapan, ya tez dard ho, toh turant doctor ko dikhao!
+[urgent] आँखों या स्किन में पीलापन, या तेज़ दर्द हो, तो तुरंत डॉक्टर को दिखाओ।
 
-[serious] Koi jadui powder liver saaf nahi karta bhai, sach yahi hai.
+[firm] कोई जादुई पाउडर लिवर साफ़ नहीं करता, सच यही है।
 
-[hopeful] Meetha kam, roz chalo... weight control karo, sugar aur lipid test karwao.
+[hopeful] मीठा कम करो, रोज़ चलो... वज़न कंट्रोल करो, शुगर और लिपिड टेस्ट करवाओ।
 
-[hopeful] Achhi baat ye hai, shuru mein pakda toh liver theek ho sakta hai.
+[hopeful] अच्छी बात ये है, शुरू में पकड़ा तो लिवर ठीक हो सकता है।
 
-[excited] Checklist save karo, aur body ki sachchai ke liye Avyukt Clips ko follow karo!
+[excited] चेकलिस्ट सेव करो, और बॉडी की सच्चाई के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
 
-[firm] Yeh sirf education hai, ilaaj nahi.
+[firm] ये सिर्फ़ जानकारी है, इलाज नहीं।
 
-[firm] Report ho toh doctor se salah lo.
+[firm] रिपोर्ट हो तो डॉक्टर से सलाह लो।

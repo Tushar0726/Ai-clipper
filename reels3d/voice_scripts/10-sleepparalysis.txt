@@ -1,45 +1,45 @@
-[scared] Bhai, aadhi raat, aankh khuli, aur shareer hil hi nahi raha!
+[whispers] रात को आँख खुली, और शरीर हिला ही नहीं?
 
-[scared] Cheekhna chahte ho, par awaaz hi nahi nikalti!
+[scared] ऐसा लगा, कमरे में कोई खड़ा है?
 
-[urgent] Ghabrao mat, yeh bhoot nahi hai, yeh sleep paralysis ho sakta hai!
+[firm] घबराओ मत, ये भूत नहीं... स्लीप पैरालिसिस हो सकता है।
 
-[curious] Tum sochte ho koi chhaati par baith gaya hai, hai na?
+[curious] तुम सोचते हो, कोई छाती पर बैठ गया है?
 
-[serious] Asal mein dimaag jaag jata hai...
+[serious] असल में दिमाग जाग जाता है...
 
-[serious] ...par shareer sapne wali band haalat mein rehta hai.
+[serious] ...पर शरीर सपने वाली बंद हालत में ही रहता है।
 
-[dramatic] Isiliye tum dekh sakte ho, sun sakte ho, par haath-pair hila nahi sakte.
+[dramatic] इसीलिए तुम देख सकते हो, सुन सकते हो, पर हाथ-पैर नहीं हिला सकते।
 
-[whispers] Kuch logon ko kamre mein koi khada hua bhi mehsoos hota hai.
+[whispers] और कुछ लोगों को कमरे में किसी का साया भी महसूस होता है।
 
-[confident] Research kehti hai, sau mein lagbhag aath logon ko ye kabhi na kabhi hota hai, students mein aur bhi zyada!
+[confident] रिसर्च कहती है, सौ में लगभग आठ लोगों को ये कभी न कभी होता है, स्टूडेंट्स में और भी ज़्यादा!
 
-[dramatic] Delhi, Mumbai, Lucknow aur Patna ke sleep doctors yahi samjhate hain.
+[dramatic] दिल्ली, मुंबई, लखनऊ और पटना के स्लीप डॉक्टर यही समझाते हैं।
 
-[excited] Neend ki kami, ulta-seedha schedule, stress...
+[serious] नींद की कमी, उल्टा-सीधा शेड्यूल, स्ट्रेस...
 
-[excited] ...aur peeth ke bal sona risk badha sakta hai!
+[serious] ...और पीठ के बल सोना, रिस्क बढ़ा सकता है।
 
-[serious] Dimaag on, body off... bas yahi hai sleep paralysis.
+[dramatic] दिमाग ऑन, बॉडी ऑफ़... बस यही है स्लीप पैरालिसिस।
 
-[firm] Yeh aam taur par kuch second se kuch minute tak rehta hai.
+[firm] ये आम तौर पर कुछ सेकंड से कुछ मिनट तक रहता है।
 
-[pained] Darr ki wajah se dil tez dhadakta hai, aur waqt bahut lamba lagta hai.
+[pained] डर से दिल तेज़ धड़कता है, और वक़्त बहुत लंबा लगता है।
 
-[scared] Lekin din mein zyada neend, achanak girna ya baar-baar aisa ho, toh ignore mat karo!
+[scared] लेकिन दिन में ज़्यादा नींद, अचानक गिरना, या बार-बार ऐसा हो, तो इग्नोर मत करो।
 
-[urgent] Yeh neend ki doosri bimari ka signal ho sakta hai, doctor ko dikhao!
+[urgent] ये नींद की दूसरी बीमारी का सिग्नल हो सकता है, डॉक्टर को दिखाओ।
 
-[serious] Bhai, darr samajh sakta hoon, par jaankari darr ko kam karti hai.
+[hopeful] डर लगना नॉर्मल है, पर जानकारी डर को कम करती है।
 
-[hopeful] Roz ek time par so, phone kam karo... side karwat lo, neend poori karo.
+[hopeful] रोज़ एक टाइम पर सोओ, फ़ोन कम करो... करवट लेकर सोओ, नींद पूरी करो।
 
-[confident] Checklist save karo...
+[confident] चेकलिस्ट सेव करो...
 
-[excited] ...aur body ke raaz ke liye Avyukt Clips ko follow karo!
+[excited] ...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
 
-[firm] Yeh sirf education hai, ilaaj nahi.
+[firm] ये सिर्फ़ जानकारी है, इलाज नहीं।
 
-[firm] Baar-baar ho toh sleep doctor se milo.
+[firm] बार-बार हो तो स्लीप डॉक्टर से मिलो।

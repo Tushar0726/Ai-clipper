@@ -1,47 +1,47 @@
-[shocked] Bhai, tumhare pet mein is waqt pathar ban rahe ho sakte hain, bina kisi dard ke!
+[serious] तला हुआ खाते ही पेट के ऊपर दर्द उठता है?
 
-[urgent] Aur jis din ek pathar nali mein phasa, dard zameen par gira dega!
+[urgent] हर बार एसिडिटी नहीं होती... ये पित्ते की पथरी हो सकती है।
 
-[pained] Raat ko tala khana khaya, phir right side upar dard utha.
+[pained] रात को तला खाना खाया, और राइट साइड ऊपर दर्द शुरू।
 
-[curious] Tum sochte ho acidity hai, gas upar chadh gayi hogi.
+[curious] तुम सोचते हो, गैस ऊपर चढ़ गई होगी।
 
-[serious] Lekin dard kandhe ya peeth tak jaye...
+[serious] लेकिन दर्द कंधे या पीठ तक जाए...
 
-[serious] ...ulti aaye...
+[serious] ...उल्टी आए...
 
-[scared] Toh ye pitte ki pathri ka attack ho sakta hai.
+[scared] तो ये पथरी का अटैक हो सकता है।
 
-[confident] Research kehti hai, duniya mein har sau mein lagbhag chhe logon ko pitte ki pathri hai.
+[confident] रिसर्च कहती है, दुनिया में हर सौ में लगभग छह लोगों को पित्ते की पथरी है।
 
-[dramatic] Delhi, Mumbai, Lucknow, Patna... ultrasound mein ye roz dikhta hai.
+[dramatic] दिल्ली, मुंबई, लखनऊ, पटना... अल्ट्रासाउंड में ये रोज़ दिखता है।
 
-[curious] Pitta khana pachane wala ras rakhta hai, samjhe?
+[curious] पित्ता खाना पचाने वाला रस जमा रखता है।
 
-[serious] Jab ras gaadha ho...
+[serious] जब वो रस गाढ़ा हो जाए...
 
-[serious] ...cholesterol jam ke pathri ban jata hai.
+[serious] ...तो कोलेस्ट्रॉल जमकर पथरी बन जाता है।
 
-[laughs] Matlab tank mein kachra jama, aur pipe band!
+[laughs] मतलब टैंक में कचरा जमा, और पाइप बंद!
 
-[urgent] Dard paanch ghante se zyada, bukhaar...
+[urgent] दर्द पाँच घंटे से ज़्यादा, साथ में बुखार...
 
-[urgent] ...ya aankhein peeli?
+[urgent] ...या आँखें पीली?
 
-[firm] Toh ghar pe mat ruko, turant doctor ko dikhao.
+[firm] तो घर पर मत रुको, तुरंत डॉक्टर को दिखाओ।
 
-[whispers] Aur suno, pathri ghulane ke totke pe bharosa mat karo.
+[whispers] और पथरी घुलाने वाले टोटकों पर भरोसा मत करना।
 
-[serious] Chhoti pathri bina dard ke bhi reh sakti hai.
+[serious] छोटी पथरी बिना दर्द के भी रह सकती है।
 
-[hopeful] Doctor ultrasound dekh ke hi sahi raasta batayega.
+[hopeful] डॉक्टर अल्ट्रासाउंड देखकर ही सही रास्ता बताएगा।
 
-[excited] Checklist! Tala khane ke baad right side dard?
+[excited] चेकलिस्ट। तला खाने के बाद राइट साइड दर्द?
 
-[firm] Ulti, peeth tak dard, ya baar baar attack?
+[firm] उल्टी, पीठ तक दर्द, या बार-बार अटैक?
 
-[confident] Ultrasound karwao, khud se ilaaj mat shuru karo.
+[confident] अल्ट्रासाउंड करवाओ, खुद से इलाज मत शुरू करो।
 
-[hopeful] Time pe pata chala, toh complication bach sakta hai.
+[hopeful] टाइम पर पता चला, तो बड़ी मुसीबत बच सकती है।
 
-[excited] Roz body ke raaz jaanne ke liye Avyukt Clips ko follow karo!
+[excited] रोज़ बॉडी के राज़ जानने के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!

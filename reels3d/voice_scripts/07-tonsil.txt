@@ -1,45 +1,45 @@
-[shocked] Bhai, roz brush karte ho, phir bhi muh se badboo?
+[serious] ब्रश के बाद भी मुँह से बदबू आती है?
 
-[shocked] Gale mein jhaanko, wahan safed pathar chhupe ho sakte hain!
+[whispers] दिक्कत दाँत में नहीं... गले में छुपी हो सकती है।
 
-[urgent] Ruko, brush karne se yeh nahi jayega...
+[urgent] वो सफ़ेद दाने, जो ब्रश से नहीं जाते...
 
-[urgent] ...yeh tonsil stones ho sakte hain!
+[urgent] ...टॉन्सिल स्टोन्स हो सकते हैं।
 
-[curious] Tum sochte ho yeh khana phasa hai ya infection hai, hai na?
+[curious] तुम सोचते हो, खाना फँसा है या इन्फेक्शन है?
 
-[laughs] Thoda khana, thode germs aur dead cells, teeno milke party kar rahe hain!
+[laughs] थोड़ा खाना, थोड़े जर्म्स, थोड़ी डेड सेल्स... तीनों मिलकर पार्टी कर रहे हैं!
 
-[dramatic] Tonsil ke chhote-chhote gaddhon mein yeh jamta hai...
+[dramatic] टॉन्सिल के छोटे-छोटे गड्ढों में ये जमता जाता है...
 
-[dramatic] ...phir sakht dana ban jata hai.
+[dramatic] ...और फिर सख़्त दाना बन जाता है।
 
-[whispers] Aur wahi dana tumhari saans ko chupke se kharab karta hai.
+[whispers] वही दाना तुम्हारी साँस को चुपके से ख़राब करता है।
 
-[confident] Research mein scan kiya, toh sau mein chhiyalis logon ke tonsil mein stone mile!
+[confident] एक रिसर्च में स्कैन किया, तो सौ में छियालीस लोगों के टॉन्सिल में स्टोन मिले!
 
-[confident] Delhi, Mumbai, Lucknow aur Patna ke ENT doctors kya kehte hain?
+[confident] दिल्ली, मुंबई, लखनऊ और पटना के ईएनटी डॉक्टर क्या कहते हैं?
 
-[excited] Baar-baar tonsil infection...
+[serious] बार-बार टॉन्सिल इन्फेक्शन...
 
-[excited] ...aur bade gaddhe wale tonsils mein stones zyada bante hain!
+[serious] ...और गहरे गड्ढे वाले टॉन्सिल में स्टोन ज़्यादा बनते हैं।
 
-[serious] Tonsil ko andar se dekho, gaddhe kitne gehre hote hain.
+[serious] अंदर से देखो, ये गड्ढे कितने गहरे होते हैं।
 
-[firm] Lekin har safed nishan stone nahi hota, infection bhi ho sakta hai.
+[firm] लेकिन हर सफ़ेद निशान स्टोन नहीं होता, इन्फेक्शन भी हो सकता है।
 
-[pained] Gale mein kuch phasa lage, khaansi aaye, kaan mein dard bhi ho sakta hai.
+[pained] गले में कुछ फँसा लगे, खाँसी आए, कान में दर्द भी हो सकता है।
 
-[scared] Agar bukhaar, tez dard ya nigalne mein dikkat ho, toh turant doctor ko dikhao!
+[scared] बुखार, तेज़ दर्द, या निगलने में दिक्कत हो, तो तुरंत डॉक्टर को दिखाओ।
 
-[urgent] Ungli ya pin se nikaaloge, toh khoon aur infection badh sakta hai!
+[urgent] उँगली या पिन से मत निकालना, खून और इन्फेक्शन हो सकता है।
 
-[serious] Bhai, gale ke saath experiment nahi, samajhdaari chahiye.
+[serious] गले के साथ एक्सपेरिमेंट नहीं, समझदारी चाहिए।
 
-[hopeful] Paani piyo, namak paani se gargle karo...
+[hopeful] पानी पियो, नमक पानी से गरारे करो...
 
-[hopeful] ...muh saaf rakho, aur baar-baar ho toh doctor ko dikhao.
+[hopeful] ...मुँह साफ़ रखो, और बार-बार हो तो डॉक्टर को दिखाओ।
 
-[confident] Checklist save karo...
+[confident] चेकलिस्ट सेव करो...
 
-[excited] ...aur body ke raaz ke liye Avyukt Clips ko follow karo!
+[excited] ...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!

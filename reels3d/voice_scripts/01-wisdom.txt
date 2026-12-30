@@ -1,43 +1,43 @@
-[shocked] Bhai, tumhare jabde mein ek daant leta hua ho sakta hai, aur tumhe pata bhi nahi!
+[serious] पीछे वाले दाँत में दर्द हो रहा है?
 
-[urgent] Aur wo chupchaap saamne wale daant ko dhakka maar raha hai!
+[urgent] गोली खाकर मत दबाओ... ये इन्फेक्शन गले तक जा सकता है।
 
-[pained] Isiliye peeche masooda sooj jata hai...
+[pained] पहले पीछे का मसूड़ा सूजता है...
 
-[pained] ...muh khulta nahi hai.
+[pained] ...फिर मुँह खुलना बंद हो जाता है।
 
-[curious] Tum sochte ho, do din mein theek ho jayega, right?
+[curious] तुम सोचते हो, दो दिन में ठीक हो जाएगा?
 
-[serious] Lekin jab daant aadha bahar, aadha andar atka ho...
+[serious] लेकिन जब अक्ल दाढ़ आधी बाहर, आधी अंदर अटकी हो...
 
-[scared] Toh khana phasta hai, bacteria ghusta hai, infection banta hai.
+[scared] तो खाना फँसता है, बैक्टीरिया घुसता है, और इन्फेक्शन बनता है।
 
-[confident] Research kehti hai, duniya mein har chaar mein se ek insaan ki akal daadh phasi hui hai.
+[confident] रिसर्च कहती है, दुनिया में हर चार में से एक इंसान की अक्ल दाढ़ फँसी हुई है।
 
-[dramatic] Delhi, Mumbai, Lucknow, Patna... har jagah dentist yahi dekh rahe hain.
+[dramatic] दिल्ली, मुंबई, लखनऊ, पटना... हर जगह डेंटिस्ट यही देख रहे हैं।
 
-[curious] Aaj kal jabda chhota, lekin daant pure battis chahiye!
+[curious] आजकल जबड़ा छोटा है, लेकिन दाँत पूरे बत्तीस चाहिए।
 
-[laughs] Matlab parking chhoti, aur gaadiyan zyada, jam toh lagega!
+[laughs] मतलब पार्किंग छोटी, गाड़ियाँ ज़्यादा... जाम तो लगेगा!
 
-[serious] X-ray mein dikhta hai daant leta hua hai, ya jad nas ke paas hai.
+[serious] एक्स-रे में दिखता है, दाँत टेढ़ा है या जड़ नस के पास है।
 
-[urgent] Agar dard kaan tak jaye, bukhaar aaye, ya soojan badhe...
+[urgent] अगर दर्द कान तक जाए, बुखार आए, या सूजन बढ़े...
 
-[firm] Toh ghar pe namak paani se kaam nahi chalega, bhai.
+[firm] तो सिर्फ़ नमक पानी से काम नहीं चलेगा।
 
-[whispers] Aur haan, bina doctor ke antibiotic bilkul mat lena.
+[whispers] और हाँ, बिना डॉक्टर के एंटीबायोटिक बिल्कुल मत लेना।
 
-[serious] Har tedhi akal daadh nikalna zaroori nahi hota.
+[serious] हर टेढ़ी अक्ल दाढ़ निकालना ज़रूरी नहीं होता।
 
-[hopeful] Kuch seedhi nikal aati hain, kuch ko doctor sirf watch karte hain.
+[hopeful] कुछ सीधी निकल आती हैं, कुछ पर डॉक्टर सिर्फ़ नज़र रखते हैं।
 
-[excited] Checklist suno! Dard teen din se zyada?
+[excited] चेकलिस्ट सुनो। दर्द तीन दिन से ज़्यादा?
 
-[firm] Muh khulna kam? Soojan ya badbu? Dentist ko dikhao.
+[firm] मुँह कम खुल रहा है? सूजन या बदबू? डेंटिस्ट को दिखाओ।
 
-[confident] X-ray karwao, phir hi decide hoga nikalna hai ya nahi.
+[confident] एक्स-रे करवाओ, तभी पता चलेगा निकालना है या नहीं।
 
-[hopeful] Time pe dikha diya, toh bada dard bach sakta hai.
+[hopeful] टाइम पर दिखा दिया, तो बड़ा दर्द बच सकता है।
 
-[excited] Aisi body ki baatein roz chahiye, toh Avyukt Clips ko follow karo!
+[excited] ऐसी बॉडी की बातें रोज़ चाहिए, तो अव्युक्त क्लिप्स को फ़ॉलो करो!

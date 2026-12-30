@@ -1,47 +1,47 @@
-[shocked] Bhai, pet ke is dard ko gas samjha, toh jaan ja sakti hai!
+[serious] पेट में राइट साइड, नीचे दर्द हो रहा है?
 
-[urgent] Kyunki andar ek chhoti si nali phatne wali ho sakti hai!
+[urgent] इसे गैस मत समझना... अंदर अपेंडिक्स फट सकता है।
 
-[pained] Pehle dard nabhi ke paas hota hai...
+[pained] शुरू में दर्द नाभि के पास होता है...
 
-[pained] ...phir right side neeche jaata hai.
+[pained] ...फिर राइट साइड नीचे चला जाता है।
 
-[curious] Tum sochte ho gas hai, khana heavy ho gaya hoga.
+[curious] तुम सोचते हो, खाना हैवी हो गया होगा।
 
-[serious] Lekin saath mein ulti, bukhaar, bhookh gayab ho jaye...
+[serious] लेकिन साथ में उल्टी, बुखार, और भूख गायब हो जाए...
 
-[scared] Toh ye sirf gas nahi, appendix ki soojan ho sakti hai.
+[scared] तो ये अपेंडिक्स की सूजन हो सकती है।
 
-[confident] America ki research kehti hai, sau mein lagbhag saat-aath logon ko ye kabhi na kabhi hota hai.
+[confident] अमेरिका की रिसर्च कहती है, सौ में लगभग सात-आठ लोगों को ये कभी न कभी होता है।
 
-[dramatic] Delhi, Mumbai, Lucknow, Patna... emergency mein ye case roz aata hai.
+[dramatic] दिल्ली, मुंबई, लखनऊ, पटना... इमरजेंसी में ये केस रोज़ आता है।
 
-[curious] Appendix ka muh band ho jaye...
+[curious] अपेंडिक्स का मुँह बंद हो जाए...
 
-[serious] ...toh andar bacteria badhne lagte hain.
+[serious] ...तो अंदर बैक्टीरिया बढ़ने लगते हैं।
 
-[serious] Deewar soojti hai, khoon rukta hai...
+[serious] दीवार सूजती है, खून रुकता है...
 
-[serious] ...phir woh phat sakti hai.
+[serious] ...और फिर वो फट सकता है।
 
-[scared] Phatte hi infection poore pet mein phail sakta hai.
+[scared] फटते ही इन्फेक्शन पूरे पेट में फैल सकता है।
 
-[urgent] Dard badh raha hai, chalne se dard tez hota hai?
+[urgent] दर्द बढ़ रहा है? चलने से और तेज़ होता है?
 
-[firm] Pet dabane pe dard, chhodne pe aur zyada?
+[firm] पेट दबाने पर दर्द, और छोड़ने पर उससे भी ज़्यादा?
 
-[whispers] Ghar pe garam sek aur painkiller se mat chhupao, bhai.
+[whispers] इसे गरम सेंक और पेनकिलर से मत छुपाओ।
 
-[serious] Dard achanak kam ho jaye, toh bhi khush mat hona.
+[serious] दर्द अचानक कम हो जाए, तो भी खुश मत होना।
 
-[scared] Kabhi kabhi phatne ke baad kuch der dard kam lagta hai.
+[scared] कभी-कभी फटने के बाद कुछ देर दर्द कम लगता है।
 
-[urgent] Checklist! Right side dard, bukhaar, ulti, bhookh band?
+[urgent] चेकलिस्ट। राइट साइड दर्द, बुखार, उल्टी, भूख बंद?
 
-[firm] Khana paani roko aur turant hospital jao, wait mat karo.
+[firm] खाना-पानी रोको, और तुरंत हॉस्पिटल जाओ।
 
-[confident] Doctor khoon test aur scan karke hi confirm karega.
+[confident] डॉक्टर खून की जाँच और स्कैन करके कन्फर्म करेगा।
 
-[hopeful] Time pe pahunche, toh ilaaj se jaan bach sakti hai.
+[hopeful] टाइम पर पहुँचे, तो इलाज से जान बच सकती है।
 
-[excited] Aisi zaroori body baaton ke liye Avyukt Clips ko follow karo!
+[excited] ऐसी ज़रूरी बातों के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!

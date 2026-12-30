@@ -96,8 +96,8 @@
   ]
  },
  "captions": {
-  "hook": "PET:0.35 *BAHAR:0.70 | *NAHI:1.05 HAI:1.40",
-  "reveal": "PHIR:2.85 BHI:3.23 LIVER:3.61 PAR:3.99 | *CHARBI!:4.37",
+  "hook": "HAR:0.35 WAQT:0.82 | *THAKAAN?:1.28",
+  "reveal": "PATLE:2.85 HO:3.23 | TAB:3.61 BHI:3.99 *CHARBI!:4.37",
   "silent": "SHURU:5.85 MEIN:6.32 | *DARD:6.80 *NAHI:7.27",
   "myth": "SIRF:8.85 *SHARAB:9.23 | SE:9.61 HOTA:9.99 HAI?:10.37",
   "sugar": "*MEETHA:11.85 AUR:12.32 | *COLD:12.80 *DRINK:13.27",
@@ -116,7 +116,7 @@
   "check": "*CHECKLIST:55.85 | AAJ:56.40 SE:56.95 SHURU:57.50",
   "heal": "LIVER:62.85 *THEEK:63.29 | HO:63.73 SAKTA:64.17 HAI:64.61",
   "cta": "*FOLLOW:66.35 *KARO:67.08 | @avyukt.clips:67.82",
-  "edu": "YE:70.35 SIRF:70.90 | *EDUCATION:71.45 HAI:72.00",
+  "edu": "YE:70.35 SIRF:70.90 | *JAANKARI:71.45 HAI:72.00",
   "visit": "*DOCTOR:74.35 SE:74.90 | SALAH:75.45 LO:76.00",
   "end": "*SAVE:78.35 KARO:78.90 | *SHARE:79.45 KARO:80.00"
  },

@@ -1,47 +1,47 @@
-[shocked] Bhai, ek galat jhatka, aur kamar ki disc seedha nas par!
+[serious] कमर का दर्द पैर तक जा रहा है?
 
-[urgent] Phir dard kamar se pair tak bijli ki tarah daudta hai!
+[urgent] ये थकान नहीं... डिस्क तुम्हारी नस दबा रही हो सकती है।
 
-[pained] Jhuk ke wazan uthaya, aur kamar mein kuch atak gaya.
+[pained] झुककर वज़न उठाया, और कमर वहीं अटक गई।
 
-[curious] Tum sochte ho sirf muscle khich gaya hoga, right?
+[curious] तुम सोचते हो, बस मसल खिंच गई होगी।
 
-[serious] Lekin sunnpan, jhanjhanahat...
+[serious] लेकिन सुन्नपन, झनझनाहट...
 
-[serious] ...pair mein kamzori aaye...
+[serious] ...और पैर में कमज़ोरी आए...
 
-[scared] Toh disc nas ko daba rahi ho sakti hai, bhai.
+[scared] तो नस पर दबाव हो सकता है।
 
-[confident] Research kehti hai, bees saal ke tees percent logon ki disc ubhri hoti hai, bina dard ke!
+[confident] रिसर्च कहती है, बीस साल के तीस परसेंट लोगों की डिस्क उभरी होती है, बिना दर्द के!
 
-[dramatic] Delhi, Mumbai, Lucknow, Patna... desk job walon mein ye aam hai.
+[dramatic] दिल्ली, मुंबई, लखनऊ, पटना... डेस्क जॉब वालों में ये आम है।
 
-[curious] Do haddiyon ke beech jelly jaisi disc hoti hai.
+[curious] दो हड्डियों के बीच जेली जैसी डिस्क होती है।
 
-[serious] Bahari hissa kamzor ho...
+[serious] उसका बाहरी हिस्सा कमज़ोर हो जाए...
 
-[serious] ...toh jelly bahar ubhar aati hai.
+[serious] ...तो अंदर की जेली बाहर उभर आती है।
 
-[laughs] Jaise burger dabao, toh andar ka hissa bahar nikle!
+[laughs] जैसे बर्गर दबाओ, और अंदर का माल बाहर!
 
-[urgent] Pair kamzor ho...
+[urgent] पैर कमज़ोर पड़ रहा है...
 
-[urgent] ...peshab rokna mushkil ho jaye?
+[urgent] ...या पेशाब रोकना मुश्किल हो गया है?
 
-[firm] Toh wait mat karo, turant hospital jao, bhai.
+[firm] तो इंतज़ार मत करो, तुरंत हॉस्पिटल जाओ।
 
-[whispers] Aur dard mein heavy wazan aur jhukna bilkul band.
+[whispers] और दर्द में भारी वज़न उठाना और झुकना बंद।
 
-[serious] Har slip disc ka matlab operation nahi hota.
+[serious] हर स्लिप डिस्क का मतलब ऑपरेशन नहीं होता।
 
-[hopeful] Sahi exercise aur physio se kai log behtar hote hain.
+[hopeful] सही एक्सरसाइज़ और फ़िज़ियो से कई लोग बेहतर हो जाते हैं।
 
-[excited] Checklist! Kamar dard pair tak jaata hai?
+[excited] चेकलिस्ट। कमर दर्द पैर तक जाता है?
 
-[firm] Sunnpan, kamzori, ya khansi se dard badhta hai?
+[firm] सुन्नपन, कमज़ोरी, या खाँसने से दर्द बढ़ता है?
 
-[confident] Doctor ko dikhao, MRI sirf salah se karwao.
+[confident] डॉक्टर को दिखाओ, एमआरआई उनकी सलाह से ही करवाओ।
 
-[hopeful] Posture sudhara, toh kamar tumhe dhanyavaad degi.
+[hopeful] बैठने का तरीका सुधारो, कमर को आराम मिलेगा।
 
-[excited] Roz body ke raaz ke liye Avyukt Clips ko follow karo!
+[excited] रोज़ बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!

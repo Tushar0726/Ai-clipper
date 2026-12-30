@@ -100,7 +100,7 @@
   ]
  },
  "captions": {
-  "hook": "*AADHA:0.35 SIR:0.63 | *DHADAK:0.91 RAHA:1.19 HAI?:1.47",
+  "hook": "AADHE:0.35 SIR:0.70 | MEIN:1.05 *DARD?:1.40",
   "drum": "JAISE:2.85 ANDAR:3.23 | *DRUM:3.61 BAJ:3.99 RAHA:4.37",
   "not": "YE:5.85 *MIGRAINE:6.12 | KA:6.39 ATTACK:6.66 HO:6.94 SAKTA:7.21 HAI:7.48",
   "myth": "KYA:8.85 SACH:9.23 MEIN:9.61 | YAHI:9.99 *WAJAH?:10.37",
@@ -121,8 +121,8 @@
   "check": "*CHECKLIST:57.35 | DARD:57.90 KE:58.45 WAQT:59.00",
   "relief": "*CHECKLIST:64.35 | SAVE:65.08 KARO:65.82",
   "cta": "*FOLLOW:67.85 *KARO:68.58 | @avyukt.clips:69.32",
-  "edu": "YE:71.85 SIRF:72.40 | *EDUCATION:72.95 HAI:73.50",
-  "visit": "*DOCTOR:75.35 KO:75.90 | DIARY:76.45 DIKHAO:77.00",
+  "edu": "YE:71.85 SIRF:72.40 | *JAANKARI:72.95 HAI:73.50",
+  "visit": "*DOCTOR:75.35 KO:76.08 | DIKHAO:76.82",
   "end": "*SAVE:78.85 KARO:79.40 | *SHARE:79.95 KARO:80.50"
  },
  "sfx": {

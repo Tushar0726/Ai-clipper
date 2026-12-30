@@ -1,240 +1,240 @@
 # Hindi voice scripts for the ten reels: data -> NN-*.txt, index.html, and a per-scene check against timeline.json
 import json,re,os
 D={}
-D['01','Akal Daadh','wisdom']='''hook|shocked|Bhai, tumhare jabde mein ek daant leta hua ho sakta hai, aur tumhe pata bhi nahi!
-push|urgent|Aur wo chupchaap saamne wale daant ko dhakka maar raha hai!
-gum|pained|Isiliye peeche masooda sooj jata hai...
-lock|pained|...muh khulta nahi hai.
-days|curious|Tum sochte ho, do din mein theek ho jayega, right?
-trap|serious|Lekin jab daant aadha bahar, aadha andar atka ho...
-infect|scared|Toh khana phasta hai, bacteria ghusta hai, infection banta hai.
-paper|confident|Research kehti hai, duniya mein har chaar mein se ek insaan ki akal daadh phasi hui hai.
-city|dramatic|Delhi, Mumbai, Lucknow, Patna... har jagah dentist yahi dekh rahe hain.
-small|curious|Aaj kal jabda chhota, lekin daant pure battis chahiye!
-small|laughs|Matlab parking chhoti, aur gaadiyan zyada, jam toh lagega!
-xray|serious|X-ray mein dikhta hai daant leta hua hai, ya jad nas ke paas hai.
-signs|urgent|Agar dard kaan tak jaye, bukhaar aaye, ya soojan badhe...
-salt|firm|Toh ghar pe namak paani se kaam nahi chalega, bhai.
-anti|whispers|Aur haan, bina doctor ke antibiotic bilkul mat lena.
-notall|serious|Har tedhi akal daadh nikalna zaroori nahi hota.
-watch|hopeful|Kuch seedhi nikal aati hain, kuch ko doctor sirf watch karte hain.
-check|excited|Checklist suno! Dard teen din se zyada?
-check|firm|Muh khulna kam? Soojan ya badbu? Dentist ko dikhao.
-decide|confident|X-ray karwao, phir hi decide hoga nikalna hai ya nahi.
-end|hopeful|Time pe dikha diya, toh bada dard bach sakta hai.
-end|excited|Aisi body ki baatein roz chahiye, toh Avyukt Clips ko follow karo!'''
-D['02','Appendix','appendix']='''hook|shocked|Bhai, pet ke is dard ko gas samjha, toh jaan ja sakti hai!
-urgent|urgent|Kyunki andar ek chhoti si nali phatne wali ho sakti hai!
-navel|pained|Pehle dard nabhi ke paas hota hai...
-right|pained|...phir right side neeche jaata hai.
-gas|curious|Tum sochte ho gas hai, khana heavy ho gaya hoga.
-signs|serious|Lekin saath mein ulti, bukhaar, bhookh gayab ho jaye...
-notgas|scared|Toh ye sirf gas nahi, appendix ki soojan ho sakti hai.
-paper|confident|America ki research kehti hai, sau mein lagbhag saat-aath logon ko ye kabhi na kabhi hota hai.
-city|dramatic|Delhi, Mumbai, Lucknow, Patna... emergency mein ye case roz aata hai.
-plug|curious|Appendix ka muh band ho jaye...
-germs|serious|...toh andar bacteria badhne lagte hain.
-wall|serious|Deewar soojti hai, khoon rukta hai...
-risk|serious|...phir woh phat sakti hai.
-spread|scared|Phatte hi infection poore pet mein phail sakta hai.
-walk|urgent|Dard badh raha hai, chalne se dard tez hota hai?
-press|firm|Pet dabane pe dard, chhodne pe aur zyada?
-hide|whispers|Ghar pe garam sek aur painkiller se mat chhupao, bhai.
-relief|serious|Dard achanak kam ho jaye, toh bhi khush mat hona.
-trap|scared|Kabhi kabhi phatne ke baad kuch der dard kam lagta hai.
-check|urgent|Checklist! Right side dard, bukhaar, ulti, bhookh band?
-go|firm|Khana paani roko aur turant hospital jao, wait mat karo.
-doctor|confident|Doctor khoon test aur scan karke hi confirm karega.
-time|hopeful|Time pe pahunche, toh ilaaj se jaan bach sakti hai.
-end|excited|Aisi zaroori body baaton ke liye Avyukt Clips ko follow karo!'''
-D['03','Pitte ki Pathri','gallstones']='''hook|shocked|Bhai, tumhare pet mein is waqt pathar ban rahe ho sakte hain, bina kisi dard ke!
-plug|urgent|Aur jis din ek pathar nali mein phasa, dard zameen par gira dega!
-food|pained|Raat ko tala khana khaya, phir right side upar dard utha.
-acid|curious|Tum sochte ho acidity hai, gas upar chadh gayi hogi.
-travel|serious|Lekin dard kandhe ya peeth tak jaye...
-vomit|serious|...ulti aaye...
-attack|scared|Toh ye pitte ki pathri ka attack ho sakta hai.
-paper|confident|Research kehti hai, duniya mein har sau mein lagbhag chhe logon ko pitte ki pathri hai.
-city|dramatic|Delhi, Mumbai, Lucknow, Patna... ultrasound mein ye roz dikhta hai.
-bile|curious|Pitta khana pachane wala ras rakhta hai, samjhe?
-thick|serious|Jab ras gaadha ho...
-stone|serious|...cholesterol jam ke pathri ban jata hai.
-tank|laughs|Matlab tank mein kachra jama, aur pipe band!
-fever|urgent|Dard paanch ghante se zyada, bukhaar...
-eye|urgent|...ya aankhein peeli?
-doctor|firm|Toh ghar pe mat ruko, turant doctor ko dikhao.
-totke|whispers|Aur suno, pathri ghulane ke totke pe bharosa mat karo.
-silent|serious|Chhoti pathri bina dard ke bhi reh sakti hai.
-ultra|hopeful|Doctor ultrasound dekh ke hi sahi raasta batayega.
-check|excited|Checklist! Tala khane ke baad right side dard?
-check|firm|Ulti, peeth tak dard, ya baar baar attack?
-nomed|confident|Ultrasound karwao, khud se ilaaj mat shuru karo.
-safe|hopeful|Time pe pata chala, toh complication bach sakta hai.
-end|excited|Roz body ke raaz jaanne ke liye Avyukt Clips ko follow karo!'''
-D['04','Slip Disc','slipdisc']='''hook|shocked|Bhai, ek galat jhatka, aur kamar ki disc seedha nas par!
-leg|urgent|Phir dard kamar se pair tak bijli ki tarah daudta hai!
-lift|pained|Jhuk ke wazan uthaya, aur kamar mein kuch atak gaya.
-muscle|curious|Tum sochte ho sirf muscle khich gaya hoga, right?
-numb|serious|Lekin sunnpan, jhanjhanahat...
-weak|serious|...pair mein kamzori aaye...
-pinch|scared|Toh disc nas ko daba rahi ho sakti hai, bhai.
-paper|confident|Research kehti hai, bees saal ke tees percent logon ki disc ubhri hoti hai, bina dard ke!
-city|dramatic|Delhi, Mumbai, Lucknow, Patna... desk job walon mein ye aam hai.
-cushion|curious|Do haddiyon ke beech jelly jaisi disc hoti hai.
-ring|serious|Bahari hissa kamzor ho...
-bulge|serious|...toh jelly bahar ubhar aati hai.
-burger|laughs|Jaise burger dabao, toh andar ka hissa bahar nikle!
-flagleg|urgent|Pair kamzor ho...
-flagbl|urgent|...peshab rokna mushkil ho jaye?
-go|firm|Toh wait mat karo, turant hospital jao, bhai.
-nolift|whispers|Aur dard mein heavy wazan aur jhukna bilkul band.
-noop|serious|Har slip disc ka matlab operation nahi hota.
-physio|hopeful|Sahi exercise aur physio se kai log behtar hote hain.
-check|excited|Checklist! Kamar dard pair tak jaata hai?
-check|firm|Sunnpan, kamzori, ya khansi se dard badhta hai?
-mri|confident|Doctor ko dikhao, MRI sirf salah se karwao.
-posture|hopeful|Posture sudhara, toh kamar tumhe dhanyavaad degi.
-end|excited|Roz body ke raaz ke liye Avyukt Clips ko follow karo!'''
-D['05','Stroke','stroke']='''hook|shocked|Bhai, dimag mein bas ek chhota sa thakka...
-reveal|shocked|...aur insaan bolna, chalna, sab bhool sakta hai!
-cells|urgent|Aur har minute mein dimag ki cells marne lagti hain!
-face|pained|Achanak chehra ek side latak gaya, muskurahat tedhi ho gayi.
-tired|curious|Tum sochte ho thakaan hai, so jayega toh theek hoga.
-arm|serious|Lekin ek haath kamzor...
-speech|serious|...bolna ladkhadaye...
-signs|scared|Toh ye stroke ke signs ho sakte hain, bhai.
-paper|confident|Research kehti hai, har minute lagbhag unnees lakh dimag ki cells mar jaati hain.
-city|dramatic|Delhi, Mumbai, Lucknow, Patna...
-race|dramatic|...har bade hospital mein ye race chalti hai.
-mech|curious|Khoon ka thakka nali band kare, toh dimag ki oxygen ruk jaati hai.
-bleed|serious|Kuch stroke khoon behne se bhi hote hain, samjhe?
-nomed|firm|Isiliye bina scan ke koi dawai khud mat do.
-fast|urgent|Chehra tedha? Haath uth nahi raha? Bolna ajeeb?
-call|firm|Time note karo aur turant ambulance bulao, bhai.
-nofood|whispers|Paani, khana, ya ghar ka ilaaj bilkul mat do.
-gone|serious|Signs theek ho jayein, toh bhi hospital jana hai.
-mini|scared|Chhota attack bade stroke ki warning ho sakta hai.
-check|urgent|Checklist! Chehra, haath, boli, teeno check karo.
-go|firm|Ek bhi gadbad ho, turant hospital pahuncho.
-early|confident|Jaldi ilaaj mile, toh dimag bachne ke chance badhte hain.
-minute|hopeful|Tumhari ek minute ki tezi, kisi ki zindagi badal sakti hai.
-end|excited|Aisi jaan bachane wali baaton ke liye Avyukt Clips ko follow karo!'''
-D['06','Piles (Bawaseer)','piles']='''hook|shocked|Bhai, toilet mein khoon dikha, aur tumne kisi ko bataya nahi?
-hope|shocked|Yahi chuppi sabse badi galti ban sakti hai!
-stop|urgent|Ruko!
-signal|urgent|Yeh bawaseer ka pehla signal ho sakta hai, ignore mat karo!
-myth|curious|Tum sochte ho bawaseer matlab sirf bahar nikli hui gaanth, hai na?
-press|serious|Nahi bhai, andar ki khoon wali nason par zyada pressure padta hai.
-swell|dramatic|Phir woh phool jaati hain...
-symp|dramatic|...aur toilet jaate waqt dard, khujli ya khoon aa sakta hai.
-shame|whispers|Aur sharam ki wajah se log doctor ko batate hi nahi.
-paper|confident|Research mein sau mein untaalis logon ko bawaseer mila, aur aadhe se zyada ko koi lakshan nahi tha!
-city|confident|Delhi, Mumbai, Lucknow aur Patna ke doctors ek hi baat bolte hain.
-risk1|excited|Kabz, zor lagana...
-risk2|excited|...lambi der baithna aur kam fiber, yeh chaar cheezein risk badhati hain!
-good*|hopeful|Bachna hai? Toh fiber khao, paani piyo aur thoda chalo-phiro.
-notall|firm|Lekin suno, har khoon bawaseer nahi hota, isiliye check karwana zaroori hai.
-strain|pained|Jab tum zor lagate ho, woh phooli hui nas aur zyada dabti hai.
-burn|scared|Phir jalan, sujan...
-lump|scared|...aur kabhi-kabhi bahar aayi gaanth wapas bhi nahi jaati.
-red1|urgent|Agar khoon baar-baar aaye, tez dard ho...
-red2|urgent|...ya kaala stool aaye, turant doctor ko dikhao!
-health|serious|Yeh sharam wali baat nahi hai bhai, yeh sehat wali baat hai.
-check|hopeful|Aaj se fiber badhao, paani piyo... toilet mein zor mat lagao, roz chalo.
-end|excited|Checklist save kar lo, aur body ki sachchai ke liye Avyukt Clips ko follow karo!'''
-D['07','Tonsil Stones','tonsil']='''hook|shocked|Bhai, roz brush karte ho, phir bhi muh se badboo?
-dots|shocked|Gale mein jhaanko, wahan safed pathar chhupe ho sakte hain!
-brush|urgent|Ruko, brush karne se yeh nahi jayega...
-reveal|urgent|...yeh tonsil stones ho sakte hain!
-myth|curious|Tum sochte ho yeh khana phasa hai ya infection hai, hai na?
-party|laughs|Thoda khana, thode germs aur dead cells, teeno milke party kar rahe hain!
-pocket|dramatic|Tonsil ke chhote-chhote gaddhon mein yeh jamta hai...
-hard|dramatic|...phir sakht dana ban jata hai.
-breath|whispers|Aur wahi dana tumhari saans ko chupke se kharab karta hai.
-paper|confident|Research mein scan kiya, toh sau mein chhiyalis logon ke tonsil mein stone mile!
-city|confident|Delhi, Mumbai, Lucknow aur Patna ke ENT doctors kya kehte hain?
-repeat|excited|Baar-baar tonsil infection...
-deep|excited|...aur bade gaddhe wale tonsils mein stones zyada bante hain!
-rotate*|serious|Tonsil ko andar se dekho, gaddhe kitne gehre hote hain.
-notall|firm|Lekin har safed nishan stone nahi hota, infection bhi ho sakta hai.
-symp|pained|Gale mein kuch phasa lage, khaansi aaye, kaan mein dard bhi ho sakta hai.
-fever|scared|Agar bukhaar, tez dard ya nigalne mein dikkat ho, toh turant doctor ko dikhao!
-pin|urgent|Ungli ya pin se nikaaloge, toh khoon aur infection badh sakta hai!
-care|serious|Bhai, gale ke saath experiment nahi, samajhdaari chahiye.
-check|hopeful|Paani piyo, namak paani se gargle karo...
-check|hopeful|...muh saaf rakho, aur baar-baar ho toh doctor ko dikhao.
-fresh|confident|Checklist save karo...
-end|excited|...aur body ke raaz ke liye Avyukt Clips ko follow karo!'''
-D['08','Fatty Liver','fattyliver']='''hook|shocked|Bhai, patle ho? Phir bhi khush mat hona...
-reveal|shocked|...tumhare liver par charbi jam rahi ho sakti hai!
-silent|urgent|Aur sabse khatarnaak baat, shuru mein dard bhi nahi hota!
-myth|curious|Tum sochte ho fatty liver sirf sharab peene walon ko hota hai, hai na?
-sugar|serious|Nahi bhai, zyada meetha, cold drink...
-more|serious|...motapa aur diabetes bhi wajah ban sakte hain.
-cell|dramatic|Liver ke cells ke andar chhoti-chhoti charbi ki boondein jamne lagti hain.
-noidea|whispers|Aur report aane tak tumhe pata bhi nahi chalta.
-paper|confident|Research kehti hai, India mein har das mein se lagbhag chaar adults ko fatty liver hai!
-city|dramatic|Delhi, Mumbai, Lucknow aur Patna mein yeh case tezi se badh rahe hain.
-trio|excited|Doctors bolte hain, weight, sugar aur cholesterol, teeno ko saath mein dekho!
-layer*|serious|Dhyaan nahi diya, toh liver par charbi badhti hi jaati hai.
-grade|firm|Lekin grade sunke ghabrana nahi, sahi jaanch aur salah zaroori hai.
-signal|pained|Thakaan, pet ke right side bhaari-pan, yeh signal ho sakte hain, par hamesha nahi.
-ignore|scared|Agar ise lambe samay ignore kiya, sujan aur liver damage ka risk badh sakta hai.
-red|urgent|Aankhon ya skin mein peelapan, ya tez dard ho, toh turant doctor ko dikhao!
-powder|serious|Koi jadui powder liver saaf nahi karta bhai, sach yahi hai.
-check|hopeful|Meetha kam, roz chalo... weight control karo, sugar aur lipid test karwao.
-heal*|hopeful|Achhi baat ye hai, shuru mein pakda toh liver theek ho sakta hai.
-cta|excited|Checklist save karo, aur body ki sachchai ke liye Avyukt Clips ko follow karo!
-edu|firm|Yeh sirf education hai, ilaaj nahi.
-visit|firm|Report ho toh doctor se salah lo.
+D['01','Akal Daadh','wisdom']='''hook|serious|पीछे वाले दाँत में दर्द हो रहा है?
+push|urgent|गोली खाकर मत दबाओ... ये इन्फेक्शन गले तक जा सकता है।
+gum|pained|पहले पीछे का मसूड़ा सूजता है...
+lock|pained|...फिर मुँह खुलना बंद हो जाता है।
+days|curious|तुम सोचते हो, दो दिन में ठीक हो जाएगा?
+trap|serious|लेकिन जब अक्ल दाढ़ आधी बाहर, आधी अंदर अटकी हो...
+infect|scared|तो खाना फँसता है, बैक्टीरिया घुसता है, और इन्फेक्शन बनता है।
+paper|confident|रिसर्च कहती है, दुनिया में हर चार में से एक इंसान की अक्ल दाढ़ फँसी हुई है।
+city|dramatic|दिल्ली, मुंबई, लखनऊ, पटना... हर जगह डेंटिस्ट यही देख रहे हैं।
+small|curious|आजकल जबड़ा छोटा है, लेकिन दाँत पूरे बत्तीस चाहिए।
+small|laughs|मतलब पार्किंग छोटी, गाड़ियाँ ज़्यादा... जाम तो लगेगा!
+xray|serious|एक्स-रे में दिखता है, दाँत टेढ़ा है या जड़ नस के पास है।
+signs|urgent|अगर दर्द कान तक जाए, बुखार आए, या सूजन बढ़े...
+salt|firm|तो सिर्फ़ नमक पानी से काम नहीं चलेगा।
+anti|whispers|और हाँ, बिना डॉक्टर के एंटीबायोटिक बिल्कुल मत लेना।
+notall|serious|हर टेढ़ी अक्ल दाढ़ निकालना ज़रूरी नहीं होता।
+watch|hopeful|कुछ सीधी निकल आती हैं, कुछ पर डॉक्टर सिर्फ़ नज़र रखते हैं।
+check|excited|चेकलिस्ट सुनो। दर्द तीन दिन से ज़्यादा?
+check|firm|मुँह कम खुल रहा है? सूजन या बदबू? डेंटिस्ट को दिखाओ।
+decide|confident|एक्स-रे करवाओ, तभी पता चलेगा निकालना है या नहीं।
+end|hopeful|टाइम पर दिखा दिया, तो बड़ा दर्द बच सकता है।
+end|excited|ऐसी बॉडी की बातें रोज़ चाहिए, तो अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['02','Appendix','appendix']='''hook|serious|पेट में राइट साइड, नीचे दर्द हो रहा है?
+urgent|urgent|इसे गैस मत समझना... अंदर अपेंडिक्स फट सकता है।
+navel|pained|शुरू में दर्द नाभि के पास होता है...
+right|pained|...फिर राइट साइड नीचे चला जाता है।
+gas|curious|तुम सोचते हो, खाना हैवी हो गया होगा।
+signs|serious|लेकिन साथ में उल्टी, बुखार, और भूख गायब हो जाए...
+notgas|scared|तो ये अपेंडिक्स की सूजन हो सकती है।
+paper|confident|अमेरिका की रिसर्च कहती है, सौ में लगभग सात-आठ लोगों को ये कभी न कभी होता है।
+city|dramatic|दिल्ली, मुंबई, लखनऊ, पटना... इमरजेंसी में ये केस रोज़ आता है।
+plug|curious|अपेंडिक्स का मुँह बंद हो जाए...
+germs|serious|...तो अंदर बैक्टीरिया बढ़ने लगते हैं।
+wall|serious|दीवार सूजती है, खून रुकता है...
+risk|serious|...और फिर वो फट सकता है।
+spread|scared|फटते ही इन्फेक्शन पूरे पेट में फैल सकता है।
+walk|urgent|दर्द बढ़ रहा है? चलने से और तेज़ होता है?
+press|firm|पेट दबाने पर दर्द, और छोड़ने पर उससे भी ज़्यादा?
+hide|whispers|इसे गरम सेंक और पेनकिलर से मत छुपाओ।
+relief|serious|दर्द अचानक कम हो जाए, तो भी खुश मत होना।
+trap|scared|कभी-कभी फटने के बाद कुछ देर दर्द कम लगता है।
+check|urgent|चेकलिस्ट। राइट साइड दर्द, बुखार, उल्टी, भूख बंद?
+go|firm|खाना-पानी रोको, और तुरंत हॉस्पिटल जाओ।
+doctor|confident|डॉक्टर खून की जाँच और स्कैन करके कन्फर्म करेगा।
+time|hopeful|टाइम पर पहुँचे, तो इलाज से जान बच सकती है।
+end|excited|ऐसी ज़रूरी बातों के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['03','Pitte ki Pathri','gallstones']='''hook|serious|तला हुआ खाते ही पेट के ऊपर दर्द उठता है?
+plug|urgent|हर बार एसिडिटी नहीं होती... ये पित्ते की पथरी हो सकती है।
+food|pained|रात को तला खाना खाया, और राइट साइड ऊपर दर्द शुरू।
+acid|curious|तुम सोचते हो, गैस ऊपर चढ़ गई होगी।
+travel|serious|लेकिन दर्द कंधे या पीठ तक जाए...
+vomit|serious|...उल्टी आए...
+attack|scared|तो ये पथरी का अटैक हो सकता है।
+paper|confident|रिसर्च कहती है, दुनिया में हर सौ में लगभग छह लोगों को पित्ते की पथरी है।
+city|dramatic|दिल्ली, मुंबई, लखनऊ, पटना... अल्ट्रासाउंड में ये रोज़ दिखता है।
+bile|curious|पित्ता खाना पचाने वाला रस जमा रखता है।
+thick|serious|जब वो रस गाढ़ा हो जाए...
+stone|serious|...तो कोलेस्ट्रॉल जमकर पथरी बन जाता है।
+tank|laughs|मतलब टैंक में कचरा जमा, और पाइप बंद!
+fever|urgent|दर्द पाँच घंटे से ज़्यादा, साथ में बुखार...
+eye|urgent|...या आँखें पीली?
+doctor|firm|तो घर पर मत रुको, तुरंत डॉक्टर को दिखाओ।
+totke|whispers|और पथरी घुलाने वाले टोटकों पर भरोसा मत करना।
+silent|serious|छोटी पथरी बिना दर्द के भी रह सकती है।
+ultra|hopeful|डॉक्टर अल्ट्रासाउंड देखकर ही सही रास्ता बताएगा।
+check|excited|चेकलिस्ट। तला खाने के बाद राइट साइड दर्द?
+check|firm|उल्टी, पीठ तक दर्द, या बार-बार अटैक?
+nomed|confident|अल्ट्रासाउंड करवाओ, खुद से इलाज मत शुरू करो।
+safe|hopeful|टाइम पर पता चला, तो बड़ी मुसीबत बच सकती है।
+end|excited|रोज़ बॉडी के राज़ जानने के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['04','Slip Disc','slipdisc']='''hook|serious|कमर का दर्द पैर तक जा रहा है?
+leg|urgent|ये थकान नहीं... डिस्क तुम्हारी नस दबा रही हो सकती है।
+lift|pained|झुककर वज़न उठाया, और कमर वहीं अटक गई।
+muscle|curious|तुम सोचते हो, बस मसल खिंच गई होगी।
+numb|serious|लेकिन सुन्नपन, झनझनाहट...
+weak|serious|...और पैर में कमज़ोरी आए...
+pinch|scared|तो नस पर दबाव हो सकता है।
+paper|confident|रिसर्च कहती है, बीस साल के तीस परसेंट लोगों की डिस्क उभरी होती है, बिना दर्द के!
+city|dramatic|दिल्ली, मुंबई, लखनऊ, पटना... डेस्क जॉब वालों में ये आम है।
+cushion|curious|दो हड्डियों के बीच जेली जैसी डिस्क होती है।
+ring|serious|उसका बाहरी हिस्सा कमज़ोर हो जाए...
+bulge|serious|...तो अंदर की जेली बाहर उभर आती है।
+burger|laughs|जैसे बर्गर दबाओ, और अंदर का माल बाहर!
+flagleg|urgent|पैर कमज़ोर पड़ रहा है...
+flagbl|urgent|...या पेशाब रोकना मुश्किल हो गया है?
+go|firm|तो इंतज़ार मत करो, तुरंत हॉस्पिटल जाओ।
+nolift|whispers|और दर्द में भारी वज़न उठाना और झुकना बंद।
+noop|serious|हर स्लिप डिस्क का मतलब ऑपरेशन नहीं होता।
+physio|hopeful|सही एक्सरसाइज़ और फ़िज़ियो से कई लोग बेहतर हो जाते हैं।
+check|excited|चेकलिस्ट। कमर दर्द पैर तक जाता है?
+check|firm|सुन्नपन, कमज़ोरी, या खाँसने से दर्द बढ़ता है?
+mri|confident|डॉक्टर को दिखाओ, एमआरआई उनकी सलाह से ही करवाओ।
+posture|hopeful|बैठने का तरीका सुधारो, कमर को आराम मिलेगा।
+end|excited|रोज़ बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['05','Stroke','stroke']='''hook|serious|अचानक एक हाथ सुन्न पड़ गया?
+reveal|urgent|सोना मत... ये स्ट्रोक हो सकता है।
+cells|urgent|हर गुज़रते मिनट में दिमाग की सेल्स मर रही होती हैं।
+face|pained|चेहरा एक तरफ़ लटक गया, मुस्कुराहट टेढ़ी हो गई।
+tired|curious|तुम सोचते हो थकान है, सोकर ठीक हो जाएगा।
+arm|serious|लेकिन एक हाथ कमज़ोर...
+speech|serious|...और बोली लड़खड़ाने लगे...
+signs|scared|तो ये स्ट्रोक के लक्षण हो सकते हैं।
+paper|confident|रिसर्च कहती है, हर मिनट दिमाग की लगभग उन्नीस लाख सेल्स मर जाती हैं।
+city|dramatic|दिल्ली, मुंबई, लखनऊ, पटना...
+race|dramatic|...हर बड़े हॉस्पिटल में ये रेस चलती है।
+mech|curious|खून का थक्का नली बंद करे, तो दिमाग की ऑक्सीजन रुक जाती है।
+bleed|serious|कुछ स्ट्रोक खून बहने से भी होते हैं।
+nomed|firm|इसीलिए बिना स्कैन के कोई दवाई खुद मत दो।
+fast|urgent|चेहरा टेढ़ा? हाथ उठ नहीं रहा? बोली अजीब?
+call|firm|टाइम नोट करो, और तुरंत एम्बुलेंस बुलाओ।
+nofood|whispers|पानी, खाना, या घर का इलाज बिल्कुल मत दो।
+gone|serious|लक्षण ठीक हो जाएँ, तो भी हॉस्पिटल जाना है।
+mini|scared|छोटा अटैक, बड़े स्ट्रोक की चेतावनी हो सकता है।
+check|urgent|चेकलिस्ट। चेहरा, हाथ, बोली... तीनों चेक करो।
+go|firm|एक में भी गड़बड़ हो, तुरंत हॉस्पिटल पहुँचो।
+early|confident|जल्दी इलाज मिले, तो दिमाग बचने के चांस बढ़ते हैं।
+minute|hopeful|तुम्हारी एक मिनट की तेज़ी, किसी की ज़िंदगी बदल सकती है।
+end|excited|ऐसी जान बचाने वाली बातों के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['06','Piles (Bawaseer)','piles']='''hook|serious|टॉयलेट में खून आ रहा है?
+hope|urgent|शर्म के मारे छुपाओ मत... बात बड़ी हो सकती है।
+stop|firm|रुको, और ध्यान से सुनो।
+signal|urgent|ये बवासीर का पहला सिग्नल हो सकता है।
+myth|curious|तुम सोचते हो, बवासीर मतलब सिर्फ़ बाहर निकली गाँठ?
+press|serious|नहीं। अंदर की खून वाली नसों पर ज़्यादा दबाव पड़ता है।
+swell|dramatic|फिर वो फूल जाती हैं...
+symp|dramatic|...और टॉयलेट में दर्द, खुजली या खून आ सकता है।
+shame|whispers|और शर्म की वजह से लोग डॉक्टर को बताते ही नहीं।
+paper|confident|एक रिसर्च में सौ में उनतालीस लोगों को बवासीर मिला, और उनमें आधे से ज़्यादा को कोई लक्षण नहीं था!
+city|confident|दिल्ली, मुंबई, लखनऊ और पटना के डॉक्टर एक ही बात बोलते हैं।
+risk1|serious|कब्ज़, ज़ोर लगाना...
+risk2|serious|...देर तक बैठना और कम फ़ाइबर, ये चार चीज़ें रिस्क बढ़ाती हैं।
+good*|hopeful|बचना है? तो फ़ाइबर खाओ, पानी पियो, और चलो-फिरो।
+notall|firm|लेकिन हर खून बवासीर नहीं होता, इसीलिए जाँच ज़रूरी है।
+strain|pained|जब तुम ज़ोर लगाते हो, वो फूली हुई नस और दबती है।
+burn|scared|फिर जलन, सूजन...
+lump|scared|...और कभी-कभी बाहर आई गाँठ वापस भी नहीं जाती।
+red1|urgent|अगर खून बार-बार आए, तेज़ दर्द हो...
+red2|urgent|...या काला मल आए, तुरंत डॉक्टर को दिखाओ।
+health|serious|ये शर्म की बात नहीं है, ये सेहत की बात है।
+check|hopeful|आज से फ़ाइबर बढ़ाओ, पानी पियो... ज़ोर मत लगाओ, रोज़ चलो।
+end|excited|चेकलिस्ट सेव कर लो, और बॉडी की सच्चाई के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['07','Tonsil Stones','tonsil']='''hook|serious|ब्रश के बाद भी मुँह से बदबू आती है?
+dots|whispers|दिक्कत दाँत में नहीं... गले में छुपी हो सकती है।
+brush|urgent|वो सफ़ेद दाने, जो ब्रश से नहीं जाते...
+reveal|urgent|...टॉन्सिल स्टोन्स हो सकते हैं।
+myth|curious|तुम सोचते हो, खाना फँसा है या इन्फेक्शन है?
+party|laughs|थोड़ा खाना, थोड़े जर्म्स, थोड़ी डेड सेल्स... तीनों मिलकर पार्टी कर रहे हैं!
+pocket|dramatic|टॉन्सिल के छोटे-छोटे गड्ढों में ये जमता जाता है...
+hard|dramatic|...और फिर सख़्त दाना बन जाता है।
+breath|whispers|वही दाना तुम्हारी साँस को चुपके से ख़राब करता है।
+paper|confident|एक रिसर्च में स्कैन किया, तो सौ में छियालीस लोगों के टॉन्सिल में स्टोन मिले!
+city|confident|दिल्ली, मुंबई, लखनऊ और पटना के ईएनटी डॉक्टर क्या कहते हैं?
+repeat|serious|बार-बार टॉन्सिल इन्फेक्शन...
+deep|serious|...और गहरे गड्ढे वाले टॉन्सिल में स्टोन ज़्यादा बनते हैं।
+rotate*|serious|अंदर से देखो, ये गड्ढे कितने गहरे होते हैं।
+notall|firm|लेकिन हर सफ़ेद निशान स्टोन नहीं होता, इन्फेक्शन भी हो सकता है।
+symp|pained|गले में कुछ फँसा लगे, खाँसी आए, कान में दर्द भी हो सकता है।
+fever|scared|बुखार, तेज़ दर्द, या निगलने में दिक्कत हो, तो तुरंत डॉक्टर को दिखाओ।
+pin|urgent|उँगली या पिन से मत निकालना, खून और इन्फेक्शन हो सकता है।
+care|serious|गले के साथ एक्सपेरिमेंट नहीं, समझदारी चाहिए।
+check|hopeful|पानी पियो, नमक पानी से गरारे करो...
+check|hopeful|...मुँह साफ़ रखो, और बार-बार हो तो डॉक्टर को दिखाओ।
+fresh|confident|चेकलिस्ट सेव करो...
+end|excited|...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!'''
+D['08','Fatty Liver','fattyliver']='''hook|serious|हर वक़्त थकान रहती है, पेट भारी लगता है?
+reveal|urgent|पतले हो, तब भी लिवर में चर्बी हो सकती है।
+silent|whispers|और सबसे ख़तरनाक बात... शुरू में दर्द भी नहीं होता।
+myth|curious|तुम सोचते हो, ये सिर्फ़ शराब पीने वालों को होता है?
+sugar|serious|नहीं। ज़्यादा मीठा, कोल्ड ड्रिंक...
+more|serious|...मोटापा और डायबिटीज़ भी वजह बन सकते हैं।
+cell|dramatic|लिवर की सेल्स के अंदर चर्बी की छोटी-छोटी बूँदें जमने लगती हैं।
+noidea|whispers|और रिपोर्ट आने तक तुम्हें पता भी नहीं चलता।
+paper|confident|रिसर्च कहती है, इंडिया में हर दस में से लगभग चार एडल्ट्स को फैटी लिवर है!
+city|dramatic|दिल्ली, मुंबई, लखनऊ और पटना में ये केस तेज़ी से बढ़ रहे हैं।
+trio|confident|डॉक्टर बोलते हैं, वज़न, शुगर और कोलेस्ट्रॉल, तीनों को साथ में देखो।
+layer*|serious|ध्यान नहीं दिया, तो लिवर पर चर्बी बढ़ती ही जाती है।
+grade|firm|लेकिन ग्रेड सुनकर घबराना नहीं, सही जाँच और सलाह ज़रूरी है।
+signal|pained|थकान, पेट के राइट साइड भारीपन, ये सिग्नल हो सकते हैं, पर हमेशा नहीं।
+ignore|scared|लंबे समय तक इग्नोर किया, तो सूजन और लिवर डैमेज का रिस्क बढ़ सकता है।
+red|urgent|आँखों या स्किन में पीलापन, या तेज़ दर्द हो, तो तुरंत डॉक्टर को दिखाओ।
+powder|firm|कोई जादुई पाउडर लिवर साफ़ नहीं करता, सच यही है।
+check|hopeful|मीठा कम करो, रोज़ चलो... वज़न कंट्रोल करो, शुगर और लिपिड टेस्ट करवाओ।
+heal*|hopeful|अच्छी बात ये है, शुरू में पकड़ा तो लिवर ठीक हो सकता है।
+cta|excited|चेकलिस्ट सेव करो, और बॉडी की सच्चाई के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
+edu|firm|ये सिर्फ़ जानकारी है, इलाज नहीं।
+visit|firm|रिपोर्ट हो तो डॉक्टर से सलाह लो।
 end||'''
-D['09','Migraine','migraine']='''hook|shocked|Bhai, aadha sir phat raha hai, aur log bolte hain natak mat kar?
-drum|shocked|Andar aisa lagta hai jaise koi drum baja raha ho!
-not|urgent|Yeh aam sir dard nahi, yeh migraine ka attack ho sakta hai!
-myth|curious|Tum sochte ho zyada sochne ya kam paani se sir dard hai, hai na?
-signals|serious|Migraine mein dimaag ke signals aur khoon ki nasein zyada sensitive ho jaati hain.
-light|dramatic|Phir roshni chubhti hai, awaaz buri lagti hai...
-nausea|dramatic|...ulti jaisa mann karta hai.
-aura|whispers|Kuch logon ko pehle chamakti lines ya dhundla bhi dikhta hai.
-paper|confident|Karnataka ki research mein, har chaar mein se ek insaan ko saal bhar mein migraine hua!
-city|dramatic|Delhi, Mumbai, Lucknow aur Patna ke neurologists triggers par zor dete hain.
-trig1|excited|Neend kam, khana chhodna, tez khushboo...
-trig2|excited|...stress aur screen, sab trigger ban sakte hain!
-fly*|serious|Ye sab milke seedha dimaag par asar karte hain.
-diary|firm|Har insaan ka trigger alag hota hai, diary banana kaam aata hai.
-hours|pained|Dard ghanton tak reh sakta hai, hilne se aur badh sakta hai.
-emerg|scared|Lekin achanak sabse tez sir dard, kamzori ya bolne mein dikkat ho, toh rukna mat!
-hosp|urgent|Yeh emergency ho sakti hai, turant hospital jao, ghar par wait mat karo!
-pain|serious|Baar-baar painkiller khana bhi dard ko aur bigaad sakta hai, bhai.
-check|hopeful|Andhere kamre mein leto, paani piyo... trigger note karo, doctor se plan banao.
-relief|confident|Checklist save karo...
-cta|excited|...aur body ke raaz ke liye Avyukt Clips ko follow karo!
-edu|firm|Yeh sirf education hai, ilaaj nahi.
-visit|firm|Baar-baar dard ho toh doctor ko dikhao.
+D['09','Migraine','migraine']='''hook|pained|आधे सिर में दर्द हो रहा है?
+drum|serious|जैसे अंदर कोई ड्रम बजा रहा हो?
+not|urgent|ये आम सिरदर्द नहीं... माइग्रेन का अटैक हो सकता है।
+myth|curious|तुम सोचते हो, ज़्यादा सोच लिया या पानी कम पिया?
+signals|serious|माइग्रेन में दिमाग के सिग्नल और खून की नसें ज़्यादा सेंसिटिव हो जाती हैं।
+light|dramatic|फिर रोशनी चुभती है, आवाज़ बुरी लगती है...
+nausea|dramatic|...और उल्टी जैसा मन करता है।
+aura|whispers|कुछ लोगों को पहले चमकती लाइनें या धुंधला भी दिखता है।
+paper|confident|कर्नाटक की रिसर्च में, हर चार में से एक इंसान को साल भर में माइग्रेन हुआ!
+city|dramatic|दिल्ली, मुंबई, लखनऊ और पटना के न्यूरोलॉजिस्ट ट्रिगर्स पर ज़ोर देते हैं।
+trig1|serious|नींद कम, खाना छोड़ना, तेज़ ख़ुशबू...
+trig2|serious|...स्ट्रेस और स्क्रीन, सब ट्रिगर बन सकते हैं।
+fly*|dramatic|ये सब मिलकर सीधा दिमाग पर असर करते हैं।
+diary|firm|हर इंसान का ट्रिगर अलग होता है, डायरी बनाना काम आता है।
+hours|pained|दर्द घंटों तक रह सकता है, और हिलने से बढ़ सकता है।
+emerg|scared|लेकिन अचानक सबसे तेज़ सिरदर्द, कमज़ोरी, या बोलने में दिक्कत हो, तो रुकना मत।
+hosp|urgent|ये इमरजेंसी हो सकती है, तुरंत हॉस्पिटल जाओ।
+pain|serious|बार-बार पेनकिलर खाना भी दर्द को और बिगाड़ सकता है।
+check|hopeful|अँधेरे कमरे में लेटो, पानी पियो... ट्रिगर लिखो, डॉक्टर से प्लान बनाओ।
+relief|confident|चेकलिस्ट सेव करो...
+cta|excited|...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
+edu|firm|ये सिर्फ़ जानकारी है, इलाज नहीं।
+visit|firm|बार-बार दर्द हो तो डॉक्टर को दिखाओ।
 end||'''
-D['10','Sleep Paralysis','sleepparalysis']='''hook|scared|Bhai, aadhi raat, aankh khuli, aur shareer hil hi nahi raha!
-frozen|scared|Cheekhna chahte ho, par awaaz hi nahi nikalti!
-ghost|urgent|Ghabrao mat, yeh bhoot nahi hai, yeh sleep paralysis ho sakta hai!
-myth|curious|Tum sochte ho koi chhaati par baith gaya hai, hai na?
-awake|serious|Asal mein dimaag jaag jata hai...
-locked|serious|...par shareer sapne wali band haalat mein rehta hai.
-senses|dramatic|Isiliye tum dekh sakte ho, sun sakte ho, par haath-pair hila nahi sakte.
-presence|whispers|Kuch logon ko kamre mein koi khada hua bhi mehsoos hota hai.
-paper|confident|Research kehti hai, sau mein lagbhag aath logon ko ye kabhi na kabhi hota hai, students mein aur bhi zyada!
-city|dramatic|Delhi, Mumbai, Lucknow aur Patna ke sleep doctors yahi samjhate hain.
-risk1|excited|Neend ki kami, ulta-seedha schedule, stress...
-risk2|excited|...aur peeth ke bal sona risk badha sakta hai!
-split*|serious|Dimaag on, body off... bas yahi hai sleep paralysis.
-long|firm|Yeh aam taur par kuch second se kuch minute tak rehta hai.
-fear|pained|Darr ki wajah se dil tez dhadakta hai, aur waqt bahut lamba lagta hai.
-warn|scared|Lekin din mein zyada neend, achanak girna ya baar-baar aisa ho, toh ignore mat karo!
-doc|urgent|Yeh neend ki doosri bimari ka signal ho sakta hai, doctor ko dikhao!
-calm|serious|Bhai, darr samajh sakta hoon, par jaankari darr ko kam karti hai.
-check|hopeful|Roz ek time par so, phone kam karo... side karwat lo, neend poori karo.
-peace|confident|Checklist save karo...
-cta|excited|...aur body ke raaz ke liye Avyukt Clips ko follow karo!
-edu|firm|Yeh sirf education hai, ilaaj nahi.
-visit|firm|Baar-baar ho toh sleep doctor se milo.
+D['10','Sleep Paralysis','sleepparalysis']='''hook|whispers|रात को आँख खुली, और शरीर हिला ही नहीं?
+frozen|scared|ऐसा लगा, कमरे में कोई खड़ा है?
+ghost|firm|घबराओ मत, ये भूत नहीं... स्लीप पैरालिसिस हो सकता है।
+myth|curious|तुम सोचते हो, कोई छाती पर बैठ गया है?
+awake|serious|असल में दिमाग जाग जाता है...
+locked|serious|...पर शरीर सपने वाली बंद हालत में ही रहता है।
+senses|dramatic|इसीलिए तुम देख सकते हो, सुन सकते हो, पर हाथ-पैर नहीं हिला सकते।
+presence|whispers|और कुछ लोगों को कमरे में किसी का साया भी महसूस होता है।
+paper|confident|रिसर्च कहती है, सौ में लगभग आठ लोगों को ये कभी न कभी होता है, स्टूडेंट्स में और भी ज़्यादा!
+city|dramatic|दिल्ली, मुंबई, लखनऊ और पटना के स्लीप डॉक्टर यही समझाते हैं।
+risk1|serious|नींद की कमी, उल्टा-सीधा शेड्यूल, स्ट्रेस...
+risk2|serious|...और पीठ के बल सोना, रिस्क बढ़ा सकता है।
+split*|dramatic|दिमाग ऑन, बॉडी ऑफ़... बस यही है स्लीप पैरालिसिस।
+long|firm|ये आम तौर पर कुछ सेकंड से कुछ मिनट तक रहता है।
+fear|pained|डर से दिल तेज़ धड़कता है, और वक़्त बहुत लंबा लगता है।
+warn|scared|लेकिन दिन में ज़्यादा नींद, अचानक गिरना, या बार-बार ऐसा हो, तो इग्नोर मत करो।
+doc|urgent|ये नींद की दूसरी बीमारी का सिग्नल हो सकता है, डॉक्टर को दिखाओ।
+calm|hopeful|डर लगना नॉर्मल है, पर जानकारी डर को कम करती है।
+check|hopeful|रोज़ एक टाइम पर सोओ, फ़ोन कम करो... करवट लेकर सोओ, नींद पूरी करो।
+peace|confident|चेकलिस्ट सेव करो...
+cta|excited|...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
+edu|firm|ये सिर्फ़ जानकारी है, इलाज नहीं।
+visit|firm|बार-बार हो तो स्लीप डॉक्टर से मिलो।
 end||'''
 H=os.path.dirname(os.path.abspath(__file__)); days=[]; tot=0
 f=lambda x:f'{int(x)//60}:{int(x)%60:02d}'

@@ -1,45 +1,45 @@
-[shocked] Bhai, toilet mein khoon dikha, aur tumne kisi ko bataya nahi?
+[serious] टॉयलेट में खून आ रहा है?
 
-[shocked] Yahi chuppi sabse badi galti ban sakti hai!
+[urgent] शर्म के मारे छुपाओ मत... बात बड़ी हो सकती है।
 
-[urgent] Ruko!
+[firm] रुको, और ध्यान से सुनो।
 
-[urgent] Yeh bawaseer ka pehla signal ho sakta hai, ignore mat karo!
+[urgent] ये बवासीर का पहला सिग्नल हो सकता है।
 
-[curious] Tum sochte ho bawaseer matlab sirf bahar nikli hui gaanth, hai na?
+[curious] तुम सोचते हो, बवासीर मतलब सिर्फ़ बाहर निकली गाँठ?
 
-[serious] Nahi bhai, andar ki khoon wali nason par zyada pressure padta hai.
+[serious] नहीं। अंदर की खून वाली नसों पर ज़्यादा दबाव पड़ता है।
 
-[dramatic] Phir woh phool jaati hain...
+[dramatic] फिर वो फूल जाती हैं...
 
-[dramatic] ...aur toilet jaate waqt dard, khujli ya khoon aa sakta hai.
+[dramatic] ...और टॉयलेट में दर्द, खुजली या खून आ सकता है।
 
-[whispers] Aur sharam ki wajah se log doctor ko batate hi nahi.
+[whispers] और शर्म की वजह से लोग डॉक्टर को बताते ही नहीं।
 
-[confident] Research mein sau mein untaalis logon ko bawaseer mila, aur aadhe se zyada ko koi lakshan nahi tha!
+[confident] एक रिसर्च में सौ में उनतालीस लोगों को बवासीर मिला, और उनमें आधे से ज़्यादा को कोई लक्षण नहीं था!
 
-[confident] Delhi, Mumbai, Lucknow aur Patna ke doctors ek hi baat bolte hain.
+[confident] दिल्ली, मुंबई, लखनऊ और पटना के डॉक्टर एक ही बात बोलते हैं।
 
-[excited] Kabz, zor lagana...
+[serious] कब्ज़, ज़ोर लगाना...
 
-[excited] ...lambi der baithna aur kam fiber, yeh chaar cheezein risk badhati hain!
+[serious] ...देर तक बैठना और कम फ़ाइबर, ये चार चीज़ें रिस्क बढ़ाती हैं।
 
-[hopeful] Bachna hai? Toh fiber khao, paani piyo aur thoda chalo-phiro.
+[hopeful] बचना है? तो फ़ाइबर खाओ, पानी पियो, और चलो-फिरो।
 
-[firm] Lekin suno, har khoon bawaseer nahi hota, isiliye check karwana zaroori hai.
+[firm] लेकिन हर खून बवासीर नहीं होता, इसीलिए जाँच ज़रूरी है।
 
-[pained] Jab tum zor lagate ho, woh phooli hui nas aur zyada dabti hai.
+[pained] जब तुम ज़ोर लगाते हो, वो फूली हुई नस और दबती है।
 
-[scared] Phir jalan, sujan...
+[scared] फिर जलन, सूजन...
 
-[scared] ...aur kabhi-kabhi bahar aayi gaanth wapas bhi nahi jaati.
+[scared] ...और कभी-कभी बाहर आई गाँठ वापस भी नहीं जाती।
 
-[urgent] Agar khoon baar-baar aaye, tez dard ho...
+[urgent] अगर खून बार-बार आए, तेज़ दर्द हो...
 
-[urgent] ...ya kaala stool aaye, turant doctor ko dikhao!
+[urgent] ...या काला मल आए, तुरंत डॉक्टर को दिखाओ।
 
-[serious] Yeh sharam wali baat nahi hai bhai, yeh sehat wali baat hai.
+[serious] ये शर्म की बात नहीं है, ये सेहत की बात है।
 
-[hopeful] Aaj se fiber badhao, paani piyo... toilet mein zor mat lagao, roz chalo.
+[hopeful] आज से फ़ाइबर बढ़ाओ, पानी पियो... ज़ोर मत लगाओ, रोज़ चलो।
 
-[excited] Checklist save kar lo, aur body ki sachchai ke liye Avyukt Clips ko follow karo!
+[excited] चेकलिस्ट सेव कर लो, और बॉडी की सच्चाई के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!

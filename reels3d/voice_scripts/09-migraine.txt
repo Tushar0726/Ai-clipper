@@ -1,45 +1,45 @@
-[shocked] Bhai, aadha sir phat raha hai, aur log bolte hain natak mat kar?
+[pained] आधे सिर में दर्द हो रहा है?
 
-[shocked] Andar aisa lagta hai jaise koi drum baja raha ho!
+[serious] जैसे अंदर कोई ड्रम बजा रहा हो?
 
-[urgent] Yeh aam sir dard nahi, yeh migraine ka attack ho sakta hai!
+[urgent] ये आम सिरदर्द नहीं... माइग्रेन का अटैक हो सकता है।
 
-[curious] Tum sochte ho zyada sochne ya kam paani se sir dard hai, hai na?
+[curious] तुम सोचते हो, ज़्यादा सोच लिया या पानी कम पिया?
 
-[serious] Migraine mein dimaag ke signals aur khoon ki nasein zyada sensitive ho jaati hain.
+[serious] माइग्रेन में दिमाग के सिग्नल और खून की नसें ज़्यादा सेंसिटिव हो जाती हैं।
 
-[dramatic] Phir roshni chubhti hai, awaaz buri lagti hai...
+[dramatic] फिर रोशनी चुभती है, आवाज़ बुरी लगती है...
 
-[dramatic] ...ulti jaisa mann karta hai.
+[dramatic] ...और उल्टी जैसा मन करता है।
 
-[whispers] Kuch logon ko pehle chamakti lines ya dhundla bhi dikhta hai.
+[whispers] कुछ लोगों को पहले चमकती लाइनें या धुंधला भी दिखता है।
 
-[confident] Karnataka ki research mein, har chaar mein se ek insaan ko saal bhar mein migraine hua!
+[confident] कर्नाटक की रिसर्च में, हर चार में से एक इंसान को साल भर में माइग्रेन हुआ!
 
-[dramatic] Delhi, Mumbai, Lucknow aur Patna ke neurologists triggers par zor dete hain.
+[dramatic] दिल्ली, मुंबई, लखनऊ और पटना के न्यूरोलॉजिस्ट ट्रिगर्स पर ज़ोर देते हैं।
 
-[excited] Neend kam, khana chhodna, tez khushboo...
+[serious] नींद कम, खाना छोड़ना, तेज़ ख़ुशबू...
 
-[excited] ...stress aur screen, sab trigger ban sakte hain!
+[serious] ...स्ट्रेस और स्क्रीन, सब ट्रिगर बन सकते हैं।
 
-[serious] Ye sab milke seedha dimaag par asar karte hain.
+[dramatic] ये सब मिलकर सीधा दिमाग पर असर करते हैं।
 
-[firm] Har insaan ka trigger alag hota hai, diary banana kaam aata hai.
+[firm] हर इंसान का ट्रिगर अलग होता है, डायरी बनाना काम आता है।
 
-[pained] Dard ghanton tak reh sakta hai, hilne se aur badh sakta hai.
+[pained] दर्द घंटों तक रह सकता है, और हिलने से बढ़ सकता है।
 
-[scared] Lekin achanak sabse tez sir dard, kamzori ya bolne mein dikkat ho, toh rukna mat!
+[scared] लेकिन अचानक सबसे तेज़ सिरदर्द, कमज़ोरी, या बोलने में दिक्कत हो, तो रुकना मत।
 
-[urgent] Yeh emergency ho sakti hai, turant hospital jao, ghar par wait mat karo!
+[urgent] ये इमरजेंसी हो सकती है, तुरंत हॉस्पिटल जाओ।
 
-[serious] Baar-baar painkiller khana bhi dard ko aur bigaad sakta hai, bhai.
+[serious] बार-बार पेनकिलर खाना भी दर्द को और बिगाड़ सकता है।
 
-[hopeful] Andhere kamre mein leto, paani piyo... trigger note karo, doctor se plan banao.
+[hopeful] अँधेरे कमरे में लेटो, पानी पियो... ट्रिगर लिखो, डॉक्टर से प्लान बनाओ।
 
-[confident] Checklist save karo...
+[confident] चेकलिस्ट सेव करो...
 
-[excited] ...aur body ke raaz ke liye Avyukt Clips ko follow karo!
+[excited] ...और बॉडी के राज़ के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
 
-[firm] Yeh sirf education hai, ilaaj nahi.
+[firm] ये सिर्फ़ जानकारी है, इलाज नहीं।
 
-[firm] Baar-baar dard ho toh doctor ko dikhao.
+[firm] बार-बार दर्द हो तो डॉक्टर को दिखाओ।

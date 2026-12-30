@@ -1,47 +1,47 @@
-[shocked] Bhai, dimag mein bas ek chhota sa thakka...
+[serious] अचानक एक हाथ सुन्न पड़ गया?
 
-[shocked] ...aur insaan bolna, chalna, sab bhool sakta hai!
+[urgent] सोना मत... ये स्ट्रोक हो सकता है।
 
-[urgent] Aur har minute mein dimag ki cells marne lagti hain!
+[urgent] हर गुज़रते मिनट में दिमाग की सेल्स मर रही होती हैं।
 
-[pained] Achanak chehra ek side latak gaya, muskurahat tedhi ho gayi.
+[pained] चेहरा एक तरफ़ लटक गया, मुस्कुराहट टेढ़ी हो गई।
 
-[curious] Tum sochte ho thakaan hai, so jayega toh theek hoga.
+[curious] तुम सोचते हो थकान है, सोकर ठीक हो जाएगा।
 
-[serious] Lekin ek haath kamzor...
+[serious] लेकिन एक हाथ कमज़ोर...
 
-[serious] ...bolna ladkhadaye...
+[serious] ...और बोली लड़खड़ाने लगे...
 
-[scared] Toh ye stroke ke signs ho sakte hain, bhai.
+[scared] तो ये स्ट्रोक के लक्षण हो सकते हैं।
 
-[confident] Research kehti hai, har minute lagbhag unnees lakh dimag ki cells mar jaati hain.
+[confident] रिसर्च कहती है, हर मिनट दिमाग की लगभग उन्नीस लाख सेल्स मर जाती हैं।
 
-[dramatic] Delhi, Mumbai, Lucknow, Patna...
+[dramatic] दिल्ली, मुंबई, लखनऊ, पटना...
 
-[dramatic] ...har bade hospital mein ye race chalti hai.
+[dramatic] ...हर बड़े हॉस्पिटल में ये रेस चलती है।
 
-[curious] Khoon ka thakka nali band kare, toh dimag ki oxygen ruk jaati hai.
+[curious] खून का थक्का नली बंद करे, तो दिमाग की ऑक्सीजन रुक जाती है।
 
-[serious] Kuch stroke khoon behne se bhi hote hain, samjhe?
+[serious] कुछ स्ट्रोक खून बहने से भी होते हैं।
 
-[firm] Isiliye bina scan ke koi dawai khud mat do.
+[firm] इसीलिए बिना स्कैन के कोई दवाई खुद मत दो।
 
-[urgent] Chehra tedha? Haath uth nahi raha? Bolna ajeeb?
+[urgent] चेहरा टेढ़ा? हाथ उठ नहीं रहा? बोली अजीब?
 
-[firm] Time note karo aur turant ambulance bulao, bhai.
+[firm] टाइम नोट करो, और तुरंत एम्बुलेंस बुलाओ।
 
-[whispers] Paani, khana, ya ghar ka ilaaj bilkul mat do.
+[whispers] पानी, खाना, या घर का इलाज बिल्कुल मत दो।
 
-[serious] Signs theek ho jayein, toh bhi hospital jana hai.
+[serious] लक्षण ठीक हो जाएँ, तो भी हॉस्पिटल जाना है।
 
-[scared] Chhota attack bade stroke ki warning ho sakta hai.
+[scared] छोटा अटैक, बड़े स्ट्रोक की चेतावनी हो सकता है।
 
-[urgent] Checklist! Chehra, haath, boli, teeno check karo.
+[urgent] चेकलिस्ट। चेहरा, हाथ, बोली... तीनों चेक करो।
 
-[firm] Ek bhi gadbad ho, turant hospital pahuncho.
+[firm] एक में भी गड़बड़ हो, तुरंत हॉस्पिटल पहुँचो।
 
-[confident] Jaldi ilaaj mile, toh dimag bachne ke chance badhte hain.
+[confident] जल्दी इलाज मिले, तो दिमाग बचने के चांस बढ़ते हैं।
 
-[hopeful] Tumhari ek minute ki tezi, kisi ki zindagi badal sakti hai.
+[hopeful] तुम्हारी एक मिनट की तेज़ी, किसी की ज़िंदगी बदल सकती है।
 
-[excited] Aisi jaan bachane wali baaton ke liye Avyukt Clips ko follow karo!
+[excited] ऐसी जान बचाने वाली बातों के लिए अव्युक्त क्लिप्स को फ़ॉलो करो!
