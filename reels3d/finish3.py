@@ -57,10 +57,6 @@ boom=lambda:np.sin(2*np.pi*(38*z_(.9)+5*(1-np.exp(-16*z_(.9)))))*np.exp(-4.5*z_(
 ping=lambda f:np.sin(2*np.pi*f*z_(.5))*np.exp(-9*z_(.5))+.4*np.sin(2*np.pi*f*2.76*z_(.5))*np.exp(-14*z_(.5))
 plop=lambda f=420:np.sin(2*np.pi*(f*z_(.14)+1300*z_(.14)**2))*np.exp(-24*z_(.14))
 if O.get('cuts',True):  # swish on every scene change; "cuts": false in overlay.json turns it off
-    if O.get('cuts',True):  # swish on every scene change; "cuts": false in overlay.json turns it off
-    if O.get('cuts',True):  # swish on every scene change; "cuts": false in overlay.json turns it off
-    if O.get('cuts',True):  # swish on every scene change; "cuts": false in overlay.json turns it off
-    if O.get('cuts',True):  # swish on every scene change; "cuts": false in overlay.json turns it off
     for k,s,d in SC[1:]: add(fx,s-.27,wh(),.26)
 for h in hits: add(fx,h,boom(),.38); add(fx,h,plop(),.12)
 J=json.load(open(f'{T}/timeline.json')); OA={}; a=0
