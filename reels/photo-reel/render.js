@@ -7,15 +7,14 @@ const FPS = 60, DURATION = 30, WORKERS = 4, OUT = path.join(__dirname, 'out');
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
 const js = fs.readFileSync(path.join(__dirname, 'reel.js'), 'utf8');
-  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg') };
-  const font = fs.readFileSync(path.join(__dirname, 'node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2')).toString('base64');
+  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg'), mouth: fs.existsSync(path.join(OUT, 'mouth.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'mouth.json'))) : [] };
   // One browser per worker: pages in a single browser share one software-GL process.
   const browsers = [], launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async () => {
     const browser = await launch(); browsers.push(browser);
     const p = await browser.newPage(); p.on('pageerror', (e) => { console.error('PAGE', e.stack); process.exit(1); }); p.on('console', (m) => m.type() === 'error' && console.error(m.text()));
     p.setDefaultTimeout(180000);
-    await p.setContent(`<style>@font-face{font-family:Poppins;font-weight:900;src:url(data:font/woff2;base64,${font})}</style><body></body>`);
+    await p.setContent('<body></body>');
     await p.evaluate((a) => { window.ASSETS = a; }, assets); await p.addScriptTag({ content: js }); await p.waitForFunction('window.ready'); return p;
   };
   const shot = async (p, t) => Buffer.from((await p.evaluate((x) => window.frame(x), t)).split(',')[1], 'base64');

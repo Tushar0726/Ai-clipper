@@ -1,1 +1,8 @@
-{ "name": "photo-reel", "private": true, "type": "commonjs", "scripts": { "render": "node render.js" }, "dependencies": { "@fontsource/poppins": "^5.0.0" } }
+{
+  "name": "photo-reel",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "python3 plates.py && sh master.sh && node render.js"
+  }
+}
