@@ -1,0 +1,558 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Pair mein kamzori ho to turant doctor ko dikhao.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "leg": [
+   "",
+   ""
+  ],
+  "lift": [
+   "",
+   ""
+  ],
+  "muscle": [
+   "",
+   ""
+  ],
+  "numb": [
+   "",
+   ""
+  ],
+  "weak": [
+   "",
+   ""
+  ],
+  "pinch": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "city": [
+   "",
+   ""
+  ],
+  "cushion": [
+   "",
+   ""
+  ],
+  "ring": [
+   "",
+   ""
+  ],
+  "bulge": [
+   "",
+   ""
+  ],
+  "burger": [
+   "",
+   ""
+  ],
+  "flagleg": [
+   "",
+   ""
+  ],
+  "flagbl": [
+   "",
+   ""
+  ],
+  "go": [
+   "",
+   ""
+  ],
+  "nolift": [
+   "",
+   ""
+  ],
+  "noop": [
+   "",
+   ""
+  ],
+  "physio": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "mri": [
+   "",
+   ""
+  ],
+  "posture": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "DISC:0.35 BAHAR:0.82 | *NAS:1.30 *DABI!:1.77",
+  "leg": "BIJLI:3.35 JAISA:3.98 | *DARD!:4.62",
+  "lift": "KAMAR:6.35 MEIN:6.90 | *KUCH:7.45 *ATKA!:8.00",
+  "muscle": "SIRF:9.85 *MUSCLE:10.32 | KHICHA:10.80 HAI?:11.27",
+  "numb": "PAIR:12.85 *SUNN:13.23 | HO:13.61 RAHA:13.99 HAI?:14.37",
+  "weak": "PAIR:15.85 MEIN:16.32 | *KAMZORI:16.78",
+  "pinch": "DISC:18.35 NE:18.90 | *NAS:19.45 *DABAYI!:20.00",
+  "paper": "*RESEARCH:21.85 | KYA:22.40 KEHTI:22.95 HAI?:23.50",
+  "city": "DESK:25.85 JOB:26.22 WALON:26.58 | MEIN:26.95 *AAM:27.32 HAI:27.68",
+  "cushion": "HADDI:30.35 KE:30.73 BEECH:31.11 | *JELLY:31.49 *DISC:31.87",
+  "ring": "BAHARI:33.35 HISSA:33.83 | *KAMZOR:34.30 HUA:34.77",
+  "bulge": "JELLY:36.35 *BAHAR:36.90 | UBHAR:37.45 AAYI:38.00",
+  "burger": "JAISE:39.85 | *BURGER:40.48 *DABAO!:41.12",
+  "flagleg": "PAIR:42.85 *KAMZOR:43.40 | HO:43.95 JAYE?:44.50",
+  "flagbl": "PESHAB:46.35 ROKNA:46.98 | *MUSHKIL?:47.62",
+  "go": "WAIT:49.35 MAT:49.79 KARO:50.23 | *HOSPITAL:50.67 *JAO!:51.11",
+  "nolift": "HEAVY:52.85 WAZAN:53.40 | *BILKUL:53.95 *BAND:54.50",
+  "noop": "HAR:56.35 BAAR:56.90 | *OPERATION:57.45 *NAHI:58.00",
+  "physio": "*PHYSIO:59.85 SE:60.29 | KAI:60.73 LOG:61.17 BEHTAR:61.61",
+  "check": "*CHECKLIST:63.35 | SAVE:63.90 KAR:64.45 LO:65.00",
+  "mri": "*MRI:70.35 SIRF:70.79 | SALAH:71.23 SE:71.67 KARWAO:72.11",
+  "posture": "*POSTURE:73.85 | SUDHARO!:74.80",
+  "end": "*FOLLOW:76.85 *KARO:77.58 | @avyukt.clips:78.32"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.75,
+    "boom",
+    1.2
+   ],
+   [
+    0.77,
+    "crack"
+   ],
+   [
+    0.9,
+    "alarm"
+   ],
+   [
+    1.3,
+    "pop"
+   ]
+  ],
+  "leg": [
+   [
+    0.25,
+    "crack"
+   ],
+   [
+    0.3,
+    "boom"
+   ],
+   [
+    0.5,
+    "crack"
+   ],
+   [
+    0.75,
+    "crack"
+   ],
+   [
+    0.9,
+    "pop"
+   ]
+  ],
+  "lift": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.5,
+    "boom",
+    1.1
+   ],
+   [
+    1.52,
+    "crack"
+   ],
+   [
+    2.32,
+    "boom",
+    0.7
+   ]
+  ],
+  "muscle": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding",
+    0.7
+   ]
+  ],
+  "numb": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.9,
+    "fizz",
+    0.6
+   ],
+   [
+    1.0,
+    "pop"
+   ]
+  ],
+  "weak": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    0.7,
+    "boom",
+    0.8
+   ],
+   [
+    0.9,
+    "ticks",
+    0.6
+   ]
+  ],
+  "pinch": [
+   [
+    0.1,
+    "heart"
+   ],
+   [
+    0.3,
+    "alarm"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.2,
+    "crack"
+   ],
+   [
+    2.1,
+    "crack"
+   ]
+  ],
+  "paper": [
+   [
+    0.55,
+    "paper"
+   ],
+   [
+    1.05,
+    "paper"
+   ],
+   [
+    1.5,
+    "boom"
+   ],
+   [
+    1.55,
+    "ticks"
+   ]
+  ],
+  "city": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    2.05,
+    "pop"
+   ],
+   [
+    2.8,
+    "pop"
+   ],
+   [
+    3.7,
+    "boom",
+    0.5
+   ]
+  ],
+  "cushion": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    0.9,
+    "pop"
+   ],
+   [
+    1.6,
+    "boom",
+    0.5
+   ]
+  ],
+  "ring": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.8,
+    "crack"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.6,
+    "crack"
+   ],
+   [
+    2.1,
+    "crack"
+   ]
+  ],
+  "bulge": [
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.9,
+    "boom",
+    1.1
+   ],
+   [
+    1.92,
+    "crack"
+   ]
+  ],
+  "burger": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.95,
+    "boom"
+   ],
+   [
+    1.0,
+    "fizz",
+    0.6
+   ],
+   [
+    1.2,
+    "pop"
+   ]
+  ],
+  "flagleg": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    0.6,
+    "boom",
+    0.8
+   ],
+   [
+    0.7,
+    "alarm"
+   ]
+  ],
+  "flagbl": [
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    0.8,
+    "alarm"
+   ],
+   [
+    1.6,
+    "pop",
+    0.5
+   ],
+   [
+    1.9,
+    "pop",
+    0.5
+   ],
+   [
+    2.2,
+    "pop",
+    0.5
+   ]
+  ],
+  "go": [
+   [
+    0.1,
+    "alarm"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.5,
+    "alarm",
+    0.8
+   ]
+  ],
+  "nolift": [
+   [
+    0.5,
+    "boom",
+    0.4
+   ],
+   [
+    1.5,
+    "boom",
+    1.2
+   ],
+   [
+    1.6,
+    "alarm"
+   ],
+   [
+    1.7,
+    "pop"
+   ]
+  ],
+  "noop": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    1.6,
+    "crack"
+   ],
+   [
+    2.2,
+    "ding"
+   ]
+  ],
+  "physio": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.6,
+    "chord",
+    0.7
+   ],
+   [
+    2.0,
+    "ding"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.4,
+    "ding"
+   ],
+   [
+    3.7,
+    "ding"
+   ],
+   [
+    4.3,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.6,
+    "boom"
+   ]
+  ],
+  "mri": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.7,
+    "scan"
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "posture": [
+   [
+    0.6,
+    "chord",
+    0.9
+   ],
+   [
+    0.9,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ]
+ },
+ "cuts": false
+}
