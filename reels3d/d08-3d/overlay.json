@@ -1,0 +1,546 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Report ho to doctor se salah lo.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "reveal": [
+   "",
+   ""
+  ],
+  "silent": [
+   "",
+   ""
+  ],
+  "myth": [
+   "",
+   ""
+  ],
+  "sugar": [
+   "",
+   ""
+  ],
+  "more": [
+   "",
+   ""
+  ],
+  "cell": [
+   "",
+   ""
+  ],
+  "noidea": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "city": [
+   "",
+   ""
+  ],
+  "trio": [
+   "",
+   ""
+  ],
+  "layer": [
+   "",
+   ""
+  ],
+  "grade": [
+   "",
+   ""
+  ],
+  "signal": [
+   "",
+   ""
+  ],
+  "ignore": [
+   "",
+   ""
+  ],
+  "red": [
+   "",
+   ""
+  ],
+  "powder": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "heal": [
+   "",
+   ""
+  ],
+  "cta": [
+   "",
+   ""
+  ],
+  "edu": [
+   "",
+   ""
+  ],
+  "visit": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "PET:0.35 *BAHAR:0.70 | *NAHI:1.05 HAI:1.40",
+  "reveal": "PHIR:2.85 BHI:3.23 LIVER:3.61 PAR:3.99 | *CHARBI!:4.37",
+  "silent": "SHURU:5.85 MEIN:6.32 | *DARD:6.80 *NAHI:7.27",
+  "myth": "SIRF:8.85 *SHARAB:9.23 | SE:9.61 HOTA:9.99 HAI?:10.37",
+  "sugar": "*MEETHA:11.85 AUR:12.32 | *COLD:12.80 *DRINK:13.27",
+  "more": "*MOTAPA:14.85 AUR:15.32 | *DIABETES:15.80 BHI:16.27",
+  "cell": "CELLS:17.85 KE:18.40 ANDAR:18.95 | *CHARBI:19.50",
+  "noidea": "PATA:21.35 BHI:21.83 | *NAHI:22.30 *CHALTA:22.78",
+  "paper": "*RESEARCH:24.35 | KYA:24.90 KEHTI:25.45 HAI?:26.00",
+  "city": "CASE:27.85 *TEZI:28.22 SE:28.58 | BADH:28.95 RAHE:29.32 HAIN:29.68",
+  "trio": "TEENO:31.35 *SAATH:31.90 | MEIN:32.45 DEKHO:33.00",
+  "layer": "CHARBI:34.85 | *BADHTI:35.40 *JAATI:35.95 HAI:36.50",
+  "grade": "SAHI:38.35 *JAANCH:38.90 | ZAROORI:39.45 HAI:40.00",
+  "signal": "YE:41.85 *SIGNAL:42.29 | HO:42.73 SAKTE:43.17 HAIN:43.61",
+  "ignore": "*IGNORE:45.35 KIYA:45.90 | TOH:46.45 *KHATRA:47.00",
+  "red": "*PEELAPAN:48.85 YA:49.40 | TEZ:49.95 DARD?:50.50",
+  "powder": "KOI:52.35 POWDER:52.72 | *LIVER:53.08 *SAAF:53.45 *NAHI:53.82 *KARTA:54.18",
+  "check": "*CHECKLIST:55.85 | AAJ:56.40 SE:56.95 SHURU:57.50",
+  "heal": "LIVER:62.85 *THEEK:63.29 | HO:63.73 SAKTA:64.17 HAI:64.61",
+  "cta": "*FOLLOW:66.35 *KARO:67.08 | @avyukt.clips:67.82",
+  "edu": "YE:70.35 SIRF:70.90 | *EDUCATION:71.45 HAI:72.00",
+  "visit": "*DOCTOR:74.35 SE:74.90 | SALAH:75.45 LO:76.00",
+  "end": "*SAVE:78.35 KARO:78.90 | *SHARE:79.45 KARO:80.00"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.3,
+    "heart"
+   ]
+  ],
+  "reveal": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.1,
+    "boom",
+    1.1
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    2.1,
+    "pop"
+   ]
+  ],
+  "silent": [
+   [
+    0.1,
+    "ding"
+   ],
+   [
+    0.5,
+    "ding"
+   ],
+   [
+    0.9,
+    "ding"
+   ],
+   [
+    1.3,
+    "boom"
+   ],
+   [
+    1.5,
+    "pop"
+   ]
+  ],
+  "myth": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding",
+    0.7
+   ]
+  ],
+  "sugar": [
+   [
+    0.35,
+    "pop",
+    0.6
+   ],
+   [
+    0.53,
+    "pop",
+    0.6
+   ],
+   [
+    0.71,
+    "pop",
+    0.6
+   ],
+   [
+    0.9,
+    "pop",
+    0.6
+   ],
+   [
+    1.5,
+    "boom"
+   ],
+   [
+    1.6,
+    "fizz"
+   ]
+  ],
+  "more": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.3,
+    "tick",
+    2
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.4,
+    "alarm",
+    0.6
+   ]
+  ],
+  "cell": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop",
+    0.5
+   ],
+   [
+    1.5,
+    "pop",
+    0.5
+   ],
+   [
+    1.7,
+    "pop"
+   ],
+   [
+    2.2,
+    "pop",
+    0.5
+   ]
+  ],
+  "noidea": [
+   [
+    0.1,
+    "ding"
+   ],
+   [
+    0.9,
+    "paper"
+   ],
+   [
+    1.2,
+    "boom"
+   ]
+  ],
+  "paper": [
+   [
+    0.55,
+    "paper"
+   ],
+   [
+    1.05,
+    "paper"
+   ],
+   [
+    1.5,
+    "boom"
+   ],
+   [
+    1.55,
+    "ticks"
+   ]
+  ],
+  "city": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    2.05,
+    "pop"
+   ],
+   [
+    2.8,
+    "pop"
+   ]
+  ],
+  "trio": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.95,
+    "pop"
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    2.2,
+    "chord",
+    0.6
+   ]
+  ],
+  "layer": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.2,
+    "heart",
+    0.8
+   ]
+  ],
+  "grade": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.6,
+    "scan"
+   ],
+   [
+    1.0,
+    "ding"
+   ]
+  ],
+  "signal": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.3,
+    "alarm",
+    0.5
+   ],
+   [
+    1.6,
+    "pop"
+   ]
+  ],
+  "ignore": [
+   [
+    0.3,
+    "paper"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.0,
+    "paper"
+   ],
+   [
+    1.6,
+    "alarm"
+   ],
+   [
+    1.8,
+    "boom"
+   ]
+  ],
+  "red": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.9,
+    "pop"
+   ],
+   [
+    2.15,
+    "boom",
+    1.1
+   ],
+   [
+    2.2,
+    "alarm"
+   ]
+  ],
+  "powder": [
+   [
+    0.0,
+    "pop"
+   ],
+   [
+    0.4,
+    "chord",
+    0.7
+   ],
+   [
+    1.6,
+    "boom",
+    1.2
+   ],
+   [
+    1.65,
+    "crack"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding"
+   ],
+   [
+    2.1,
+    "ding"
+   ],
+   [
+    3.8,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.8,
+    "boom"
+   ]
+  ],
+  "heal": [
+   [
+    0.4,
+    "pop",
+    0.5
+   ],
+   [
+    1.2,
+    "chord",
+    0.9
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "cta": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ],
+  "edu": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.4,
+    "pop"
+   ]
+  ],
+  "visit": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.0,
+    "paper"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.5,
+    "chord",
+    0.7
+   ]
+  ]
+ },
+ "cuts": false
+}
