@@ -5,7 +5,7 @@ sheet/
 *.wav
 *.tgz
 __pycache__/
-r?.log
+r*.log
 *.png
 *.ass
 prev.png
