@@ -5,7 +5,7 @@ n,slug,hf,vo=sys.argv[1:5]; A=f'd{n}-3d'; LG=sys.argv[5] if len(sys.argv)>5 else
 L=[re.sub(r'^\[\w+\] ','',x) for x in open(f'voice_scripts/{n}-{slug}{"-en" if LG=="en" else ""}.txt').read().split('\n') if x]
 src=open('voice_scripts/build.py').read(); b=src.split(f"D['{n}',")[1].split("'''")[1]; K=[x.split('|')[0].strip('*') for x in b.split('\n') if x.split('|')[2]]
 W,g=align(L,json.load(open(hf))); assert g>.9,g
-V=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',vo])); tl=json.load(open(f'{A}/timeline.json'))['all']; O=dict(tl)
+V=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',vo])); tl=json.load(open(f'{A}/timeline.json'))['all']; tl=[x for x in tl if x[0]!='city' or 'city' in K]; O=dict(tl)
 at={}
 for i,k in enumerate(K): at.setdefault(k,min(w[2] for w in W if w[0]==i))
 ks=[k for k,_ in tl]; END=round(max(V,W[-1][3])+(1.0 if ks[-1] in at else 3.5),2); st=[]
