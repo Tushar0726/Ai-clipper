@@ -2,7 +2,7 @@
 # lines = [str], heard = [[start, end, word]] from the transcriber (its spelling is unreliable, so words are matched by sound-alike letters)
 import re,difflib
 EQ=str.maketrans({'श':'स','ष':'स','ण':'न','ञ':'न','ङ':'न','ध':'द','ढ':'द','ड':'द','ठ':'ट','थ':'त','ट':'त','भ':'ब','फ':'प','घ':'ग','ख':'क','छ':'च','झ':'ज','ई':'इ','ऊ':'उ','ी':'ि','ू':'ु','ै':'े','ौ':'ो','ॉ':'ो','ऑ':'ओ'})
-def nk(w): return re.sub(r'[^\u0900-\u097f\w]|[़्ंँ]','',w).translate(EQ) or '-'
+def nk(w): return re.sub(r'[^\u0900-\u097f\w]|[़्ंँ]','',w).lower().translate(EQ) or '-'
 def align(lines,heard):
     W=[(i,w) for i,l in enumerate(lines) for w in l.split()]; A=[nk(w) for _,w in W]; B=[nk(h[2]) for h in heard]; n,m=len(A),len(B)
     sim=lambda a,b:difflib.SequenceMatcher(None,a,b,False).ratio()

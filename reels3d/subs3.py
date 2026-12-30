@@ -1,7 +1,7 @@
 # python3 subs3.py <topic-dir> <NN> <out.mp4> [from_sec to_sec] : frames + mix.wav + big keyword subtitles (subs/NN.txt, timed by words.json)
 import json,sys,subprocess,os
 from PIL import Image
-R=os.path.dirname(os.path.abspath(__file__)); T,NN,OUT=sys.argv[1:4]; FPS=60; H=520
+R=os.path.dirname(os.path.abspath(__file__)); T,NN,OUT=sys.argv[1:4]; LG='en' if NN.endswith('-en') else 'hi'; FPS=60; H=520
 SC=[];a=0
 for k,d in json.load(open(f'{T}/timeline.json'))['all']: SC.append((k,a,d)); a+=d
 D=a; t0,t1=(float(sys.argv[4]),float(sys.argv[5])) if len(sys.argv)>5 else (0,D)
@@ -25,8 +25,8 @@ for q,g in enumerate(G):
 os.makedirs(f'{T}/spr',exist_ok=True); json.dump(J,open(f'{T}/spr/jobs.json','w')); subprocess.run(['node',f'{R}/sprites.cjs',f'{T}/spr/jobs.json',f'{T}/spr'],check=True)
 im={j['id']:Image.open(f"{T}/spr/{j['id']}.png").convert('RGBA') for j in J}; HH=800; blank=bytes(1080*HH*4); cache={}
 low=[(s,s+d) for k,s,d in SC if k=='check']
-dis=f"ass={T}/dis.ass:fontsdir={R}/fonts," if os.path.exists(f'{T}/hi.ass') else ''
-if dis: open(f'{T}/dis.ass','w').write('\n'.join(l for l in open(f'{T}/hi.ass').read().split('\n') if not (l.startswith('Dialogue') and ',Cap,' in l)))
+dis=f"ass={T}/dis.ass:fontsdir={R}/fonts," if os.path.exists(f'{T}/{LG}.ass') else ''
+if dis: open(f'{T}/dis.ass','w').write('\n'.join(l for l in open(f'{T}/{LG}.ass').read().split('\n') if not (l.startswith('Dialogue') and ',Cap,' in l)))
 f0=int(t0*FPS); f1=int(round(t1*FPS))
 if t0>0: dis=''
 P=subprocess.Popen(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number',str(f0),'-i',f'{T}/frames/%05d.jpg','-f','rawvideo','-pix_fmt','rgba','-s',f'1080x{HH}','-r',str(FPS),'-i','-','-ss',str(t0),'-i',f'{T}/mix.wav','-filter_complex',f"[0]tmix=frames=2:weights='1 2'[b];[b][1]overlay=0:900:shortest=1,{dis}scale=out_range=tv,format=yuv420p[v]",'-map','[v]','-map','2:a','-frames:v',str(f1-f0),'-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','19','-maxrate','12M','-bufsize','24M','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
