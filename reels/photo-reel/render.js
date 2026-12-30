@@ -3,11 +3,12 @@
 // node render.js --redo 7-9.2 18-19.1 -> re-render only those seconds, then re-encode
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { chromium } = require('playwright');
-const FPS = 60, DURATION = 30, WORKERS = 4, OUT = path.join(__dirname, 'out');
+const FPS = 60, DURATION = 19, WORKERS = 4, OUT = path.join(__dirname, 'out');
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
 const js = fs.readFileSync(path.join(__dirname, 'reel.js'), 'utf8');
-  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg'), mouth: fs.existsSync(path.join(OUT, 'mouth.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'mouth.json'))) : [] };
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f)));
+  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg'), mouth: read('mouth.json'), clock: read('clock.json') };
   // One browser per worker: pages in a single browser share one software-GL process.
   const browsers = [], launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async () => {

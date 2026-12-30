@@ -114,7 +114,7 @@ function eye(s, m) {
     cx.strokeStyle = '#33190f'; cx.lineWidth = 4.8; cx.beginPath(); if (shut > 0) { cx.moveTo(-18, 7); cx.quadraticCurveTo(0, -19, 18, 7); } else { cx.moveTo(s * 15, -11); cx.lineTo(-s * 11, 1); cx.lineTo(s * 15, 12); } cx.stroke(); cx.restore(); return;
   }
   const big = 1 + 0.5 * Math.max(0, m.eye - 1), rx = RX * big, ry = RY * big, open = clamp(m.eye), low = m.sm > 5 ? 0.1 : 0, up = -ry + 2 * ry * (1 - open) * 0.93, lidY = Math.min(up, ry * 0.86);
-  const tilt = -s * m.bt * 9, lid = (dy) => { cx.moveTo(-rx - 4, lidY - tilt * (open < 0.97 ? 1 : 0) + dy); cx.quadraticCurveTo(0, lidY - 9 * open + 7 * (1 - open) + dy, rx + 4, lidY + tilt * (open < 0.97 ? 1 : 0) + dy); };
+  const tilt = s * m.bt * 9, lid = (dy) => { cx.moveTo(-rx - 4, lidY - tilt * (open < 0.97 ? 1 : 0) + dy); cx.quadraticCurveTo(0, lidY - 9 * open + 7 * (1 - open) + dy, rx + 4, lidY + tilt * (open < 0.97 ? 1 : 0) + dy); };
   cx.save(); ell(0, 0, rx, ry); cx.clip(); if (open < 0.99) { cx.beginPath(); lid(0); cx.lineTo(rx + 4, ry + 4); cx.lineTo(-rx - 4, ry + 4); cx.closePath(); cx.clip(); }
   const g = cx.createRadialGradient(-2, 2, 4, 0, 0, 29); g.addColorStop(0, '#ffffff'); g.addColorStop(0.7, '#fbf6f4'); g.addColorStop(1, '#cbb8b2'); cx.fillStyle = g; cx.fillRect(-40, -40, 80, 80);
   const x = m.lx * 8.2 - s * 1.5, y = 1 + m.ly * 10, ir = cx.createRadialGradient(x, y + 8, 1, x, y, 16.5); ir.addColorStop(0, '#a8612f'); ir.addColorStop(0.5, '#653217'); ir.addColorStop(1, '#241008');
@@ -192,7 +192,7 @@ function actor(t, i) {
   if (k < 1) { const pr = act(b - 1, t, i); const m = mix(pr.m, cur.m, k); for (const f of flags) m[f] = k < 0.4 ? pr.m[f] : cur.m[f]; cur.m = m; cur.y = mix(pr.y, cur.y, k); }
   const per = 1.7, n = Math.floor(t / per), at = (n + 0.2 + 0.6 * rand(n * 7 + i)) * per; cur.m.eye *= 1 - 0.95 * Math.max(0, 1 - Math.abs(t - at) / 0.075); 
   // a tooth that makes a sound opens its mouth with it
-  const v = (window.ASSETS.mouth?.[Math.round(t * 60)] || [])[i === L ? 0 : i === R ? 1 : 2] || 0; if (v > 0.04 && !cur.m.grit) { cur.m.mh = Math.max(cur.m.mh * 0.55, 0) + 17 * v; cur.m.by -= 3 * v; cur.y.lift += 4 * v; } return cur;
+  const v = (window.ASSETS.mouth?.[frameNo] || [])[i === L ? 0 : i === R ? 1 : 2] || 0; if (v > 0.04 && !cur.m.grit) { cur.m.mh = Math.max(cur.m.mh * 0.55, 0) + 17 * v; cur.m.by -= 3 * v; cur.y.lift += 4 * v; } return cur;
 }
 const camera = (t) => {
   const z = keys(t, [[0, 1.5], [0.35, 1.86], [1.9, 1.98], [2.25, 1.5], [4, 1.56], [4.5, 1.3], [6.7, 1.36], [7.2, 1.62], [11, 1.92], [11.4, 1.66], [15, 1.78], [17.8, 2.3], [18.05, 1.75], [19, 1.8], [19.18, 2.02], [19.6, 1.72], [22.8, 1.84], [23.5, 1.0], [26.8, 1.04], [27.3, 1.42], [30, 1.5]]);
@@ -202,6 +202,7 @@ const camera = (t) => {
   return { x: x + sh * Math.sin(t * 97) + 3 * Math.sin(t * 0.9), y: y + sh * Math.cos(t * 83) + 3 * Math.sin(t * 1.3), z, r: 0.012 * Math.sin(t * 0.8) + 0.0008 * sh * Math.sin(t * 71) };
 };
 
+let frameNo = 0;
 function renderAt(t) {
   const G = gapAt(t), C = camera(t), A = T.map((_, i) => actor(t, i)), shift = (i) => (i <= L ? -G : G);
   const cr = Math.cos(C.r), sr = Math.sin(C.r);
@@ -268,6 +269,21 @@ function renderAt(t) {
     poly([[0, 1], [50, 2, 80, 14, 160, 34], [180, 6], [110, 0, 60, -2, 0, -1]], -2, 34); poly([[0, -2], [50, -4, 80, -16, 160, -34], [180, -4], [110, 0, 60, 2, 0, 1]], -34, 2);
     cx.shadowColor = 'transparent'; const j = cx.createRadialGradient(156, -8, 3, 164, 0, 40); j.addColorStop(0, '#fff'); j.addColorStop(0.4, '#b9bfc5'); j.addColorStop(1, '#565b61'); ell(166, 0, 38, 38); cx.fillStyle = j; cx.fill(); ell(166, 0, 13, 13); cx.fillStyle = '#7b8188'; cx.fill(); cx.strokeStyle = '#3f4348'; cx.lineWidth = 2; cx.stroke(); cx.restore();
   }
+  // pointers: rays over the gap, arrows that nudge the pair together on every pull
+  const yellow = (path, k) => { cx.save(); cx.globalAlpha = clamp(k); cx.lineJoin = 'round'; cx.shadowColor = 'rgba(60,15,0,.45)'; cx.shadowBlur = 10; cx.shadowOffsetY = 5; cx.strokeStyle = '#fff'; cx.lineWidth = 9 * C.z; cx.stroke(path); cx.shadowColor = 'transparent'; cx.fillStyle = '#ffc91f'; cx.strokeStyle = '#ffc91f'; cx.lineWidth = 3 * C.z; cx.fill(path); cx.stroke(path); cx.restore(); };
+  const ray = Math.max(1 - ss(1.75, 2, t), ss(17.95, 18.1, t) * (1 - ss(19, 19.3, t)));
+  if (ray > 0.01) for (const s of [-1, 0, 1]) {
+    const b = 0.75 + 0.25 * Math.sin(t * 9), [X, Y] = S(645 + s * 30, 905 - (s ? 0 : 14)), p = new Path2D(), k = C.z * b; const m = new DOMMatrix().translate(X, Y).rotate(s * 32 + C.r * 57.3).scale(k * ray);
+    const w = new Path2D(); w.moveTo(-5, 0); w.lineTo(-8, -44); w.lineTo(8, -44); w.lineTo(5, 0); w.closePath(); p.addPath(w, m); yellow(p, ray);
+  }
+  const pullA = ss(7.1, 7.4, t) * (1 - ss(10.8, 11.1, t)), pullB = ss(15, 15.2, t) * (1 - ss(17.3, 17.5, t)), arrow = pullA + pullB;
+  if (arrow > 0.01) {
+    const n = pullA > 0 ? (t - 7.2) / 0.76 : (t - 15) / 0.625, nudge = ss(0.05, 0.6, ((n % 1) + 1) % 1);
+    for (const s of [-1, 1]) {
+      const [X, Y] = S(645 + s * (G + 92 - 30 * nudge), 1405), w = new Path2D(), p = new Path2D(); w.moveTo(0, 0); w.lineTo(34, -27); w.lineTo(34, -11); w.lineTo(92, -11); w.lineTo(92, 11); w.lineTo(34, 11); w.lineTo(34, 27); w.closePath();
+      p.addPath(w, new DOMMatrix().translate(X, Y).scale(s * C.z * (0.85 + 0.15 * nudge), C.z * (0.85 + 0.15 * nudge))); yellow(p, arrow * (1 - 0.55 * ss(0.85, 1, ((n % 1) + 1) % 1)));
+    }
+  }
   // confetti
   if (t > 19 && t < 23.4) for (let i = 0; i < 110; i++) {
     const u = t - 19 - 0.12 * rand(i + 5), side = i % 2 ? 1 : -1; if (u < 0) continue; const vx = -side * (260 + 620 * rand(i + 11)), vy = -(1100 + 900 * rand(i + 21)), dr = 1.6;
@@ -283,5 +299,6 @@ function renderAt(t) {
     const u = t - 28.5; if (u > 0 && u < 0.7) for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; star(540 + Math.cos(a) * (190 + 150 * u), 545 + Math.sin(a) * (90 + 130 * u), 20 * (1 - u / 0.7), 1, '#ffe9a8'); }
   }
 }
-window.frame = (t) => { renderAt(t); return out.toDataURL('image/jpeg', 0.96); };
+// t is reel time; the story runs on its own 30 s clock (see audio.py)
+window.frame = (t) => { const c = window.ASSETS.clock; frameNo = Math.min(c.length - 1, Math.round(t * 60)); renderAt(c[frameNo]); return out.toDataURL('image/jpeg', 0.96); };
 Promise.all([load(0, 'bare'), load(1, 'chain')]).then(() => { window.ready = true; });
