@@ -49,13 +49,13 @@ for t, n, w, s in ((4.8, 'grunt2', 2, 1.5), (5.28, 'small', 2, 1.45), (5.62, 'gr
 snap(6.8, .5, .5)
 # 7-11 s  five pulls, each one tightening
 for i in range(5):
-    a = 7.2+.76*i; run(a, a+.58, 16+2*i, 34+3*i, .16, .5, 'ratchet2', .95+.04*i, 1.15+.06*i); rub(a, .6, .2+.03*i, .7+.05*i, 1.3+.08*i); snap(a+.6, .55)
-    tooth(a+.1, ('grunt1', 'grunt4', 'grunt2', 'grunt1', 'grunt4')[i], i % 2, 1.2+.07*i, .5)
+    a = 7.2+.76*i; run(a, a+.58, 16+2*i, 34+3*i, .16, .5, 'ratchet2', .95+.04*i, 1.15+.06*i); rub(a, .6, .34+.04*i, .7+.05*i, 1.3+.08*i); snap(a+.6, .55)
+    tooth(a+.1, ('grunt1', 'grunt4', 'grunt2', 'grunt1', 'grunt4')[i], i % 2, 1.15+.06*i, .62)
 # 11-15 s  it is working: a surprised "ooh", then content
 tooth(11.2, 'ooh', 0, [1.5, 1.15, 1.4], .55); run(11.3, 13.0, 10, 12, .2, .22, 'ratchet3', 1.2, 1.2); run(13.2, 14.9, 10, 18, .2, .28, 'ratchet3', 1.2, 1.3); tooth(14.3, 'giggle9', 1, 1.25, .4)
 # 15-18 s  the last pull, then a held breath
 for i in range(4):
-    a = 15+.625*i; run(a, a+.52, 22+5*i, 42+7*i, .22+.05*i, .5+.08*i, 'ratchet2', 1+.08*i, 1.25+.1*i); rub(a, .55, .24+.05*i, .8+.1*i, 1.4+.15*i); tooth(a+.05, ('grunt4', 'grunt1', 'aah', 'grunt1')[i], i % 2, 1.25+.1*i, .5)
+    a = 15+.625*i; run(a, a+.52, 22+5*i, 42+7*i, .22+.05*i, .5+.08*i, 'ratchet2', 1+.08*i, 1.25+.1*i); rub(a, .55, .4+.06*i, .8+.1*i, 1.4+.15*i); tooth(a+.05, ('grunt4', 'grunt1', 'aah', 'grunt1')[i], i % 2, 1.2+.09*i, .66)
 tooth(17.52, 'gasp', 0, 1.35, .3)
 popp(17.95, 1., .8, 'cork'); popp(17.95, .8, .95); thump(17.95, .7); snap(17.96, .6); put('accents', 18.0, fade(W['ding'], .001, .5), .34)
 tooth(18.15, 'gaspgirl', 1, 1.25, .45); tooth(18.45, 'oh', 0, 1.3, .45)

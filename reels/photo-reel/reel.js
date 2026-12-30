@@ -52,12 +52,13 @@ vec3 photo(vec2 q){
 }
 void main(){
   vec2 s = vec2(gl_FragCoord.x, ${H}.-gl_FragCoord.y) - vec2(540., 950.);
-  float cr = cos(rot), sr = sin(rot); vec2 p = cam.xy + mat2(cr,-sr,sr,cr)*s/cam.z, d = vec2(0.); float warm = 0.;
+  float cr = cos(rot), sr = sin(rot); vec2 p = cam.xy + mat2(cr,-sr,sr,cr)*s/cam.z, d = vec2(0.); float warm = 0., tot = 0.;
   for (int i=0;i<10;i++){
     vec4 a = tA[i], b = tB[i]; float dx = p.x-a.x, wx = 1.-smoothstep(a.y-3., a.y+16., abs(dx));
     float h = (a.w-p.y)/(a.w-a.z), v = clamp(h,0.,1.)*(1.-smoothstep(1.02,1.42,h)); v = v*v*(3.-2.*v)*.4+v*.6;
-    d += wx*vec2(b.x*v + dx*b.z*sin(clamp(h,0.,1.)*3.14159), -b.y*v); warm += wx*b.w*step(0.,h)*step(h,1.);
+    d += wx*vec2(b.x*v + dx*b.z*sin(clamp(h,0.,1.)*3.14159), -b.y*v); warm += wx*b.w*smoothstep(0.,.25,h)*(1.-smoothstep(.72,1.,h)); tot += wx;
   }
+  d /= max(1., tot); warm /= max(1., tot); // where two teeth touch they share the movement
   vec2 q = p - d; vec4 e = texture(edges, vec2(.5, q.y/${PH}.)); float xl = e.r, xr = e.g;
   float a = xl-gap, b = xr+gap; vec3 c;
   if (q.x <= a) c = photo(vec2(q.x+gap, q.y));
@@ -76,7 +77,7 @@ void main(){
     float px = 1.1; c = mix(photo(vec2(xl,q.y)), c, smoothstep(0.,px,q.x-a)); c = mix(photo(vec2(xr,q.y)), c, smoothstep(0.,px,b-q.x));
   }
   float hi = max(c.r,max(c.g,c.b)), lo = min(c.r,min(c.g,c.b)), en = smoothstep(.46,.66,lo)*(1.-smoothstep(.30,.42,hi-lo));
-  c += en*warm*vec3(.05,.005,.012);
+  c += en*warm*vec3(.035,-.075,-.06);
   float sd = (q.x + (q.y-1100.)*.35 - sweep); c += (.10*smoothstep(.2,.45,hi)+en*.36)*exp(-sd*sd/2200.)*vec3(1.,.98,.94) + en*.25*exp(-pow((sd+70.)/18.,2.));
   c *= 1.+glow*.04; c += flashAll;
   c = (c-.5)*1.05+.505;
@@ -128,7 +129,7 @@ function eye(s, m) {
 }
 function drawFace(m, t, seed) {
   for (const s of [-1, 1]) {
-    const bx = s * (50 + 3 * m.puff), r = 21 + 6 * m.puff, g = cx.createRadialGradient(bx, 38, 1, bx, 38, r); g.addColorStop(0, `rgba(244,96,96,${0.62 * m.blush})`); g.addColorStop(0.55, `rgba(246,120,116,${0.32 * m.blush})`); g.addColorStop(1, 'rgba(246,130,125,0)');
+    const bx = s * (47 - 2 * m.puff), r = 20 + 1.5 * m.puff, g = cx.createRadialGradient(bx, 38, 1, bx, 38, r); g.addColorStop(0, `rgba(244,96,96,${0.62 * m.blush})`); g.addColorStop(0.55, `rgba(246,120,116,${0.32 * m.blush})`); g.addColorStop(1, 'rgba(246,130,125,0)');
     cx.save(); cx.translate(0, 38 * 0.28); cx.scale(1, 0.72); cx.fillStyle = g; ell(bx, 38, r, r); cx.fill(); cx.restore();
     if (m.puff > 0.3) { cx.globalAlpha = 0.5 * m.puff; cx.fillStyle = '#fff'; ell(bx - 5, 32, 4, 2.4); cx.fill(); cx.globalAlpha = 1; }
     brow(s, m); eye(s, m);
@@ -168,17 +169,25 @@ const LOCK = T.map((_, i) => 4.75 + i * 0.2); // the tool seats one ring every 0
 // Half of the extra gap, in photo pixels. Negative closes the sliver left in the photo.
 const gapAt = (t) => { const pull = (a, b, g0, g1, n) => { const k = clamp((t - a) / (b - a)) * n, i = Math.floor(k); return lerp(g0, g1, (Math.min(n, i + ss(0.05, 0.6, k - i))) / n); };
   if (t < 7.2) return 43; if (t < 11) return pull(7.2, 11, 43, 24, 5); if (t < 15) return pull(11, 15, 24, 17, 2); if (t < 17.5) return pull(15, 17.5, 17, 5.5, 4); if (t < 17.95) return 5.5; return lerp(5.5, -3.2, clamp(pop(t - 17.95, 0.3), 0, 1.15)); };
+// How hard the chain is pulling right now, 0 to 1. Every pull ramps up, holds and lets go.
+const pulse = (n) => { const k = ((n % 1) + 1) % 1; return ss(0, 0.32, k) * (1 - ss(0.72, 0.98, k)); };
+const tugAt = (t) => t > 7.2 && t < 11 ? (0.75 + 0.25 * (t - 7.2) / 3.8) * pulse((t - 7.2) / 0.76) : t > 15 && t < 17.5 ? (0.85 + 0.15 * (t - 15) / 2.5) * pulse((t - 15) / 0.625) : t >= 17.5 && t < 17.95 ? ss(17.5, 17.65, t) : 0;
 const BEATS = [0, 2, 4, 7, 11, 15, 17.95, 19, 23, 27, 30];
 function act(b, t, i) { // expression and body of tooth i during beat b
-  const front = i === L || i === R, sd = i === L ? 1 : i === R ? -1 : 0, u = t - BEATS[b], bob = (f, a) => a * Math.sin(t * f + i * 0.9);
+  const tug = tugAt(t), near = 0.74 ** Math.min(Math.abs(i - L), Math.abs(i - R)), front = i === L || i === R, sd = i === L ? 1 : i === R ? -1 : 0, u = t - BEATS[b], bob = (f, a) => a * Math.sin(t * f + i * 0.9);
   const to = front ? sd : i < L ? 1 : -1; let m, y = { lean: bob(2.2, 1.6), lift: bob(3.1, 2), sq: 0, warm: 0 };
   switch (b) {
     case 0: m = front ? mood('sad', { lx: sd * (t % 1.6 < 1.15 ? 0.95 : 0), ly: 0.15, tear: ss(0.25, 0.6, t) }) : mood(i % 2 ? 'fear' : 'ooh', { lx: to * 0.95 }); y.lean -= front ? sd * 4 : 0; y.lift -= 4; break;
     case 1: m = mood('look', { lx: front ? 0 : to * 0.6 }); y.lift += 9 * pop(u - 0.05 * Math.abs(i - 4.5), 0.5); break;
     case 2: { const near = 1 - clamp(Math.abs(t - LOCK[i] - 0.05) / 0.22), done = t > LOCK[i] + 0.3; m = near > 0.15 ? mood('wince') : done ? mood('ooh', { lx: to * 0.8, ly: 0.2 }) : mood('fear', { lx: t < 4.6 ? 0.7 : clamp((LOCK[i] - t) * -3, -1, 1), ly: 0.4 }); y.lean += 1.6 * Math.sin(t * 58 + i) ; y.lift -= 8 * near; y.sq = 0.05 * near; break; }
-    case 3: { const tug = Math.abs(Math.sin((t - 7.2) / 3.8 * 5 * Math.PI)); m = front ? (tug > 0.55 ? mood('strain', { lx: sd * 0.95, puff: 0.4 + 0.8 * tug }) : mood('push', { lx: sd * 0.95 })) : mood(i % 3 ? 'ooh' : 'smile', { lx: to * 0.95 }); y.lean += front ? sd * (7 + 6 * tug) + 1.4 * Math.sin(t * 62) : to * 2; y.lift -= front ? 7 * tug : 0; y.sq = front ? 0.055 * tug : 0; y.warm = front ? tug : 0; break; }
+    case 3: case 5: {
+      const last = b === 5 ? ss(15, 17.5, t) : 0, hard = tug > 0.35, max = tug > 0.93 && (t * 1.3 + (i === L ? 0 : 0.5)) % 1 < 0.5;
+      m = front ? (t > 17.45 || max ? mood('wince', { mw: 25, mh: 17, puff: 1.3, blush: 1.7, wob: 4 }) : hard ? mood('strain', { lx: sd * 0.95, eye: 0.7, mw: 25, mh: 18, sm: -5, puff: 0.6 + 0.9 * tug, blush: 1.2 + 0.5 * tug, wob: 4 * tug }) : mood('push', { lx: sd * 0.95 }))
+        : near > 0.7 && hard ? mood('wince', { mh: 9 }) : mood((i + b) % 3 ? 'ooh' : 'grin', { lx: to * 0.95 });
+      const reach = Math.min(38, 7 + gapAt(t) * 0.8), shake = (1.6 + 1.8 * last) * tug * near; // lean as far as the gap allows
+      y.lean = to * near * (3 + (reach - 3) * tug) + shake * Math.sin(t * 74 + i * 2); y.lift = near * 44 * tug + shake * 0.7 * Math.sin(t * 91 + i); y.sq = -0.09 * tug * near + 0.05 * (1 - tug) * (front ? 1 : 0); y.warm = near * near * tug * (1 + 0.5 * last); break;
+    }
     case 4: m = front ? mood(u > 2.2 ? 'smile' : 'hope', { lx: sd * (u % 2 < 1.5 ? 0.95 : -0.2), blush: 1.2 + 0.25 * Math.sin(t * 4) }) : mood('smile', { lx: to * 0.8 }); y.lean += sd * 5; y.lift += 3 * Math.abs(Math.sin(t * 4)); break;
-    case 5: { const k = ss(15, 17.5, t); m = front ? (t > 17.45 ? mood('wince', { wob: 3 }) : mood((t - 15) % 0.625 < 0.36 ? 'strain' : 'push', { lx: sd * 0.95, puff: 0.3 + 0.9 * k })) : mood(i % 2 ? 'grin' : 'ooh', { lx: to * 0.95 }); y.lean += front ? sd * 8 * k + (1 + 3 * k) * Math.sin(t * 66 + i) : 0; y.sq = front ? 0.05 * k : 0; y.warm = k * 0.8 * (front ? 1 : 0); break; }
     case 6: m = front ? mood('grin', { eye: 1.2, lx: sd * 0.95 }) : mood('grin', { lx: to * 0.8 }); y.sq = front ? 0.09 * Math.sin(u * 22) * Math.exp(-4 * u) : 0; y.lift += 14 * Math.exp(-3 * u) * Math.abs(Math.sin(u * 11)); break;
     case 7: m = mood('joy', { lx: to * 0.9, happy: (front ? (u > 1.1 && u < 2.3) : Math.sin(t * 1.7 + i) < 0.2) ? 0 : 1 }); y.lean += sd * 6 + 3 * Math.sin(t * 5.4); y.lift += (front ? 9 : 13) * Math.abs(Math.sin(t * 6.4 + (front ? 0 : i * 0.7))); y.sq = front ? 0.025 * Math.sin(t * 12.8) : 0; y.warm = front ? 0.4 : 0; break;
     case 8: { const w = Math.exp(-(((t - 23.35 - i * 0.17) / 0.16) ** 2)) + Math.exp(-(((t - 25.2 - i * 0.12) / 0.15) ** 2)); m = w > 0.35 ? mood('joy') : mood('grin', { lx: to * (t % 1.8 < 1 ? 0.8 : 0) }); y.lift += 26 * w; y.sq = -0.04 * w; break; }
@@ -198,8 +207,8 @@ const camera = (t) => {
   const z = keys(t, [[0, 1.5], [0.35, 1.86], [1.9, 1.98], [2.25, 1.5], [4, 1.56], [4.5, 1.3], [6.7, 1.36], [7.2, 1.62], [11, 1.92], [11.4, 1.66], [15, 1.78], [17.8, 2.3], [18.05, 1.75], [19, 1.8], [19.18, 2.02], [19.6, 1.72], [22.8, 1.84], [23.5, 1.0], [26.8, 1.04], [27.3, 1.42], [30, 1.5]]);
   const x = keys(t, [[0, 645], [4, 645], [4.6, 500], [6.6, 760], [7.2, 645], [22.9, 645], [23.5, 592], [26.8, 592], [27.3, 645]]);
   const y = keys(t, [[0, 1120], [2, 1120], [2.3, 1050], [4, 1050], [4.5, 1105], [7.2, 1125], [17.8, 1115], [22.8, 1110], [23.5, 1080], [26.8, 1080], [27.3, 1075]]);
-  const hit = (a, k) => t > a ? k * Math.exp(-9 * (t - a)) : 0, sh = hit(0.05, 5) + hit(17.95, 9) + hit(19, 6) + (t > 17.4 && t < 17.95 ? 1.6 : 0);
-  return { x: x + sh * Math.sin(t * 97) + 3 * Math.sin(t * 0.9), y: y + sh * Math.cos(t * 83) + 3 * Math.sin(t * 1.3), z, r: 0.012 * Math.sin(t * 0.8) + 0.0008 * sh * Math.sin(t * 71) };
+  const hit = (a, k) => t > a ? k * Math.exp(-9 * (t - a)) : 0, sh = hit(0.05, 5) + hit(17.95, 9) + hit(19, 6) + 2.6 * tugAt(t);
+  return { x: x + sh * Math.sin(t * 97) + 3 * Math.sin(t * 0.9), y: y + sh * Math.cos(t * 83) + 3 * Math.sin(t * 1.3), z: z * (1 + 0.07 * tugAt(t)), r: 0.012 * Math.sin(t * 0.8) + 0.0008 * sh * Math.sin(t * 71) };
 };
 
 let frameNo = 0;
@@ -221,7 +230,7 @@ function renderAt(t) {
   // faces
   T.forEach((q, i) => {
     const [x, y] = D(i, ...q.f), [X, Y] = S(x, y), k = q.s * C.z, h = (q.gum - y) / (q.gum - q.top);
-    cx.save(); cx.translate(X, Y); cx.rotate(q.a + C.r + A[i].y.lean / (q.gum - q.top) * 0.9); cx.scale(k * q.sx * (1 + A[i].y.sq * 0.8), k * (1 - A[i].y.sq * 0.8)); cx.translate(0, -8); drawFace(A[i].m, t, i); cx.restore();
+    cx.save(); cx.translate(X, Y); cx.rotate(q.a + C.r + A[i].y.lean / (q.gum - q.top) * 0.9); cx.scale(k * q.sx * (1 + A[i].y.sq * 0.8), k * (1 - A[i].y.sq * 0.8) * (1 + A[i].y.lift / (q.gum - q.top) * 0.9)); cx.translate(0, -8); drawFace(A[i].m, t, i); cx.restore();
   });
 
   // wire across the gap, then the chain
@@ -236,11 +245,11 @@ function renderAt(t) {
     };
     const pos = T.map((_, i) => { const a = free(i), k = ss(-0.12, 0, t - LOCK[i]); return [lerp(a[0], B[i][0], k), lerp(a[1], B[i][1], k)]; });
     const rx = T.map((q, i) => lerp(26, i === L || i === R ? 63 : i > 6 ? 38 : 46, clamp((t - LOCK[i] + 0.12) / 0.12)));
-    const tight = t > 7 && t < 18 ? Math.sin(t * 80) * 0.9 : 0;
+    const tug = tugAt(t), tight = (0.8 + 6 * tug) * (t > 7 && t < 18 ? Math.sin(t * 88) : 0);
     // links between neighbouring rings
     for (let i = 0; i < 9; i++) {
       const [ax, ay] = pos[i], [bx, by] = pos[i + 1], d = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / d, uy = (by - ay) / d, a = rx[i] - 1, b = rx[i + 1] - 1; if (d < a + b + 5) continue;
-      const m = zpath([[ax + ux * a, ay + uy * a], [(ax + bx) / 2 + ux * (a - b) / 2, (ay + by) / 2 + tight], [bx - ux * b, by - uy * b]]), len = d - a - b; rubber(m, clamp(15 - len * 0.05, 9, 15) * C.z);
+      const m = zpath([[ax + ux * a, ay + uy * a], [(ax + bx) / 2 + ux * (a - b) / 2, (ay + by) / 2 + tight * (i === L ? 1 : i % 2 ? -0.35 : 0.35)], [bx - ux * b, by - uy * b]]), len = d - a - b; rubber(m, clamp(15 - len * 0.05, 9, 15) * (i === L ? 1 - 0.36 * tug : 1 - 0.15 * tug) * C.z);
     }
     T.forEach((_, i) => {
       if (t > LOCK[i] + 0.08) return; const [X, Y] = S(...pos[i]), p = new Path2D(), beat = Math.exp(-(((t - 2.9 - i * 0.07) / 0.06) ** 2)), k = C.z * (1 + 0.28 * beat);
@@ -269,6 +278,14 @@ function renderAt(t) {
     poly([[0, 1], [50, 2, 80, 14, 160, 34], [180, 6], [110, 0, 60, -2, 0, -1]], -2, 34); poly([[0, -2], [50, -4, 80, -16, 160, -34], [180, -4], [110, 0, 60, 2, 0, 1]], -34, 2);
     cx.shadowColor = 'transparent'; const j = cx.createRadialGradient(156, -8, 3, 164, 0, 40); j.addColorStop(0, '#fff'); j.addColorStop(0.4, '#b9bfc5'); j.addColorStop(1, '#565b61'); ell(166, 0, 38, 38); cx.fillStyle = j; cx.fill(); ell(166, 0, 13, 13); cx.fillStyle = '#7b8188'; cx.fill(); cx.strokeStyle = '#3f4348'; cx.lineWidth = 2; cx.stroke(); cx.restore();
   }
+  // effort: sweat thrown off the pair, short strain marks beside them
+  for (const [a, step, n] of [[7.2, 0.76, 5], [15, 0.625, 4]]) for (let q = 0; q < n; q++) for (let j = 0; j < 8; j++) {
+    const at = a + step * (q + 0.22 + 0.5 * rand(q * 9 + j + a)), u = (t - at) / 0.62; if (u < 0 || u > 1) continue;
+    const i = j % 2 ? R : L, s = i === L ? -1 : 1, f = D(i, T[i].x + s * (10 + 50 * rand(j * 3 + q)), T[i].top + 8 + 30 * rand(j + q * 2)), [X, Y] = S(f[0] + s * (8 + (30 + 130 * rand(j * 7 + q * 5)) * u), f[1] - (90 + 170 * rand(j * 5 + 3 + q)) * u + 190 * u * u), z = C.z * (6 + 4 * rand(j + q)) * (1 - ss(0.7, 1, u));
+    cx.save(); cx.translate(X, Y); cx.rotate(s * (0.9 + 1.4 * u)); const g = cx.createLinearGradient(-z, -z, z, z); g.addColorStop(0, '#f2fbff'); g.addColorStop(1, '#6db7ea'); cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, -z * 2); cx.bezierCurveTo(z * 0.5, -z, z, -z * 0.4, z, z * 0.2); cx.arc(0, z * 0.2, z, 0, Math.PI); cx.bezierCurveTo(-z, -z * 0.4, -z * 0.5, -z, 0, -z * 2); cx.fill(); cx.strokeStyle = 'rgba(50,110,170,.5)'; cx.lineWidth = 1.5; cx.stroke(); cx.fillStyle = '#fff'; ell(-z * 0.35, 0, z * 0.24, z * 0.36); cx.fill(); cx.restore();
+  }
+  const pull = tugAt(t);
+  if (pull > 0.3) { cx.lineCap = 'round'; for (const s of [-1, 1]) for (let j = 0; j < 3; j++) { const i = s < 0 ? L : R, f = D(i, T[i].x + s * (30 - j * 26), T[i].top), [X, Y] = S(f[0], f[1] - 14), an = -Math.PI / 2 + s * (0.75 - j * 0.3), a = (8 + 5 * Math.sin(t * 60 + j)) * C.z, l = 24 * pull * C.z; cx.globalAlpha = 0.9 * ss(0.3, 0.7, pull); cx.strokeStyle = '#fff'; cx.lineWidth = 4.2 * C.z; cx.beginPath(); cx.moveTo(X + Math.cos(an) * a, Y + Math.sin(an) * a); cx.lineTo(X + Math.cos(an) * (a + l), Y + Math.sin(an) * (a + l)); cx.stroke(); } cx.globalAlpha = 1; }
   // pointers: rays over the gap, arrows that nudge the pair together on every pull
   const yellow = (path, k) => { cx.save(); cx.globalAlpha = clamp(k); cx.lineJoin = 'round'; cx.shadowColor = 'rgba(60,15,0,.45)'; cx.shadowBlur = 10; cx.shadowOffsetY = 5; cx.strokeStyle = '#fff'; cx.lineWidth = 9 * C.z; cx.stroke(path); cx.shadowColor = 'transparent'; cx.fillStyle = '#ffc91f'; cx.strokeStyle = '#ffc91f'; cx.lineWidth = 3 * C.z; cx.fill(path); cx.stroke(path); cx.restore(); };
   const ray = Math.max(1 - ss(1.75, 2, t), ss(17.95, 18.1, t) * (1 - ss(19, 19.3, t)));
