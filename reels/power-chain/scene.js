@@ -30,9 +30,9 @@ const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 200);
 {
   const c = document.createElement('canvas'); c.width = 540; c.height = 960;
   const g = c.getContext('2d');
-  g.fillStyle = '#07111d'; g.fillRect(0, 0, 540, 960);
+  g.fillStyle = '#12060c'; g.fillRect(0, 0, 540, 960);
   const r = g.createRadialGradient(270, 400, 20, 270, 430, 620);
-  r.addColorStop(0, '#1c5566'); r.addColorStop(0.45, '#103244'); r.addColorStop(1, '#060d18');
+  r.addColorStop(0, '#5a1a2a'); r.addColorStop(0.4, '#34101d'); r.addColorStop(1, '#0d050b');
   g.fillStyle = r; g.fillRect(0, 0, 540, 960);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   scene.background = tex;
@@ -68,8 +68,10 @@ for (const [x, i] of [[-8, 2.2], [8, 2.2]]) {
 // ---------- materials ----------
 const phys = (o) => new THREE.MeshPhysicalMaterial(o);
 const M = {
-  enamel: phys({ color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0xfff6f2, emissiveIntensity: 0.15 }),
-  gum: phys({ color: 0xee7183, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0xc02a44, emissiveIntensity: 0.12, side: THREE.DoubleSide }),
+  enamel: phys({ color: 0xffffff, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0xfff1e4, emissiveIntensity: 0.1 }),
+  crown: phys({ color: 0xffffff, vertexColors: true, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.045, emissive: 0xffeedd, emissiveIntensity: 0.05 }),
+  tongueBack: phys({ color: 0xa83c4e, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+  gum: phys({ color: 0xffffff, vertexColors: true, roughness: 0.38, clearcoat: 0.85, clearcoatRoughness: 0.16, emissive: 0xb02a3c, emissiveIntensity: 0.1, side: THREE.DoubleSide }),
   eye: phys({ color: 0xffffff, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03, emissive: 0xffffff, emissiveIntensity: 0.08 }),
   iris: phys({ color: 0x5b2f14, roughness: 0.25, clearcoat: 1, emissive: 0x3a1606, emissiveIntensity: 0.5 }),
   pupil: new THREE.MeshStandardMaterial({ color: 0x080304, roughness: 0.2 }),
@@ -91,34 +93,53 @@ const SPH = new THREE.SphereGeometry(1, 40, 28);
 // ---------- tooth shape ----------
 // Origin is the neck of the tooth; the crown rises to about y=3.3.
 const spow = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p);
-function toothGeometry() {
-  const g = new THREE.SphereGeometry(1, 120, 90), p = g.attributes.position;
+// Crown anatomy: narrow neck, broad flat face, thin biting edge.
+// round: how far the outer corners are rounded off.
+function toothGeometry({ round = 0.16, width = 1.24, height = 3.25 } = {}) {
+  const g = new THREE.SphereGeometry(1, 150, 120), p = g.attributes.position, col = new Float32Array(p.count * 3);
+  const neckC = new THREE.Color(0xf4e3c8), bodyC = new THREE.Color(0xfffaf0), edgeC = new THREE.Color(0xdfeaf2), shadeC = new THREE.Color(0xc98a86), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const v = Math.asin(clamp(p.getY(i), -1, 1)), u = Math.atan2(p.getZ(i), p.getX(i));
-    const cv = spow(Math.cos(v), 0.72);
-    let x = cv * spow(Math.cos(u), 0.78), z = cv * spow(Math.sin(u), 0.78), y = spow(Math.sin(v), 0.8);
-    const w = lerp(0.74, 1.04, ss(-0.9, 0.45, y));
-    x *= 1.2 * w; z *= 0.98 * lerp(0.86, 1, ss(-0.9, 0.3, y));
-    y = y * 1.95 + 1.35;
-    y -= 0.2 * Math.exp(-((x / 0.34) ** 2)) * ss(2.2, 3.1, y); // soft dip between two cusps
+    const cv = spow(Math.cos(v), v > 0 ? 0.36 : 0.6), k = (spow(Math.sin(v), v > 0 ? 0.4 : 0.85) + 1) / 2; // k: 0 root end, 1 edge
+    const nx = cv * spow(Math.cos(u), 0.74), nz = cv * spow(Math.sin(u), 0.8);
+    let y = lerp(-0.75, height, k);
+    const w = width * (0.68 + 0.32 * Math.sin(ss(-0.1, 1.15, k) ** 1.05 / 0.93 * Math.PI / 2));
+    let x = nx * w;
+    const face = keys(k, [[0, 0.8], [0.25, 0.93], [0.55, 1.0], [1, 0.74]]), half = keys(k, [[0, 0.8], [0.3, 0.86], [0.7, 0.56], [1, 0.3]]);
+    let z = face - half + nz * half;
+    const up = ss(0.45, 0.95, k), a = Math.abs(nx);
+    y -= up * (round * a ** 5 * 0.9);        // rounded corners
+    y += up * 0.02 * Math.cos(nx * 8.4);                               // faint mamelons on the edge
+    if (nz > 0) z -= nz * (0.05 * (Math.exp(-(((x - 0.36) / 0.13) ** 2)) + Math.exp(-(((x + 0.36) / 0.13) ** 2))) * ss(0.4, 0.75, k));
     p.setXYZ(i, x, y, z);
+    c.copy(neckC).lerp(bodyC, ss(0.22, 0.56, k)).lerp(edgeC, 0.8 * ss(0.86, 0.99, k)).lerp(shadeC, 0.55 * (1 - ss(0.17, 0.33, k)) + 0.16 * ss(0.8, 1, a) * (1 - up));
+    c.toArray(col, i * 3);
   }
-  g.computeVertexNormals();
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
   return g;
 }
 const TOOTH = toothGeometry();
+const LATERAL = toothGeometry({ width: 1.1, round: 0.3, height: 3.05 });
 
 // Height map of the front face, so facial features sit on the surface.
-const N = 64, X0 = -1.3, X1 = 1.3, Y0 = 0, Y1 = 3.4;
-const front = new Float32Array(N * N);
-{
-  const m = new THREE.Mesh(TOOTH, new THREE.MeshBasicMaterial()), rc = new THREE.Raycaster();
-  const o = new THREE.Vector3(), d = new THREE.Vector3(0, 0, -1);
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    o.set(lerp(X0, X1, i / (N - 1)) + 1e-4, lerp(Y0, Y1, j / (N - 1)), 5); rc.set(o, d);
-    const h = rc.intersectObject(m)[0]; front[j * N + i] = h ? h.point.z : 0;
+const N = 110, X0 = -1.3, X1 = 1.3, Y0 = 0, Y1 = 3.4;
+// Rasterises the triangles into a depth grid; far quicker than raycasting each cell.
+const heightMap = (geo) => {
+  const out = new Float32Array(N * N).fill(-9), p = geo.attributes.position, ix = geo.index;
+  const gx = (i) => (p.getX(i) - X0) / (X1 - X0) * (N - 1), gy = (i) => (p.getY(i) - Y0) / (Y1 - Y0) * (N - 1);
+  for (let q = 0; q < ix.count; q += 3) {
+    const a = ix.getX(q), b = ix.getX(q + 1), c = ix.getX(q + 2), ax = gx(a), ay = gy(a), bx = gx(b), by = gy(b), qx = gx(c), qy = gy(c);
+    const det = (by - qy) * (ax - qx) + (qx - bx) * (ay - qy); if (Math.abs(det) < 1e-9) continue;
+    for (let j = Math.max(0, Math.ceil(Math.min(ay, by, qy))); j <= Math.min(N - 1, Math.max(ay, by, qy)); j++) for (let i = Math.max(0, Math.ceil(Math.min(ax, bx, qx))); i <= Math.min(N - 1, Math.max(ax, bx, qx)); i++) {
+      const u = ((by - qy) * (i - qx) + (qx - bx) * (j - qy)) / det, v = ((qy - ay) * (i - qx) + (ax - qx) * (j - qy)) / det, w = 1 - u - v;
+      if (u < -1e-6 || v < -1e-6 || w < -1e-6) continue;
+      out[j * N + i] = Math.max(out[j * N + i], u * p.getZ(a) + v * p.getZ(b) + w * p.getZ(c));
+    }
   }
-}
+  return out.map((z) => z < -8 ? 0.3 : z);
+};
+const MAPS = new Map([TOOTH, LATERAL].map((g) => [g, heightMap(g)]));
+let front = MAPS.get(TOOTH); // map of the tooth currently being built or posed
 function fz(x, y) {
   const a = clamp((x - X0) / (X1 - X0)) * (N - 1.001), b = clamp((y - Y0) / (Y1 - Y0)) * (N - 1.001);
   const i = Math.floor(a), j = Math.floor(b), f = a - i, g = b - j;
@@ -142,20 +163,24 @@ function cheek(parent, cx, cy) {
 const tube = (pts, r, seg = 28) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), seg, r, 12, false);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
+const ROOT = new THREE.LatheGeometry([[0, -2.15], [0.1, -2.12], [0.19, -2.0], [0.27, -1.6], [0.36, -0.9], [0.43, -0.2], [0.44, 0.2], [0, 0.25]].map(([x, y]) => new THREE.Vector2(x, y)), 32);
+M.root = phys({ color: 0xf1dcb8, roughness: 0.5, clearcoat: 0.3 });
+
 // ---------- character ----------
 class Tooth {
-  constructor(size = 1, arms = true) {
+  constructor(size = 1, arms = true, geo = TOOTH) {
+    front = this.map = MAPS.get(geo);
     this.root = new THREE.Group(); this.root.scale.setScalar(size); scene.add(this.root);
     this.size = size;
     this.body = new THREE.Group(); this.root.add(this.body);
-    add(this.body, TOOTH, M.enamel);
+    add(this.body, geo, M.crown);
     this.eyes = [-1, 1].map((s) => {
       const g = new THREE.Group(); g.position.set(s * 0.45, 2.2, fz(s * 0.45, 2.2) - 0.05);
       g.rotation.y = s * 0.12; this.body.add(g);
-      const sock = add(g, SPH, M.socket, false); sock.scale.set(0.395, 0.49, 0.16);
-      const ball = add(g, SPH, M.eye, false); ball.scale.set(0.365, 0.46, 0.2);
+      const sock = add(g, SPH, M.socket, false); sock.scale.set(0.35, 0.435, 0.12);
+      const ball = add(g, SPH, M.eye, false); ball.scale.set(0.33, 0.415, 0.17);
       const pup = new THREE.Group(); g.add(pup);
-      const a = add(pup, SPH, M.iris, false); a.scale.set(0.215, 0.255, 0.05);
+      const a = add(pup, SPH, M.iris, false); a.scale.set(0.2, 0.24, 0.05);
       const b = add(pup, SPH, M.pupil, false); b.scale.set(0.135, 0.17, 0.05); b.position.z = 0.022;
       const h1 = add(pup, SPH, M.spark, false); h1.scale.set(0.066, 0.076, 0.02); h1.position.set(-0.075, 0.1, 0.066);
       const h2 = add(pup, SPH, M.spark, false); h2.scale.set(0.032, 0.034, 0.015); h2.position.set(0.075, -0.09, 0.066);
@@ -163,7 +188,7 @@ class Tooth {
     });
     this.brows = [-1, 1].map((s) => add(this.body, new THREE.BufferGeometry(), M.brow, false));
     this.arcs = [-1, 1].map(() => add(this.body, new THREE.BufferGeometry(), M.brow, false));
-    this.roots = [-1, 1].map((s) => { const m = add(this.body, new THREE.CapsuleGeometry(0.36, 1.5, 10, 24), M.enamel); m.position.set(s * 0.4, -0.95, 0); m.rotation.z = s * 0.1; return m; });
+    this.roots = [-1, 1].map((s) => { const m = add(this.body, ROOT, M.root); m.position.set(s * 0.33, -0.1, 0); m.rotation.z = s * 0.09; return m; });
     const disc = () => { const g = new THREE.CircleGeometry(1, 40); g.userData.src = g.attributes.position.array.slice(); return g; };
     this.mouth = add(this.body, disc(), M.mouth, false);
     this.tongue = add(this.body, disc(), M.tongue, false);
@@ -189,15 +214,16 @@ class Tooth {
   }
   // p: x,y,z,lean,turn,sx,sy  eye,lookX,lookY  browY,browTilt  mw,mh,smile  armL,armR:{x,y,z,ang,point}
   pose(p) {
+    front = this.map;
     const r = this.root, k = this.size * (p.scale ?? 1);
     r.position.set(p.x, p.y ?? 0, p.z ?? 0); r.rotation.set(p.nod ?? 0, p.turn ?? 0, p.lean ?? 0);
     r.scale.set(k * (p.sx ?? 1), k * (p.sy ?? 1), k * (p.sx ?? 1));
     this.eyes.forEach(({ g, pup }, i) => {
       const e = Math.max(0.06, p.eye ?? 1); g.scale.set(1 + (1 - Math.min(e, 1)) * 0.08, e, 1);
       const x = clamp(p.lookX ?? 0, -1, 1) * 0.13, y = clamp(p.lookY ?? 0, -1, 1) * 0.16;
-      pup.position.set(x, y, 0.2 * Math.sqrt(1 - (x / 0.365) ** 2 - (y / 0.46) ** 2) + 0.0);
+      pup.position.set(x, y, 0.17 * Math.sqrt(1 - (x / 0.33) ** 2 - (y / 0.415) ** 2));
       pup.rotation.set(-y * 0.8, x * 1.4, 0);
-      const s = i ? 1 : -1, b = this.brows[i], by = 2.83 + (p.browY ?? 0) + (i ? (p.browR ?? 0) : 0), tl = p.browTilt ?? 0;
+      const s = i ? 1 : -1, b = this.brows[i], by = 2.76 + (p.browY ?? 0) + (i ? (p.browR ?? 0) : 0), tl = p.browTilt ?? 0;
       const pts = [-1, -0.33, 0.33, 1].map((u) => {
         const X = s * 0.45 + u * 0.25, Y = by + 0.07 * (1 - u * u) - u * s * tl;
         return V(X, Y, fz(X, Math.min(Y, 3.02)) + 0.035);
@@ -220,9 +246,9 @@ class Tooth {
       for (let i = 0; i < q.count; i++) { const [u, v] = f(src[i * 3], src[i * 3 + 1]); const a = at(u, v, lift); q.setXYZ(i, a.x, a.y, a.z); }
       q.needsUpdate = true; mesh.geometry.computeVertexNormals();
     };
-    bend(this.mouth, 0.014, (u, v) => [u, v]);
-    bend(this.tongue, 0.024, (u, v) => [u * 0.62, -0.5 + v * 0.36]);
-    const rim = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; rim.push(at(Math.cos(a), Math.sin(a), 0.016)); }
+    bend(this.mouth, 0.04, (u, v) => [u, v]);
+    bend(this.tongue, 0.052, (u, v) => [u * 0.62, -0.5 + v * 0.36]);
+    const rim = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; rim.push(at(Math.cos(a), Math.sin(a), 0.036)); }
     this.lip.geometry.dispose();
     this.lip.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 56, 0.03, 8, true);
     for (const A of this.arms) {
@@ -248,34 +274,42 @@ class Tooth {
 
 // ---------- gum ----------
 const gum = add(scene, new THREE.BufferGeometry(), M.gum);
-const arch = (x) => -0.045 * x * x;
-function buildGum(xs, t) {
-  const NX = 220, prof = 40, pos = [], idx = [];
+const arch = (x) => -0.075 * x * x, archTurn = (x) => Math.atan(0.15 * x) * 0.8;
+const GC = { rim: new THREE.Color(0xee8f90), mid: new THREE.Color(0xe06a74), deep: new THREE.Color(0xb23a4c) };
+// xs: [centre, half width], sorted left to right
+function gumGeometry(xs, t, span = 9) {
+  const NX = 300, prof = 44, pos = [], col = [], idx = [], c = new THREE.Color();
   for (let i = 0; i <= NX; i++) {
-    const x = lerp(-7, 7, i / NX);
-    // near = 1 at a tooth centre, 0 between teeth
-    let far = 1; for (const [tx, hw] of xs) far *= 1 - Math.exp(-1.5 * ((x - tx) / hw) ** 4 - 0.35 * ((x - tx) / hw) ** 2); const near = 1 - far;
-    const h = lerp(0.42, 0.06, near) + 0.012 * Math.sin(t * 5 + x), D = 1.12 + 0.16 * near, r = 0.42, z0 = arch(x);
+    const x = lerp(-span, span, i / NX);
+    let far = 1, pap = 0;
+    xs.forEach(([tx, hw], j) => {
+      far *= 1 - Math.exp(-1.5 * ((x - tx) / hw) ** 4 - 0.35 * ((x - tx) / hw) ** 2);
+      if (j) { const [px, pw] = xs[j - 1], open = Math.max(0, tx - hw - px - pw), mid = (tx - hw + px + pw) / 2; pap += 0.62 * Math.exp(-(Math.abs((x - mid) / 0.24) ** 1.6)) * Math.exp(-2.6 * open); }
+    });
+    const near = 1 - far, h = lerp(0.36, 0.02, near) + pap + 0.01 * Math.sin(t * 5 + x);
+    const D = 1.06 - 0.12 * pap, rr = 0.3, z0 = arch(x);
     for (let j = 0; j <= prof; j++) {
       const s = j / prof; let y, z;
-      if (s < 0.35) { const k = s / 0.35; y = lerp(-9, h - r, k); z = D - 0.1 * near * Math.exp(-((y + 2) ** 2)); }
-      else if (s < 0.65) { const a = (s - 0.35) / 0.3 * Math.PI / 2; y = h - r + r * Math.sin(a); z = D - r + r * Math.cos(a); }
-      else { const k = (s - 0.65) / 0.35; y = h - 0.9 * k * k; z = lerp(D - r, -1.3, k); }
+      if (s < 0.45) { const k = (s / 0.45) ** 0.6; y = lerp(-9, h - rr, k); z = D + near * (0.2 * ss(-3.2, -0.4, y) + 0.05 * Math.exp(-(((y + 1.3) / 1.2) ** 2))) - 0.1 * Math.exp(-(((y - h + 0.62) / 0.16) ** 2)); }
+      else if (s < 0.72) { const a = (s - 0.45) / 0.27 * Math.PI / 2; y = h - rr + rr * Math.sin(a); z = D + 0.2 * near - rr + rr * Math.cos(a); }
+      else { const k = (s - 0.72) / 0.28; y = h - 0.9 * k * k; z = lerp(D + 0.2 * near - rr, -1.3, k); }
       pos.push(x, y, z + z0);
+      const d = h - y; c.copy(GC.rim).lerp(GC.mid, ss(0.05, 0.75, d)).lerp(GC.deep, 0.75 * ss(1.2, 5, d) + 0.12 * (1 - near) * ss(0.4, 1.2, d) * (1 - ss(1.4, 3.5, d))); col.push(c.r, c.g, c.b);
     }
   }
-  for (let i = 0; i < NX; i++) for (let j = 0; j < prof; j++) {
-    const a = i * (prof + 1) + j, b = a + prof + 1; idx.push(a, b, a + 1, b, b + 1, a + 1);
-  }
-  gum.geometry.dispose(); const g = gum.geometry = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  for (let i = 0; i < NX; i++) for (let j = 0; j < prof; j++) { const a = i * (prof + 1) + j, b = a + prof + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
+function buildGum(xs, t) { gum.geometry.dispose(); gum.geometry = gumGeometry(xs, t); }
 
+// Tongue behind the teeth, so the scene reads as the inside of a mouth.
+{ const tg = add(scene, SPH, M.tongueBack); tg.scale.set(3.9, 2.0, 3.2); tg.position.set(0, 0.35, -5.6); }
 
 // ---------- cast ----------
 const hero = new Tooth(1), pal = new Tooth(1);
 // Neighbours sit a fixed distance outside the front pair, so the whole row closes up together.
-const extras = [[-1, 2.36, 0.86], [-1, 4.4, 0.78], [1, 2.36, 0.86], [1, 4.4, 0.78]].map(([side, off, s]) => ({ side, off, s, tooth: new Tooth(s, false) }));
+const extras = [[-1, 2.24, 0.88], [1, 2.24, 0.88]].map(([side, off, s]) => ({ side, off, s, tooth: new Tooth(s, false, LATERAL) }));
 const wire = add(scene, new THREE.BufferGeometry(), M.metal);
 const sweepLight = new THREE.PointLight(0xffffff, 0, 6, 1.2); scene.add(sweepLight);
 
@@ -461,6 +495,7 @@ const CAPTIONS = [
 ];
 const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out);
 const cx = out.getContext('2d');
+const bloom = document.createElement('canvas'); bloom.width = 270; bloom.height = 480; const bx = bloom.getContext('2d');
 function layout(text, size, max) { // greedy wrap, balanced over at most two lines
   cx.font = `900 ${size}px Poppins`; const words = text.split(' '), w = (a) => cx.measureText(a.join(' ')).width;
   if (w(words) <= max) return [words];
@@ -571,30 +606,34 @@ function renderAt(t) {
   });
   const f = { ...BASE, ...face[s.e.f] };
   extras.forEach(({ side, off, s: size, tooth }, j) => {
-    const k = pop(t - 0.06 - 0.04 * j, 0.55), hop = (s.e.hop ?? 0) * 0.13 * Math.abs(Math.sin(t * 9 + j)), order = [1, 0, 4, 5][j];
+    const k = pop(t - 0.06 - 0.04 * j, 0.55), hop = (s.e.hop ?? 0) * 0.13 * Math.abs(Math.sin(t * 9 + j)), order = [0, 3.8][j];
     const rip = s.e.ripple ? 0.22 * Math.max(0, Math.sin(u * 7 - 0.3 - order * 0.55)) * (u < 0.85) : 0;
-    tooth.pose({ ...f, x: side * (HX + off), y: (k - 1) * 1.4 + 0.02 * Math.sin(t * 5 + j * 1.7) + hop + rip, z: arch(HX + off), turn: -side * 0.2, lean: 0.02 * Math.sin(t * 3 + j),
+    tooth.pose({ ...f, x: side * (HX + off), y: (k - 1) * 1.4 + 0.02 * Math.sin(t * 5 + j * 1.7) + hop + rip, z: arch(HX + off), turn: archTurn(side * (HX + off)) * 0.75, lean: 0.02 * Math.sin(t * 3 + j),
       eye: f.eye * blinkAt(t, j * 7 + 40), lookX: -side * 0.8, lookY: s.e.lookY ?? 0 });
   });
-  buildGum([[-HX, 1.08], [HX, 1.08], ...extras.map((e) => [e.side * (HX + e.off), e.s * 1.08])], t);
+  buildGum([[-HX, 1.2], [HX, 1.2], ...extras.map((e) => [e.side * (HX + e.off), e.s * 1.1])].sort((a, b) => a[0] - b[0]), t);
 
   // brackets and archwire
-  const brk = [extras[1].tooth, extras[0].tooth, hero, pal, extras[2].tooth, extras[3].tooth];
+  const brk = [extras[0].tooth, hero, pal, extras[1].tooth];
   brk.forEach((o, j) => { const g = within(3, 4) ? Math.max(0, 1 - Math.abs(u - 0.12 - j * 0.13) / 0.12) : 0; o.bracket.scale.setScalar(1 + 0.12 * g); });
   scene.updateMatrixWorld(true);
-  const at = (z) => brk.map((o) => o.bracket.localToWorld(V(0, 0, z))), wp = at(0.13), bw = wp.map((v) => v.clone());
-  if (within(4, 5)) { const w = 0.16 * Math.sin(u * 42) * Math.exp(-3.2 * u); for (const j of [3, 2, 1]) wp.splice(j + (j === 3 ? 0 : 0), 0, wp[j - 1].clone().lerp(wp[j], 0.5).add(V(0, w * (j % 2 ? 1 : -1), 0.03))); }
-  wp.unshift(wp[0].clone().add(V(-1.6, 0, -0.7))); wp.push(wp[wp.length - 1].clone().add(V(1.6, 0, -0.7)));
+  const at = (z) => brk.map((o) => o.bracket.localToWorld(V(0, 0, z))), bw = at(0.13), wp = [];
+  // Three points per bracket keep the wire in front of the enamel; the point between brackets can spring.
+  brk.forEach((o, j) => {
+    if (j) { const w = within(4, 5) ? 0.16 * Math.sin(u * 42) * Math.exp(-3.2 * u) * (j % 2 ? 1 : -1) : 0; wp.push(bw[j - 1].clone().lerp(bw[j], 0.5).add(V(0, w, 0.12))); }
+    for (const x of [-0.55, 0, 0.55]) wp.push(o.bracket.localToWorld(V(x, 0, 0.14)));
+  });
+  wp.unshift(wp[0].clone().add(V(-3, 0, -1.4))); wp.push(wp[wp.length - 1].clone().add(V(3, 0, -1.4)));
   wire.geometry.dispose(); wire.geometry = tube(wp, 0.038, 170);
-  drawChain(t, at(0.24).slice(1, 5));
+  drawChain(t, at(0.24));
 
   // light sweep
   const sw = within(3, 4) ? u : within(22, 23) ? u : -1;
-  sweepLight.intensity = sw >= 0 ? 26 * Math.sin(clamp(sw) * Math.PI) : 0; sweepLight.position.set(lerp(-5, 5, clamp(sw)), 2, 3);
+  sweepLight.intensity = sw >= 0 ? 11 * Math.sin(clamp(sw) * Math.PI) : 0; sweepLight.position.set(lerp(-5, 5, clamp(sw)), 2, 3);
   if (sw >= 0) bw.forEach((b, j) => { const g = Math.max(0, 1 - Math.abs(sw - 0.12 - j * 0.14) / 0.13); spr(glowTex, 0xffffff, b.x + 0.2, b.y + 0.2, b.z + 0.4, 1.1 * g, g); });
 
   // ambient dust
-  for (let j = 0; j < 30; j++) spr(glowTex, 0x9fe9ff, lerp(-4.5, 4.5, rand(j)) + 0.2 * Math.sin(t + j), -0.5 + ((rand(j + 50) * 8 + t * (0.3 + 0.5 * rand(j + 90))) % 8), lerp(-4, 1.4, rand(j + 20)), 0.08 + 0.16 * rand(j + 70), 0.3 + 0.25 * Math.sin(t * 4 + j * 2));
+  for (let j = 0; j < 12; j++) spr(softTex, 0xffd9d0, lerp(-4.5, 4.5, rand(j)) + 0.2 * Math.sin(t + j), -0.5 + ((rand(j + 50) * 8 + t * (0.3 + 0.5 * rand(j + 90))) % 8), lerp(-4, 1.4, rand(j + 20)), 0.08 + 0.16 * rand(j + 70), 0.3 + 0.25 * Math.sin(t * 4 + j * 2));
 
   // --- props by scene ---
   burst(t, 0.14, 0, 1.9, 1.2, 26, 3.4, 0);
@@ -605,7 +644,7 @@ function renderAt(t) {
   // doctor's hand: carries the chain in, follows the locks, returns for the swap
   docHand.visible = within(7, 9.15) || within(18, 19.05);
   if (docHand.visible) {
-    const b = bw.slice(1, 5), follow = (a, e) => { const v = clamp((t - a) / (e - a)) * 3, j = Math.min(2, Math.floor(v)); return b[j].clone().lerp(b[j + 1], v - j); };
+    const b = bw, follow = (a, e) => { const v = clamp((t - a) / (e - a)) * 3, j = Math.min(2, Math.floor(v)); return b[j].clone().lerp(b[j + 1], v - j); };
     let p;
     if (t < 8) p = V(lerp(8, 1.35, ss(7, 7.45, t)), lerp(3.4, 1.35, ss(7.1, 7.75, t)), 2.35);
     else if (t < 9.15) p = follow(8.12, 8.84).add(V(0.15, 0.1 + 0.12 * Math.abs(Math.sin((t - 8.12) / 0.24 * Math.PI)), 0.75));
@@ -613,7 +652,7 @@ function renderAt(t) {
     const go = t < 10 ? ss(8.9, 9.15, t) : ss(18.86, 19.05, t); p.x += go * 7; if (t > 18) p.x += 7 * (1 - ss(18, 18.16, t));
     docHand.position.copy(p); docHand.rotation.set(0, -0.12, -0.3 + 0.03 * Math.sin(t * 7)); docHand.scale.setScalar(0.82);
   }
-  for (const [a, d] of [[8.12, 0.24], [18.42, 0.133]]) for (let j = 0; j < 4; j++) { const b = bw[j + 1]; ring(t, a + j * d, b.x, b.y, b.z + 0.4, 1.7, 0x9ffdf5, 0.35, 1); burst(t, a + j * d, b.x, b.y, b.z + 0.5, 8, 1.0, 90 + j * 13, [0xffffff, 0x7ffcf2], 0.4); }
+  for (const [a, d] of [[8.12, 0.24], [18.42, 0.133]]) for (let j = 0; j < 4; j++) { const b = bw[j]; ring(t, a + j * d, b.x, b.y, b.z + 0.4, 1.7, 0x9ffdf5, 0.35, 1); burst(t, a + j * d, b.x, b.y, b.z + 0.5, 8, 1.0, 90 + j * 13, [0xffffff, 0x7ffcf2], 0.4); }
   if (within(18.12, 18.7)) burst(t, 18.14, 0, 0.7, 2, 18, 2.6, 130, [0x7ffcf2, 0xffffff], 0.55);
 
   arrows.forEach((g, j) => { const sd = j ? 1 : -1; show(g, 9.05 + 0.05 * j, 10.1); g.position.set(sd * (1.55 - 0.32 * Math.abs(Math.sin(t * 7))), 3.75, 1.1); g.scale.multiplyScalar(1.05); });
@@ -634,7 +673,7 @@ function renderAt(t) {
   if (within(13, 14)) { spr(glowTex, 0xfff0a0, 0, 1.45, 1.6, (0.55 + 0.4 * Math.abs(Math.sin(t * 31))) * ss(13.1, 13.2, t), 1); ring(t, 13.16, 0, 1.45, 1.6, 2.4, 0xffe27a, 0.45); burst(t, 13.16, 0, 1.45, 1.7, 14, 1.7, 160, [0xffe27a, 0xffffff], 0.6); }
 
   show(card, 14.02, 15.02); card.position.set(-HX - 0.95, 2.15 - 4 * ss(14.86, 15.02, t), 1.45 + 0.9 * Math.exp(-6 * Math.max(0, t - 14.1))); card.rotation.set(-0.05, 0.22 + 0.1 * Math.sin(t * 5), 0.08); card.scale.multiplyScalar(0.82);
-  if (within(15, 16)) for (const a of [15.05, 15.25, 15.45]) for (const b of bw.slice(2, 4)) ring(t, a, b.x, b.y, b.z + 0.3, 1.8, 0xff4d68, 0.45, 0.9, true);
+  if (within(15, 16)) for (const a of [15.05, 15.25, 15.45]) for (const b of bw.slice(1, 3)) ring(t, a, b.x, b.y, b.z + 0.3, 1.8, 0xff4d68, 0.45, 0.9, true);
 
   show(sky, 16.02, 17.05); sky.position.set(0, 4.15, 0.3); sky.scale.multiplyScalar(0.95);
   { const day = (t - 16.05) * 2.6, half = Math.floor(day) % 2, turn = clamp((day % 1) / 0.35); sun.visible = !half; moon.visible = !!half; sky.rotation.y = (1 - ss(0, 1, turn)) * Math.PI / 2 * 0.98; }
@@ -663,6 +702,13 @@ function renderAt(t) {
   renderer.render(scene, camera);
 
   cx.drawImage(renderer.domElement, 0, 0);
+  // bloom: only the brightest highlights, softly
+  bx.filter = 'brightness(0.62) contrast(5) blur(5px)'; bx.drawImage(renderer.domElement, 0, 0, bloom.width, bloom.height);
+  cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.2; cx.drawImage(bloom, 0, 0, W, H);
+  // grade: cool shadows above, warm light on the teeth
+  cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = 0.35;
+  const gr = cx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#24406a'); gr.addColorStop(0.4, '#ffe2bd'); gr.addColorStop(0.65, '#ffc9ae'); gr.addColorStop(1, '#3a2450');
+  cx.fillStyle = gr; cx.fillRect(0, 0, W, H); cx.restore();
   const vg = cx.createRadialGradient(W / 2, H * 0.45, 500, W / 2, H * 0.48, 1230);
   vg.addColorStop(0, 'rgba(3,8,16,0)'); vg.addColorStop(1, 'rgba(3,8,16,.65)'); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
   captions(t);

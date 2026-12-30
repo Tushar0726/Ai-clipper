@@ -12,7 +12,7 @@ const FPS = 60, DURATION = 30, WORKERS = 4, OUT = path.join(__dirname, 'out');
   const browsers = [], launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async () => {
     const browser = await launch(); browsers.push(browser);
-    const p = await browser.newPage(); p.on('pageerror', (e) => console.error('PAGE', e.message)); p.on('console', (m) => m.type() === 'error' && console.error(m.text()));
+    const p = await browser.newPage(); p.on('pageerror', (e) => { console.error('PAGE', e.stack); process.exit(1); }); p.on('console', (m) => m.type() === 'error' && console.error(m.text()));
     p.setDefaultTimeout(180000);
     await p.setContent(`<style>@font-face{font-family:Poppins;font-weight:900;src:url(data:font/woff2;base64,${font})}</style><body></body>`);
     await p.addScriptTag({ content: js }); await p.waitForFunction('window.ready'); return p;
