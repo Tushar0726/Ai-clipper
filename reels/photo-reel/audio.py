@@ -1,13 +1,12 @@
 """Close-up sound for the reel: tiny clicks, tightening, and the teeth's own little noises. No music, no words.
-Built from the CC0 recordings in sounds/. Also writes out/mouth.json so each tooth's mouth opens with its sounds."""
-import glob, json, os
+Built from the CC0 recordings in sounds/. Usage: python3 audio.py <story>. Also writes mouth.json so each tooth's mouth opens with its sounds."""
+import glob, json, os, sys
 import numpy as np, soundfile as sf
 from scipy.interpolate import PchipInterpolator
 from scipy.signal import butter, sosfilt, resample_poly, fftconvolve
-# The story is written on a 30 s clock and played in 19 s: [story second, reel second].
-KNOTS = np.array([[0, 0], [2, 1.6], [4, 2.95], [4.6, 3.35], [6.8, 5.2], [7.2, 5.5], [11, 8.2], [15, 10.1], [17.5, 11.75], [17.95, 12.2], [19, 13.0], [23, 15.4], [27, 17.2], [30, 19.0]])
-warp = PchipInterpolator(KNOTS[:, 0], KNOTS[:, 1]); unwarp = PchipInterpolator(KNOTS[:, 1], KNOTS[:, 0]); slope = warp.derivative()
-SR, DUR = 48000, 19.0; N = int(SR*DUR); rng = np.random.default_rng(5)
+story = sys.argv[1]; KNOTS = [[0, 0], [60, 60]]; exec(open(f'stories/{story}.py').read()) # sets KNOTS, DUR, cues
+KNOTS = np.array(KNOTS); warp = PchipInterpolator(KNOTS[:, 0], KNOTS[:, 1]); unwarp = PchipInterpolator(KNOTS[:, 1], KNOTS[:, 0]); slope = warp.derivative()
+OUT = f'out/{story}'; SR = 48000; N = int(SR*DUR); rng = np.random.default_rng(5)
 mixb = np.zeros((N, 2)); lev = {'clicks': np.zeros(N), 'teeth': np.zeros(N), 'accents': np.zeros(N)}; mouth = np.zeros((3, N))
 hp = lambda x, f: sosfilt(butter(2, f, 'high', fs=SR, output='sos'), x)
 def fade(x, a=.004, r=.03): x = x.copy(); n, m = int(a*SR)+1, min(len(x), int(r*SR)+1); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); return x
@@ -35,45 +34,24 @@ def rub(at, d, g, s0=.8, s1=1.3): x = bend(W['rub'], [s0, s1]); n = int(d*SR*slo
 def snap(at, g=.6, pan=0.): click(at, g, 'ratchet', .8, pan); click(at+.018, g*.7, 'ratchet2', 1.1, pan); put('clicks', at, fade(np.sin(2*np.pi*190*np.arange(int(.05*SR))/SR)*np.exp(-np.arange(int(.05*SR))/SR*70), .001), g*.45, pan)
 def popp(at, g=.8, speed=1., name='pop'): put('accents', at, fade(bend(W[name], [speed]*2)), g)
 def thump(at, g): t = np.arange(int(.22*SR))/SR; put('accents', at, fade(np.sin(2*np.pi*(62*t+2.2*(1-np.exp(-30*t))))*np.exp(-17*t), .001), g)
-# 0-2 s  the gap: small, sad noises
-tooth(.12, 'aah', 0, [1.25, 1.0], .5); tooth(.85, 'wee', 1, [1.7, 1.35, 1.2], .42)
-for t in (.45, .8, 1.35, 1.72): click(t, .16, 'ratchet3', 1.5, rng.uniform(-.4, .4))
-# 2-4 s  the chain drops in
-popp(2.05, .75, 1.1); run(2.12, 2.75, 30, 12, .22, .06, 'ratchet3', 1.5, 1.2); tooth(2.28, 'gaspgirl', 0, 1.2, .55); tooth(2.85, 'huh', 1, [1.25, 1.5], .5)
-for i in range(10): click(2.9+.07*i, .28, 'ratchet3', 1.2+.06*i, -.6+.13*i)
-tooth(3.5, 'oh', 2, 1.35, .3); run(3.75, 4.6, 14, 26, .16, .22, 'ratchet3', 1.3, 1.2)
-# 4-7 s  each ring is worked over a bracket
-run(4.6, 6.75, 26, 30, .2, .26, 'ratchet3', 1.15, 1.25)
-for i in range(10): snap(4.75+.2*i, .62, -.6+.13*i); rub(4.62+.2*i, .14, .16)
-for t, n, w, s in ((4.8, 'grunt2', 2, 1.5), (5.28, 'small', 2, 1.45), (5.62, 'grunt1', 0, 1.35), (5.86, 'huh', 1, 1.5), (6.3, 'grunt4', 2, 1.6)): tooth(t, n, w, s, .36)
-snap(6.8, .5, .5)
-# 7-11 s  five pulls, each one tightening
-for i in range(5):
-    a = 7.2+.76*i; run(a, a+.58, 16+2*i, 34+3*i, .16, .5, 'ratchet2', .95+.04*i, 1.15+.06*i); rub(a, .6, .34+.04*i, .7+.05*i, 1.3+.08*i); snap(a+.6, .55)
-    tooth(a+.1, ('grunt1', 'grunt4', 'grunt2', 'grunt1', 'grunt4')[i], i % 2, 1.15+.06*i, .62)
-# 11-15 s  it is working: a surprised "ooh", then content
-tooth(11.2, 'ooh', 0, [1.5, 1.15, 1.4], .55); run(11.3, 13.0, 10, 12, .2, .22, 'ratchet3', 1.2, 1.2); run(13.2, 14.9, 10, 18, .2, .28, 'ratchet3', 1.2, 1.3); tooth(14.3, 'giggle9', 1, 1.25, .4)
-# 15-18 s  the last pull, then a held breath
-for i in range(4):
-    a = 15+.625*i; run(a, a+.52, 22+5*i, 42+7*i, .22+.05*i, .5+.08*i, 'ratchet2', 1+.08*i, 1.25+.1*i); rub(a, .55, .4+.06*i, .8+.1*i, 1.4+.15*i); tooth(a+.05, ('grunt4', 'grunt1', 'aah', 'grunt1')[i], i % 2, 1.2+.09*i, .66)
-tooth(17.52, 'gasp', 0, 1.35, .3)
-popp(17.95, 1., .8, 'cork'); popp(17.95, .8, .95); thump(17.95, .7); snap(17.96, .6); put('accents', 18.0, fade(W['ding'], .001, .5), .34)
-tooth(18.15, 'gaspgirl', 1, 1.25, .45); tooth(18.45, 'oh', 0, 1.3, .45)
-# 19-23 s  laughter
-popp(19.0, .6, 1.2); popp(19.08, .55, 1.4)
-for i in range(34): click(19.2+rng.uniform(0, 3.2), .06, 'ratchet3', rng.uniform(1.6, 2.2), rng.uniform(-.8, .8))
-for t, n, w, s, g in ((19.12, 'babylaugh', 0, 1.25, .55), (19.45, 'giggle8', 1, 1.3, .5), (20.15, 'childgiggle', 0, 1.15, .5), (20.75, 'babylaugh', 1, 1.4, .52), (21.3, 'giggle', 0, 1.35, .48), (22.35, 'babylaugh', 0, 1.32, .5)): tooth(t, n, w, s, g)
-# 23-27 s  the shine runs along the row, every tooth hops
-put('accents', 23.25, fade(W['chime'], .05, 1.), .3)
-for i in range(10): popp(23.35+.17*i, .3, 1.5+.07*i); popp(25.2+.12*i, .3, 1.5+.07*i)
-for t, n, w, s, g in ((23.4, 'small', 2, 1.4, .34), (24.0, 'excited', 0, 1.3, .44), (25.7, 'babylaugh', 0, 1.35, .48), (26.3, 'giggle8', 1, 1.35, .4)): tooth(t, n, w, s, g)
-# 27-30 s  end card
-popp(27.2, .7, 1.1); tooth(27.45, 'oh', 1, 1.35, .42); tooth(27.8, 'childgiggle', 0, 1.2, .46); snap(28.48, .8); put('accents', 28.52, fade(W['ding'][:int(.9*SR)], .001, .5), .28); tooth(28.7, 'babylaugh', 1, 1.35, .46); tooth(29.25, 'small', 0, 1.35, .36)
-for t in (29.0, 29.2, 29.45, 29.7): click(t, .07, 'ratchet3', 1.5)
+# ---------- a quiet bed of music, for the stories that want one ----------
+hz = lambda m: 440*2**((m-69)/12); music = np.zeros(N)
+def note(at, m, g=.1, kind='pluck', d=None):
+    d = d or {'pluck': .6, 'piano': 1.9, 'pad': 2.4, 'bass': .5}[kind]; t = np.arange(int(d*SR))/SR; f = hz(m)
+    if kind == 'pluck': x = sum(np.sin(2*np.pi*f*h*t)*np.exp(-(6+5*h)*t)/h**1.4 for h in (1, 2, 3, 4.1))
+    elif kind == 'piano': x = sum(np.sin(2*np.pi*f*h*(1+.0004*h*h)*t)*np.exp(-(1.5+.9*h)*t)/h**1.5 for h in range(1, 8))
+    elif kind == 'bass': x = (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t))*np.exp(-3.5*t)
+    else: x = sum(np.sin(2*np.pi*f*h*(1+v)*t+h)/h**1.7 for h in range(1, 6) for v in (-.002, .002))*np.sin(np.pi*t/d)**.7*.5
+    i = int(at*SR); x = fade(x, .004, .05)[:max(0, N-i)]; music[i:i+len(x)] += x*g
+def tune(at, step, ms, g=.1, kind='pluck'):
+    for i, m in enumerate(ms):
+        if m: note(at+i*step, m, g, kind)
+cues()
 # a small dry room so everything sits in one place
 ir = rng.standard_normal((int(.14*SR), 2))*np.exp(-np.arange(int(.14*SR))/SR*38)[:, None]; ir /= np.sqrt((ir**2).sum(0)); wet = np.stack([hp(fftconvolve(mixb[:, c], ir[:, c])[:N], 350) for c in (0, 1)], 1)
-x = mixb+.16*wet; x = np.tanh(x*1.2); x[-400:] *= np.linspace(1, 0, 400)[:, None]; x *= .8/np.abs(x).max(); os.makedirs('out', exist_ok=True); sf.write('out/raw.wav', x, SR, subtype='PCM_16')
-json.dump([[round(float(mouth[k, min(N-1, int(i/60*SR))]), 3) for k in range(3)] for i in range(int(DUR*60)+1)], open('out/mouth.json', 'w'))
-json.dump([round(float(unwarp(i/60)), 4) for i in range(int(DUR*60)+1)], open('out/clock.json', 'w'))
+duck = np.clip(np.convolve(np.abs(mixb).max(1), np.ones(4800)/4800, 'same')*2.2, 0, .45)
+x = mixb+.16*wet; x = np.tanh(x*1.2)+(music*(1-duck))[:, None]; x[-400:] *= np.linspace(1, 0, 400)[:, None]; x *= .8/np.abs(x).max(); os.makedirs(OUT, exist_ok=True); sf.write(f'{OUT}/raw.wav', x, SR, subtype='PCM_16')
+json.dump([[round(float(mouth[k, min(N-1, int(i/60*SR))]), 3) for k in range(3)] for i in range(int(DUR*60)+1)], open(f'{OUT}/mouth.json', 'w'))
+json.dump([round(float(unwarp(i/60)), 4) for i in range(int(DUR*60)+1)], open(f'{OUT}/clock.json', 'w'))
 db = lambda b: [round(float(20*np.log10(np.sqrt((b[i*SR:(i+1)*SR]**2).mean())+1e-4))) for i in range(int(DUR))]
-for k, v in lev.items(): print(k, db(v))
+for k, v in [*lev.items(), ('music', music)]: print(k, db(v))

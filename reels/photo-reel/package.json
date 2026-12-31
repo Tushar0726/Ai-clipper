@@ -3,6 +3,6 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "build": "python3 plates.py && sh master.sh && node render.js"
+    "build": "python3 plates.py && sh master.sh 1-power-chain && node render.js 1-power-chain"
   }
 }

@@ -32,3 +32,9 @@ All are CC0 (public domain dedication) from Freesound, via the FSD50K dataset. T
 | bar.wav | 399233 | Bar chimes 02.wav | ubik83 |
 | ding.wav | 325255 | Ding 1 | Adam_N |
 | rub.wav | 369105 | VSH-55-plastic-hand-rub-squeak-long.wav | newagesoup |
+| squelch.wav | 148972 | Squelch_4.wav | Adam_N |
+| slime.wav | 365844 | Eat_Slime_01.wav | niittymaa |
+| slime2.wav | 365844 | Eat_Slime_01.wav | niittymaa |
+| abrasive.wav | 172892 | Abrasive Squelch.aif | candlegravity |
+| squeak.wav | 343937 | pathetic squeak.wav | Reitanna |
+| squeak2.wav | 344067 | double squeak.wav | Reitanna |

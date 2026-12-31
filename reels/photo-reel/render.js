@@ -1,14 +1,15 @@
-// node render.js            -> out/reel.mp4 (silent frames piped to ffmpeg)
-// node render.js 0.5 1.5    -> still frames at those times
-// node render.js --redo 7-9.2 18-19.1 -> re-render only those seconds, then re-encode
+// node render.js <story>                   -> out/<story>/reel.mp4 (run master.sh <story> first)
+// node render.js <story> 0.5 1.5           -> still frames at those times
+// node render.js <story> --redo 7-9.2      -> re-render only those seconds, then re-encode
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { chromium } = require('playwright');
-const FPS = 60, DURATION = 19, WORKERS = 4, OUT = path.join(__dirname, 'out');
+const FPS = 60, WORKERS = 4, [STORY, ...ARGS] = process.argv.slice(2), OUT = path.join(__dirname, 'out', STORY);
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-const js = fs.readFileSync(path.join(__dirname, 'reel.js'), 'utf8');
+  const js = ['engine.js', `stories/${STORY}.js`].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
   const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f)));
   const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg'), mouth: read('mouth.json'), clock: read('clock.json') };
+  const DURATION = (assets.clock.length - 1) / FPS;
   // One browser per worker: pages in a single browser share one software-GL process.
   const browsers = [], launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const open = async () => {
@@ -19,8 +20,8 @@ const js = fs.readFileSync(path.join(__dirname, 'reel.js'), 'utf8');
     await p.evaluate((a) => { window.ASSETS = a; }, assets); await p.addScriptTag({ content: js }); await p.waitForFunction('window.ready'); return p;
   };
   const shot = async (p, t) => Buffer.from((await p.evaluate((x) => window.frame(x), t)).split(',')[1], 'base64');
-  const redo = process.argv[2] === '--redo' ? process.argv.slice(3).map((r) => r.split('-').map(Number)) : null;
-  const times = redo ? [] : process.argv.slice(2).map(Number);
+  const redo = ARGS[0] === '--redo' ? ARGS.slice(1).map((r) => r.split('-').map(Number)) : null;
+  const times = redo ? [] : ARGS.map(Number);
   if (times.length) {
     const p = await open();
     for (const t of times) { const s = Date.now(); fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await shot(p, t)); console.log(t, Date.now() - s, 'ms'); }
