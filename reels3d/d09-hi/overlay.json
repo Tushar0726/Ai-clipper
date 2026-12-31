@@ -640,6 +640,11 @@
  "level": 1,
  "pro": 1,
  "subY": {
-  "hook": 640
+  "hook": 640,
+  "drum": 620,
+  "light": 620,
+  "emerg": 620,
+  "relief": 600,
+  "edu": 600
  }
 }
