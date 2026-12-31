@@ -651,5 +651,6 @@
   "doctor": "street"
  },
  "level": 1,
- "hookAt": 5.5
+ "hookAt": 5.5,
+ "pro": 1
 }

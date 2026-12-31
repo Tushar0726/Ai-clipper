@@ -599,5 +599,6 @@
   "go": "street"
  },
  "level": 1,
- "hookAt": 5.8
+ "hookAt": 5.8,
+ "pro": 1
 }
