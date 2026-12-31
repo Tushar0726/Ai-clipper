@@ -10,7 +10,7 @@ import { burger, zap } from '/spine3.js';
 import { water, bubble } from '/head3.js';
 import { canal, drop, bloodM, toilet, seat, calendar, stopSign, shoe, chair, flame } from '/canal3.js';
 import { hundred, big } from '/hook3.js';
-import { seq, bowl, scared } from '/start3.js';
+import { seq, slow, bowl, scared } from '/start3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
 const ptr = (s, X, Y, p, u, a, c = '#ff4a34') => { line([[X, Y + (p[1] > Y ? 20 : -20) * Z], p], (u - a - .1) / .2, c, 2.4); say(s, X, Y, u, a, c); };
@@ -65,5 +65,5 @@ S.health = talk(1);
 S.check = checklist({ dur: 7, at: 5.6, stamp: L2('SAVE KAR LO', 'SAVE THIS'), pos: [1.40, -1.50, 1.5], rows: L2([['FIBER BADHAO', 1.4], ['PAANI PIYO', 2.4], ['ZOR MAT LAGAO', 3.8], ['ROZ CHALO', 4.9]], [['MORE FIBRE', 1.4], ['DRINK WATER', 2.4], ['NO STRAINING', 3.8], ['WALK DAILY', 4.9]]), prop: P => { const g = water(P); g.scale.setScalar(.42); return t => { g.rotation.y = t; }; } });
 /* 23. follow + disclaimer */
 S.end = () => (u, t) => { const B = cn(); B.set(t, { s: [.28, .28, .25] }); const c = u < 2.6 ? cam(u, 2.6, [-1.6, .9, 6.0, 0, .35, 0, 40, .03], [1.0, .8, 6.4, 0, .35, 0, 40, -.02]) : cam(u - 2.6, 2.4, [1.0, .8, 6.4, 0, .35, 0, 40, -.02], [1.8, .7, 6.6, 0, .35, 0, 40, .01]); D3(B.s, t, c, { glow: .5, ap: 2 }); return () => follow(u, t, .4); };
-S.hook = seq([1.45, bowl], [9, scared]);
+S.hook = seq([2.2, slow(bowl, .66)], [9, slow(scared, .7)]);
 run(S);
