@@ -1,0 +1,45 @@
+[pained] Sharp pain, low on the right side of your belly?
+
+[urgent] Don't call it gas... your appendix could be about to burst.
+
+[pained] At first, it hurts around your belly button...
+
+[pained] ...then the pain moves down to the right side.
+
+[curious] You think you just ate too much.
+
+[serious] But if you're throwing up, running a fever, and don't feel like eating...
+
+[scared] ...it could be appendicitis.
+
+[confident] Research from America says about seven or eight in a hundred people get it at some point in life.
+
+[curious] When the opening of the appendix gets blocked...
+
+[serious] ...bacteria start growing inside.
+
+[serious] The wall swells, the blood supply drops...
+
+[serious] ...and then it can burst.
+
+[scared] Once it bursts, the infection can spread through your whole belly.
+
+[urgent] Is the pain getting worse? Does walking make it sharper?
+
+[firm] Does it hurt when you press, and even more when you let go?
+
+[whispers] Don't hide it with a heating pad and painkillers.
+
+[serious] And if the pain suddenly eases, don't celebrate.
+
+[scared] Sometimes it hurts less for a while, right after it bursts.
+
+[urgent] Checklist. Right side pain, fever, vomiting, no appetite?
+
+[firm] Stop eating and drinking, and go to a hospital right now.
+
+[confident] The doctor will confirm it with a blood test and a scan.
+
+[hopeful] Get there in time, and treatment can save your life.
+
+[excited] For more facts that matter, follow Avyukt Clips!
