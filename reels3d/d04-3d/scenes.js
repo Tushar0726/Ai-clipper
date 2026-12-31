@@ -9,7 +9,7 @@ import { wet, tube } from '/gut3.js';
 import { screen, hand } from '/organ3.js';
 import { boneM, lumbar, NP, spineLine, zap, box, flag, bars, leg, bladder, burger, goScene } from '/spine3.js';
 import { hundred, big } from '/hook3.js';
-import { seq, from, sack } from '/start3.js';
+import { seq, slow, from, sack } from '/start3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
 const ptr = (s, X, Y, p, u, a, c = '#ff4a34') => { line([[X, Y + (p[1] > Y ? 20 : -20) * Z], p], (u - a - .1) / .2, c, 2.4); say(s, X, Y, u, a, c); };
@@ -69,5 +69,5 @@ S.mri = () => { reseed(38); const s = dark('#e8f2ff', '#7fc0ff', '#0e1a28'), d =
 S.posture = () => { const B = body(), rg = [0, 1, 2].map(i => mesh(new THREE.TorusGeometry(.95 + i * .25, .022, 12, 90).rotateX(PI / 2), phys({ color: '#38e08c', emissive: '#1fd070', emissiveIntensity: 1 }), B.s)); rg.forEach(r => r.visible = false); return (u, t) => { const k = back((u - .5) / .45), J = pose({ bend: .55 * (1 - k), nod: .55 * (1 - k) }); B.set(t, J, .8 * (1 - ss(.4, .8, u)), ss(.7, 1.1, u)); rg.forEach((r, i) => { r.position.y = -1.70; r.scale.setScalar(.6 + .4 * back((u - .6 - i * .12) / .4)); r.visible = u > .6 + i * .12; }); const c = cam(u, 3, [3.8, .3, 2.4, 0, -.35, 0, 38, .03], [3.3, .3, 3.4, 0, -.38, 0, 38, -.02]); D3(B.s, t, c, { floor: -1.74, refl: .8, ap: 2, glow: .75 }); rg.forEach(r => r.visible = false); return () => { burst(PW(B, [0, .5, 0]), u, .75, { n: 50, r: 260, c: ['#8effc0', '#ffffff', '#ffe08a'], d: 1.2 }); say(L2('SEEDHI KAMAR', 'STRAIGHT BACK'), W / 2, H * .06, u, .9, '#4be08f', 34); }; }; };
 /* 23. follow + disclaimer */
 S.end = () => (u, t) => { const B = lum(); B.set(t, {}); const c = u < 3 ? cam(u, 3, [3.6, .8, 5.6, .4, -.2, 0, 40, .03], [-1.4, .9, 6.4, .4, -.3, 0, 40, -.02]) : cam(u - 3, 4.5, [-1.4, .9, 6.4, .4, -.3, 0, 40, -.02], [2.4, 1.0, 7.0, .4, -.3, 0, 40, .01]); D3(B.s, t, c, { exp: 1.1, glow: .5, ap: 2 }); return () => follow(u, t, .4); };
-S.hook = seq([3.2, sack], [9, from(S.hook, .55, 1.15)]);
+S.hook = seq([4.6, slow(sack, .69)], [9, from(S.hook, .55, 1.0)]);
 run(S);

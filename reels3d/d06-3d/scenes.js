@@ -65,5 +65,5 @@ S.health = talk(1);
 S.check = checklist({ dur: 7, at: 5.6, stamp: L2('SAVE KAR LO', 'SAVE THIS'), pos: [1.40, -1.50, 1.5], rows: L2([['FIBER BADHAO', 1.4], ['PAANI PIYO', 2.4], ['ZOR MAT LAGAO', 3.8], ['ROZ CHALO', 4.9]], [['MORE FIBRE', 1.4], ['DRINK WATER', 2.4], ['NO STRAINING', 3.8], ['WALK DAILY', 4.9]]), prop: P => { const g = water(P); g.scale.setScalar(.42); return t => { g.rotation.y = t; }; } });
 /* 23. follow + disclaimer */
 S.end = () => (u, t) => { const B = cn(); B.set(t, { s: [.28, .28, .25] }); const c = u < 2.6 ? cam(u, 2.6, [-1.6, .9, 6.0, 0, .35, 0, 40, .03], [1.0, .8, 6.4, 0, .35, 0, 40, -.02]) : cam(u - 2.6, 2.4, [1.0, .8, 6.4, 0, .35, 0, 40, -.02], [1.8, .7, 6.6, 0, .35, 0, 40, .01]); D3(B.s, t, c, { glow: .5, ap: 2 }); return () => follow(u, t, .4); };
-S.hook = seq([2.2, slow(bowl, .66)], [9, slow(scared, .7)]);
+S.hook = seq([2.9, slow(bowl, .5)], [9, slow(scared, .5)]);
 run(S);
