@@ -7,7 +7,8 @@ import { rings, burst, cross, check, stamp, alarm, follow, fract } from '/ov3.js
 import { L2, lathe, canT, cam, D3, wp, rrect, noSign, paper, ring, city, checklist, thermo, clock, strip, hospital, glassM, pose, man, run } from '/kit3.js';
 import { torso, tube, gut } from '/gut3.js';
 import { organs, manTorso } from '/organs3.js';
-import { opening, hundred, big } from '/hook3.js';
+import { hundred, big } from '/hook3.js';
+import { seq, from, samosa } from '/start3.js';
 import { stoneG, stoneM, gallCut, biliary, stomach, eyeball, screen, usound, probe, fried, salad, heat } from '/organ3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
@@ -69,5 +70,5 @@ S.nomed = () => { reseed(40); const s = dark('#fff2e4', '#9cc0ff', '#141c28'), d
 S.safe = () => { reseed(41); const s = dark('#fffbe8', '#a0e0ff', '#12281f'), d = dust(s, 140, '#e8ffd8', [5, 5, 3], .03); table(s, -1.35); s.environmentIntensity = .55; const p = salad(s), wm = phys({ color: '#e8f6ff', transparent: true, opacity: .25, roughness: .02, clearcoat: 1, envMapIntensity: 4, depthWrite: false, side: 2 }), g = new THREE.Group(); s.add(g); mesh(new THREE.CylinderGeometry(.42, .34, 1.35, 40, 1, true), wm, g, false).position.y = .68; const w = mesh(new THREE.CylinderGeometry(.385, .33, .95, 40), phys({ color: '#7ac8f0', transparent: true, opacity: .45, roughness: .04, clearcoat: 1, depthWrite: false }), g, false); w.position.y = .50; return (u, t) => { d(t); const k = back((u - .05) / .4); p.position.set(-.15, -1.27 + 2.2 * (1 - k), .3); p.rotation.y = .35 * u; g.position.set(1.35, -1.33 + 2.6 * (1 - back((u - .35) / .35)), -1.1); g.scale.setScalar(1.15); const c = cam(u, 3.5, [1.4, 2.6, 5.4, .1, -.95, 0, 38, .03], [-1.0, 1.7, 5.4, .1, -.9, 0, 38, -.03]); D3(s, t, c, { floor: -1.35, refl: .7, exp: 1.15 }); return () => { burst([W / 2, H * .3], u, .7, { n: 50, r: 260, c: ['#8effc0', '#ffffff', '#ffe08a'], d: 1.2 }); check(W / 2, H * .15, 44 * Z, u, .7, 20); }; }; };
 /* 23. follow + disclaimer */
 S.end = () => (u, t) => { const B = body(); B.set(t, { ok: 1 }); B.U.uQ.value.copy(GP); B.U.uC.value.setRGB(.1, 1, .5); B.U.uR.value = 4; B.U.uB.value = .35 + .15 * sin(t * 3); const c = u < 3 ? cam(u, 3, [-2.6, .6, 5.6, -.4, .35, .1, 38, .03], [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02]) : cam(u - 3, 4.5, [1.0, 1.0, 7.0, 0, .35, 0, 38, -.02], [-1.4, 1.2, 7.6, 0, .35, 0, 38, .01]); D3(B.s, t, c, { exp: 1.1, glow: .55, ap: 2 }); return () => follow(u, t, .4); };
-S.hook = opening(S.hook, { room: 'living:f', d: 1.0, face: u => ({ pain: 1, yell: .9 * ss(.05, .2, u) }), arms: (h, V, u) => h.arm('R', V(-.55, -2.35, 1.35), V(-1, -.2, -.3), V(1, .1, .1)) });
+S.hook = seq([1.45, samosa], [9, from(S.hook, .3, 1.3)]);
 run(S);

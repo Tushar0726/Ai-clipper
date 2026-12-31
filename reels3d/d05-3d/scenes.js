@@ -8,7 +8,8 @@ import { L2, lathe, cam, D3, wp, rrect, noSign, paper, city, checklist, clock, s
 import { wet } from '/gut3.js';
 import { goScene, zap } from '/spine3.js';
 import { brain, CLOT, head, vesG, cells, clot, neurons, ct, phone, bubble, heart, water, thali, kadha } from '/head3.js';
-import { opening, hundred, big } from '/hook3.js';
+import { hundred, big } from '/hook3.js';
+import { seq, tea, smash, half } from '/start3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
 const ptr = (s, X, Y, p, u, a, c = '#ff4a34') => { line([[X, Y + (p[1] > Y ? 20 : -20) * Z], p], (u - a - .1) / .2, c, 2.4); say(s, X, Y, u, a, c); };
@@ -72,5 +73,5 @@ S.early = () => (u, t) => { if (u < 1.75) { const v = ves(), k = 1 - ss(.3, 1.3,
 S.minute = () => { reseed(63); const s = lit(dark('#fff0de', '#ff9ab0', '#241018')), d = dust(s, 150, '#ffd0c0', [5, 5, 3], .03); table(s, -1.6); const ck = clock(s), h = heart(s); return (u, t) => { d(t); const q = ss(1.1, 1.5, u), sp = 1 - (1 - q) ** 2; ck.g.visible = q < .5; h.visible = q >= .5; ck.g.position.set(0, .35, 0); ck.g.rotation.y = q * PI; ck.g.scale.setScalar(back(u / .35) * 1.0); ck.set(u * 1.6); const b = 1 + .10 * max(0, sin(t * 7)) ** 6 + .05 * max(0, sin(t * 7 - .9)) ** 6; h.position.set(0, .35, 0); h.scale.setScalar(1.35 * b); h.rotation.y = (q - 1) * PI + .25 * sin(t * 1.5) * (q === 1); const c = cam(u, 3.5, [-1.2, .6, 6.8, 0, .12, 0, 38, .03], [1.0, .5, 6.0, 0, .12, 0, 38, -.02]); D3(s, t, c, { floor: -1.6, refl: .8, ap: 2, glow: .5 }); return () => { burst([W / 2, H * .38], u, 1.3, { n: 60, r: 280, c: ['#ff9ab0', '#fff', '#ffe08a'], d: 1.1 }); say(L2('TUMHARI 1 MINUTE', 'YOUR 1 MINUTE'), W / 2, H * .09, u, .3, '#ffd23a', 32); say(L2('KISI KI ZINDAGI', "SOMEONE'S LIFE"), W / 2, H * .155, u, 1.5, '#ff6a80', 32); }; }; };
 /* 24. follow + disclaimer */
 S.end = () => (u, t) => { const B = brs(); B.set(t, { glow: .35 }); const c = u < 2.4 ? cam(u, 2.4, [3.9, .7, 2.0, 0, -.40, 0, 38, .03], [4.5, .9, .2, 0, -.40, 0, 38, -.02]) : cam(u - 2.4, 2.1, [4.5, .9, .2, 0, -.40, 0, 38, -.02], [4.6, .9, -1.0, 0, -.40, 0, 38, .01]); D3(B.s, t, c, { glow: .5, ap: 2 }); return () => follow(u, t, .4); };
-S.hook = opening(S.hook, { room: 'living:f', d: 1.0, face: u => ({ wide: 1, droop: ss(.25, .7, u), talk: .5 }) });
+S.hook = seq([.92, tea], [.95, smash], [9, half]);
 run(S);

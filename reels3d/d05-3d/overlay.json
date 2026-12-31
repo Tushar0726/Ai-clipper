@@ -124,40 +124,28 @@
  "sfx": {
   "hook": [
    [
-    0.03,
-    "boom",
-    1.0
+    1.08,
+    "crack",
+    2.2
    ],
    [
-    0.1,
-    "alarm",
-    0.7
+    1.08,
+    "ding",
+    1.2
    ],
    [
-    1.12,
-    "pop"
+    1.14,
+    "crack",
+    1.4
    ],
    [
-    1.15,
-    "heart"
-   ],
-   [
-    1.81,
+    1.9,
     "boom",
     1.2
    ],
    [
-    1.85,
+    1.95,
     "alarm"
-   ],
-   [
-    1.88,
-    "pop"
-   ],
-   [
-    1,
-    "boom",
-    0.8
    ]
   ],
   "reveal": [
@@ -633,7 +621,7 @@
   }
  },
  "place": {
-  "hook": "living:m",
+  "hook": "none",
   "reveal": "nerves",
   "cells": "nerves",
   "face": "living:f",

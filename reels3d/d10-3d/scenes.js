@@ -12,7 +12,8 @@ import { brain, heart } from '/head3.js';
 import { ghead, HQ, cloud, moon } from '/mig3.js';
 import { room, lock, ghost, ear, alarmC, sun, shadow, sleeper, desk } from '/sleep3.js';
 import { say, ptr, lit, sheet, visit } from '/duo3.js';
-import { opening, hundred, big } from '/hook3.js';
+import { hundred, big } from '/hook3.js';
+import { seq, from, pov } from '/start3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const beat = (t, r) => exp(-fract(t * r) * 5), shk = (a, t) => [a * sin(t * 47), a * cos(t * 39)];
 let RS; const rm = () => { if (RS) return RS; const r = room(), sh = shadow(r.s); sh.fade(0); return RS = { ...r, sh }; };
@@ -69,5 +70,5 @@ S.edu = () => (u, t) => { const Q = rm(); Q.sh.fade(0); Q.set(t, { lamp: .5, shu
 S.visit = visit({ text: L2('BAAR-BAAR HO TO SLEEP DOCTOR', 'KEEPS COMING? SLEEP DOCTOR'), draw: c => { c.fillStyle = '#1b1e24'; c.font = '64px Anton'; c.fillText(L2('NEEND REPORT', 'SLEEP REPORT'), 50, 100); c.fillStyle = '#3060c0'; c.fillRect(50, 120, 600, 6); c.strokeStyle = '#3060c0'; c.lineWidth = 9; c.beginPath(); for (let i = 0; i <= 200; i++) { const X = 50 + i * 3, y = 330 + 90 * sin(i * .16) * (.3 + .7 * abs(sin(i * .035))); i ? c.lineTo(X, y) : c.moveTo(X, y); } c.stroke(); c.fillStyle = '#b8b4a8'; for (let i = 0; i < 7; i++) c.fillRect(50, 520 + i * 46, 380 + (i * 97) % 220, 14); } });
 /* 24. closing */
 S.end = () => (u, t) => { const Q = rm(); Q.sh.fade(0); Q.set(t, { shut: 1, br: 1, rate: 1.1, smile: .6, lamp: .25 }); const c = cam(u, 5.5, [.4, 1.0, 3.2, -.05, .15, -1.6, 42, .02], [1.4, 1.5, 5.0, 0, .20, -1.4, 42, -.02]); D3(Q.s, t, c, { ap: 2, exp: 1.15 }); return () => { say(L2('DARO MAT, SAMJHO', "DON'T FEAR IT, KNOW IT"), W / 2, H * .07, u, .4, '#4be08f', 32); }; };
-S.hook = opening(S.hook, { room: 'bed:f', d: .8, light: 1.3, face: u => ({ wide: 1, pain: .8, yell: .9 * ss(.05, .25, u) }) });
+S.hook = seq([1.65, pov], [9, from(S.hook, 1.0, 1.0)]);
 run(S);

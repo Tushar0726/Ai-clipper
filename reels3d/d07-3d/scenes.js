@@ -9,7 +9,8 @@ import { zap } from '/spine3.js';
 import { head, water } from '/head3.js';
 import { calendar, drop } from '/canal3.js';
 import { mouth, cutTonsil, stone, stGeo, stMat, germ, cloud, puff, brush, needle, finger } from '/mouth3.js';
-import { opening, hundred, big } from '/hook3.js';
+import { hundred, big } from '/hook3.js';
+import { seq, from, go } from '/start3.js';
 const { sin, cos, exp, abs, max, min, hypot, PI, sqrt } = Math, S = {};
 const say = (s, X, Y, u, a, c = '#ff4a34', z = 25) => tag(s, X, Y, back((u - a) / .25), { st: c, z });
 const ptr = (s, X, Y, p, u, a, c = '#ff4a34') => { line([[X, Y + (p[1] > Y ? 20 : -20) * Z], p], (u - a - .1) / .2, c, 2.4); say(s, X, Y, u, a, c); };
@@ -62,5 +63,5 @@ S.check = checklist({ dur: 7, at: 5.7, stamp: L2('SAVE KAR LO', 'SAVE THIS'), po
 S.fresh = () => { let C; return (u, t) => { const B = hds(); C ??= cloud(B.s, 60, [.55, .85, 1]); B.set(t, { smile: ss(.2, .8, u) }); B.h.g.rotation.set(0, .30 - .15 * u, 0); B.h.g.position.set(0, -.05, 0); C.o.visible = true; C.set(t, puff(60, t, .9 * ss(.5, 1.2, u), [0, -.6, .9], [1.4, 1.3, 1.8])); const c = cam(u, 3.5, [.8, .1, 5.4, 0, -.15, 0, 38, -.03], [-.6, .1, 4.8, 0, -.18, 0, 38, .03]); D3(B.s, t, c, { ap: 2 }); C.o.visible = false; return () => { const m = wp(0, -.6, 1.2); burst(m, u, .8, { n: 60, r: 260, c: ['#cff4ff', '#fff', '#8effe0'], d: 1.2 }); burst(m, u, 1.9, { n: 50, r: 300, c: ['#cff4ff', '#fff', '#8effe0'], d: 1.2 }); say(L2('FRESH SAANS', 'FRESH BREATH'), W / 2, H * .07, u, .7, '#8fe8ff', 36); }; }; };
 /* 22. follow + healthy throat + disclaimer */
 S.end = () => (u, t) => { const B = mo(); B.set(t, { st: [0, 0, 0, 0, 0, 0] }); const c = u < 3.5 ? cam(u, 3.5, [-1.2, .5, 5.8, 0, .25, -.3, 40, .03], [.9, .5, 6.0, 0, .30, -.3, 40, -.02]) : cam(u - 3.5, 4.5, [.9, .5, 6.0, 0, .30, -.3, 40, -.02], [-1.0, .6, 6.4, 0, .30, -.3, 40, .02]); D3(B.s, t, c, { ap: 2 }); return () => follow(u, t, .4); };
-S.hook = opening(S.hook, { room: 'bath:f', d: 1.0, face: u => ({ wide: 1, sad: .6, pain: .3 }), arms: (h, V, u) => { const k = ss(.0, .25, u); h.arm('R', V(mix(-1.6, -.75, k), mix(-2.6, -.95, k), 1.25), V(-1, -.6, 0), V(.9, .35, .15)); } });
+S.hook = seq([1.45, () => (u, t) => { const B = mo(); B.set(t, { st: [1.1, u > .72 ? .001 : 1.4, .9, 1, .9, 1], hot: .2 }, ss(.0, .5, u) * .7); const f = B.F[1], v = u - .72, e = cl(v / .55); f.visible = v > 0; f.position.set(mix(.72, .18, e), mix(-.2, -.12, e) + .25 * sin(PI * e), mix(-1.0, 2.55, e * e)); f.scale.setScalar(.10 + .12 * e); f.rotation.set(v * 9, v * 6, 0); const q = ss(.05, .66, u), b = ss(.70, 1.0, u), z = mix(8.4, 1.9, q * q) + 1.9 * b, c = cam(0, 1, [mix(1.6, .55, q) - .4 * b, mix(.9, -.05, q), z, .5 * q - .4 * b, -.12 * q, -.9, 44, 0], [0, 0, 0, 0, 0, 0, 44, 0], jolt(u - .72, .08)); go(B.s, 'bath:p', t, c, { ap: 2, glow: .4 }); f.visible = false; return () => { if (v > 0) burst(wp(.7, -.2, -1), u, .72, { n: 30, r: 150, c: ['#fff4c0', '#e8d070'] }); if (e >= 1) flash(.9 * exp(-14 * (v - .55)), '#fff6d0'); }; }], [9, from(S.hook, .75, 1.3)]);
 run(S);
