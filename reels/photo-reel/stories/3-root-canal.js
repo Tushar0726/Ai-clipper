@@ -1,56 +1,55 @@
-// Reel 3: an inflamed nerve is taken out and the canal is filled. A lens shows the inside of the tooth.
-const THROB = [0.25, 0.9, 1.55, 2.2, 3.0, 3.6, 4.2, 4.8, 5.4, 5.9], TUG = [7.5, 8.1, 8.65, 9.15], OUT_AT = 9.5;
-const lens = (t) => pop(t - 2.4, 0.5) * (1 - ss(12.2, 12.5, t));
+// plates: molar-whole.jpg molar-cut.jpg
+// Reel 3: a molar's two sore nerves are pulled out and its canals filled. The gum and bone open up to show the roots.
+molars({ 3: { f: [78, 800], s: 1.15, x: 60, w: 170, top: 540, gum: 960 }, [L]: { f: [556, 838], s: 1.7, x: 574, w: 298, top: 512, gum: 1000 }, [R]: { f: [1082, 800], s: 1.15, x: 1056, w: 180, top: 530, gum: 980 } });
+const THROB = [0.25, 0.9, 1.55, 2.2, 3.0, 3.6, 4.2, 4.8, 5.4, 5.9], TUG = [7.5, 8.1, 8.65, 9.15, 9.5], OUT = [8.65, 9.5], PIT = [545, 640];
+const ROOT = [{ p: [[368, 1106], [372, 1180], [384, 1330], [402, 1452]], w: [36, 31, 20, 6], r: 41 }, { p: [[668, 1104], [660, 1190], [654, 1360], [662, 1506]], w: [44, 37, 23, 6], r: 48 }];
+const at = (r, u) => { const v = clamp(u) * 3, i = Math.min(2, Math.floor(v)), f = v - i, P = (j) => r.p[Math.max(0, Math.min(3, j))], c = (a, b, d, e) => 0.5 * (2 * b + (d - a) * f + (2 * a - 5 * b + 4 * d - e) * f * f + (3 * b - a - 3 * d + e) * f ** 3); return [c(P(i - 1)[0], P(i)[0], P(i + 1)[0], P(i + 2)[0]), c(P(i - 1)[1], P(i)[1], P(i + 1)[1], P(i + 2)[1]), lerp(r.w[i], r.w[i + 1], f)]; };
+const canal = (r, k = 1, a = 0, b = 1) => { const p = new Path2D(); for (let i = 0; i <= 30; i++) { const [x, y, w] = at(r, lerp(a, b, i / 30)); p[i ? 'lineTo' : 'moveTo'](x - w * k, y); } for (let i = 30; i >= 0; i--) { const [x, y, w] = at(r, lerp(a, b, i / 30)); p.lineTo(x + w * k, y); } p.closePath(); return p; };
 const SCENE = {
-  end: 13.3, marks: [2.4, 6.3, 7.4, 9.5, 10.3, 12.0],
-  cam: { z: [[0, 1.75], [0.25, 2.15], [2.3, 2.25], [2.8, 1.62], [6.2, 1.7], [9.4, 1.78], [9.6, 1.55], [12.1, 1.55], [12.6, 1.9]], x: [[0, 600], [2.3, 590], [2.8, 620], [12.1, 620], [12.6, 610]], y: [[0, 1100], [2.3, 1100], [2.8, 1335], [12.1, 1335], [12.6, 1090]] },
-  shake: (t) => (t < 6.3 ? 11 * pulses(t, THROB) : 9 * pulses(t, TUG) + 14 * pulses(t, [OUT_AT], 5)),
+  end: 13.3, ownWire: true, wide: [574, 574, 0.96, 1.0, 960], marks: [2.4, 6.3, 7.4, 8.65, 9.5, 10.3, 12.0],
+  cam: { z: [[0, 1.12], [0.25, 1.32], [2.3, 1.4], [2.8, 1.12], [6.2, 1.2], [8.5, 1.3], [9.4, 1.34], [9.6, 1.12], [10.6, 1.25], [12.1, 1.22], [12.6, 1.3]], x: [[0, 570], [2.3, 565], [2.8, 560], [7.4, 545], [8.6, 530], [9.0, 590], [9.6, 570], [12.6, 565]], y: [[0, 850], [2.3, 850], [2.8, 1060], [6.2, 1090], [9.4, 1120], [9.6, 1020], [10.6, 1110], [12.1, 1100], [12.6, 860]] },
+  shake: (t) => (t < 6.3 ? 11 * pulses(t, THROB) : 9 * pulses(t, TUG) + 14 * pulses(t, OUT, 5)),
   feel(t, i) {
-    const y = idle(t, i), n = off(i), hero = i === L, look = i < L ? 1 : -1; let m;
-    if (t < 6.3) { const h = pulses(t, THROB, 5); m = hero ? mood(h > 0.3 ? 'scream' : 'sad', { tear: 1, ly: t > 2.4 ? 0.8 : 0 }) : mood(h > 0.5 && n > 0.6 ? 'fear' : 'ooh', { lx: look * 0.95 }); y.lift += 30 * h * (hero ? 1 : 0.25 * n); y.lean += hero ? 3 * Math.sin(t * 71) * h : -look * 9 * h * n; y.warm = hero ? 0.35 + 0.9 * h : 0; y.sq = hero ? -0.05 * h : 0; }
-    else if (t < 7.4) { m = mood('look', { ly: hero ? -1 : -0.2, lx: hero ? 0.2 : look * 0.8 }); y.lift += 8; }
-    else if (t < OUT_AT) { const h = pulses(t, TUG, 5); m = hero ? mood('wince', { mh: 14 + 8 * h, tear: 0 }) : mood(i % 2 ? 'ooh' : 'fear', { lx: look * 0.95 }); y.lift += hero ? 42 * h : 0; y.sq = hero ? -0.06 * h : 0; y.lean += hero ? 2 * Math.sin(t * 77) : 0; y.warm = hero ? 0.4 : 0; }
-    else if (t < 10.3) { m = mood(hero ? 'grin' : 'look', { eye: 1.2, ly: -0.7, mh: 18, lx: hero ? 0 : look * 0.5 }); y.lift += 18 * Math.exp(-3 * (t - OUT_AT)) * Math.abs(Math.sin((t - OUT_AT) * 12)); }
+    const y = idle(t, i), hero = i === L, look = i < L ? 1 : -1; let m; y.lift *= 0.6;
+    if (t < 6.3) { const h = pulses(t, THROB, 5); m = hero ? mood(h > 0.3 ? 'scream' : 'sad', { tear: 1, ly: t > 2.4 ? 0.8 : 0 }) : mood(h > 0.5 ? 'fear' : 'ooh', { lx: look * 0.95 }); y.lift += 22 * h * (hero ? 1 : 0.2); y.lean += hero ? 4 * Math.sin(t * 71) * h : -look * 8 * h; y.warm = hero ? 0.5 + 1.1 * h : 0; y.sq = hero ? 0.03 * h : 0; }
+    else if (t < 7.4) { m = mood('look', { ly: hero ? -1 : -0.2, lx: hero ? 0 : look * 0.8 }); y.lift += 5; }
+    else if (t < 9.5) { const h = pulses(t, TUG, 5), won = t > 8.65 && t < 8.95; m = hero ? mood(won ? 'ooh' : 'wince', { mh: 14 + 8 * h, tear: 0 }) : mood(i % 2 ? 'ooh' : 'fear', { lx: look * 0.95 }); y.lift += hero ? 30 * h : 0; y.lean += hero ? 3 * Math.sin(t * 77) : 0; y.warm = hero ? 0.5 : 0; }
+    else if (t < 10.3) { m = mood(hero ? 'grin' : 'look', { eye: 1.2, ly: -0.7, mh: 18, lx: hero ? 0 : look * 0.5 }); y.lift += 18 * Math.exp(-3 * (t - 9.5)) * Math.abs(Math.sin((t - 9.5) * 12)); }
     else if (t < 12) { m = hero ? mood('hope', { ly: 0.8, blush: 1.3 }) : mood('smile', { lx: look * 0.95 }); }
-    else { m = mood(hero ? 'relief' : 'grin', { lx: look * 0.9 }); y.sq = hero ? 0.05 * Math.sin(ss(12, 13, t) * 3.14) : 0; }
+    else { m = mood(hero ? 'relief' : 'grin', { lx: look * 0.9 }); y.sq = hero ? 0.03 * Math.sin(ss(12, 13, t) * 3.14) : 0; }
     return { m, y };
   },
+  open: (t) => ss(2.35, 2.75, t) * (1 - ss(12.05, 12.5, t)),
+  opts(t) { const o = this.open(t); return { ring: () => 3.001 + 0.999 * o }; },
   fx(t) {
-    THROB.filter((p) => p < 2.4).forEach((p, j) => { const [X, Y] = crown(L, 0, 60); bolts(t, p, X, Y - 60, 5, 1.05, j); impact(...crown(L, 62, 150), pop(t - p, 0.28) * (1 - ss(0.35, 0.55, t - p)) * (t >= p && t < p + 0.6 ? 0.8 : 0), j + 2); });
-    const k = lens(t); if (k > 0.01) this.lens(t, k);
-    if (t > 12.1) hearts(t, 12.15, 7);
+    const beat = pulses(t, THROB, 5), o = this.open(t), K = C.z * 1.5;
+    if (t < 6.4) photoSpace(() => { const g = cx.createRadialGradient(574, 930, 10, 574, 930, 330); g.addColorStop(0, `rgba(255,20,30,${0.2 + 0.4 * beat})`); g.addColorStop(1, 'rgba(255,20,30,0)'); cx.fillStyle = g; cx.globalCompositeOperation = 'multiply'; cx.fillRect(200, 560, 760, 760); });
+    if (o > 0.01) { cx.save(); cx.globalAlpha = o; photoSpace(() => this.roots(t, beat)); cx.restore(); }
+    THROB.forEach((p, j) => { if (p < 2.4) { const [X, Y] = S(574, 560); bolts(t, p, X, Y, 6, 1.15, j); impact(...S(574 + (j % 2 ? 190 : -190), 1010), pop(t - p, 0.28) * (1 - ss(0.35, 0.55, t - p)) * (t >= p && t < p + 0.6 ? 0.95 : 0), j + 2); } else { const r = ROOT[j % 2]; bolts(t, p, ...S(r.p[1][0] + (j % 2 ? 130 : -130), r.p[1][1] + 60), 3, 0.95, j + 8); } });
+    if (t > 6.4 && t < 9.75) [0, 1].forEach((n) => { const a = [6.45, 8.72][n], b = OUT[n]; if (t < a || t > b + 0.3) return; const r = ROOT[n], dip = ss(a, a + (n ? 0.32 : 0.9), t), tug = pulses(t, TUG, 6), up = ss(b, b + 0.16, t); // turning file: into the crown, then on into the canal
+      photoSpace(() => { const dy = -520 * (1 - dip) - 60 * tug - 760 * up; this.file(PIT[0] + (n ? 14 : -14), PIT[1] + dy + 26, t, n, 0, 1); cx.save(); cx.beginPath(); cx.rect(0, 1100, 1152, 700); cx.clip(); const L2 = clamp(dip * 1.6 - 0.6) * 0.5; if (L2 > 0 && up < 0.5) { const [x, y] = at(r, Math.max(0.02, L2 - 0.1 * tug)); this.file(x, y, t, n, Math.atan2(at(r, 0.5)[0] - r.p[0][0], 260) * -1, 0.62); } cx.restore(); }); });
+    ROOT.forEach((r, n) => { const u = t - OUT[n]; if (u < 0 || u > 1.15) return; const [X, Y] = S(PIT[0], PIT[1] - 10), dx = (n ? 1 : -1) * 330 * u; cx.save(); cx.translate(X + dx, Y - 1050 * u + 1500 * u * u); cx.rotate((n ? 1 : -1) * 5 * u); const s = K * (0.9 + 1.0 * u) * (1 - ss(1.0, 1.15, u)); cx.scale(s, s); this.worm(t, null, n); cx.restore(); impact(X, Y, pop(u, 0.3) * (1 - ss(0.35, 0.6, u)) * (1.3 + 0.5 * n), 5 + n); });
+    if (t > 11.9 && t < 12.6) ROOT.forEach((r) => twinkle(t, ...S(...at(r, 0.4)), 120 * C.z, 8)); if (t > 12.1) hearts(t, 12.15, 8);
   },
-  lens(t, k) {
-    const X = 540, Y = 1330, Rr = 330, [tx, ty] = S(...D(L, 561, 1300));
-    cx.save(); cx.globalAlpha = 0.9 * k; const p = new Path2D(); p.moveTo(tx - 26, ty); p.lineTo(X - 190, Y - 250); p.lineTo(X + 190, Y - 250); p.lineTo(tx + 26, ty); p.closePath(); const lg = cx.createLinearGradient(0, ty, 0, Y - 250); lg.addColorStop(0, 'rgba(255,255,255,.75)'); lg.addColorStop(1, 'rgba(255,255,255,.12)'); cx.fillStyle = lg; cx.fill(p); cx.restore();
-    at2(X, Y, 0, k, () => {
-      cx.save(); shadow(50, 26, 0.7); cx.fillStyle = '#e9b981'; ell(0, 0, Rr, Rr); cx.fill(); cx.restore(); cx.save(); ell(0, 0, Rr, Rr); cx.clip();
-      // dentine with fine tubules running into the canal
-      const d = cx.createLinearGradient(-Rr, 0, Rr, 0); for (const [o, c] of [[0, '#f7ead2'], [0.1, '#fff8ea'], [0.17, '#f0cf98'], [0.38, '#e2b06c'], [0.62, '#e2b06c'], [0.83, '#f0cf98'], [0.9, '#fff8ea'], [1, '#f0e2c8']]) d.addColorStop(o, c); cx.fillStyle = d; cx.fillRect(-Rr, -Rr, Rr * 2, Rr * 2);
-      cx.lineWidth = 2; for (let i = 0; i < 74; i++) { const y0 = -Rr + i * 9.2, s = i % 2 ? 1 : -1; cx.strokeStyle = `rgba(150,92,40,${0.1 + 0.14 * rand(i)})`; cx.beginPath(); cx.moveTo(s * 250, y0 - 36); cx.quadraticCurveTo(s * 160, y0 + 8, s * 84, y0 + 4); cx.stroke(); }
-      const wall = (y) => 92 - 26 * ss(-330, 330, y) + 5 * Math.sin(y / 41), canal = new Path2D(); for (let y = -340; y <= 340; y += 10) canal[y === -340 ? 'moveTo' : 'lineTo'](-wall(y), y); for (let y = 340; y >= -340; y -= 10) canal.lineTo(wall(y), y); canal.closePath();
-      const sore = t < OUT_AT ? 1 : 1 - ss(9.6, 10.4, t), beat = pulses(t, THROB, 5); cx.save(); cx.shadowColor = `rgba(230,20,30,${0.9 * sore})`; cx.shadowBlur = 60 + 50 * beat; cx.fillStyle = sore > 0.5 ? '#8a1220' : '#5a2f1c'; cx.fill(canal); cx.fill(canal); cx.restore();
-      cx.save(); cx.clip(canal); const cg = cx.createLinearGradient(-95, 0, 95, 0); cg.addColorStop(0, sore > 0.5 ? '#4d0812' : '#4a2413'); cg.addColorStop(0.5, sore > 0.5 ? '#b32434' : '#8b5433'); cg.addColorStop(1, sore > 0.5 ? '#4d0812' : '#4a2413'); cx.fillStyle = cg; cx.fillRect(-100, -340, 200, 680);
-      if (t > 9.75 && t < 11) for (let i = 0; i < 34; i++) { const v = (t * 1.5 + rand(i)) % 1, a = ss(9.75, 9.95, t) * (1 - ss(10.6, 10.95, t)); bubble((rand(i + 4) - 0.5) * 130, 340 - 700 * v, 7 + 13 * rand(i + 8), a); }
-      if (t > 10.7) { const top = lerp(345, -345, ss(10.8, 11.9, t)), f = cx.createLinearGradient(-90, 0, 90, 0); f.addColorStop(0, '#d9603f'); f.addColorStop(0.35, '#ffb294'); f.addColorStop(0.6, '#fb8a68'); f.addColorStop(1, '#c04c31'); cx.fillStyle = f; cx.beginPath(); cx.moveTo(-100, 350); cx.lineTo(-100, top); cx.quadraticCurveTo(0, top - 34 + 10 * Math.sin(t * 30), 100, top); cx.lineTo(100, 350); cx.fill(); cx.globalAlpha = 0.5; cx.fillStyle = '#fff'; cx.fillRect(-46, top + 10, 13, 700); cx.globalAlpha = 1; }
-      cx.restore();
-      if (t < OUT_AT) this.nerve(0, 30 + (t > 7.4 ? -50 * pulses(t, TUG, 6) : 0), 1 + 0.13 * beat, t);
-      if (t > 6.4) { // endodontic file, turning
-        const down = t < OUT_AT ? lerp(-760, -150, ss(6.45, 7.4, t)) - 58 * pulses(t, TUG, 6) : lerp(-150, -900, ss(OUT_AT, OUT_AT + 0.18, t)); cx.save(); cx.translate(5 * Math.sin(t * 40), down); const s = cx.createLinearGradient(-16, 0, 16, 0); s.addColorStop(0, '#5a6067'); s.addColorStop(0.35, '#ffffff'); s.addColorStop(0.7, '#9aa1a9'); s.addColorStop(1, '#474c52'); cx.fillStyle = s; shadow(14, 6); cx.beginPath(); cx.moveTo(-17, -600); cx.lineTo(17, -600); cx.lineTo(4, 170); cx.lineTo(0, 184); cx.lineTo(-4, 170); cx.fill(); noShadow(); cx.strokeStyle = 'rgba(50,56,62,.75)'; cx.lineWidth = 4; for (let i = 0; i < 26; i++) { const y = -600 + ((i * 30 + t * 160) % 760), w = lerp(17, 5, (y + 600) / 770); cx.beginPath(); cx.moveTo(-w, y + 9); cx.lineTo(w, y - 9); cx.stroke(); } cx.restore();
-      }
-      const v = cx.createRadialGradient(0, 0, Rr * 0.62, 0, 0, Rr); v.addColorStop(0, 'rgba(60,10,0,0)'); v.addColorStop(1, 'rgba(60,10,0,.45)'); cx.fillStyle = v; cx.fillRect(-Rr, -Rr, Rr * 2, Rr * 2); cx.globalAlpha = 0.35; cx.fillStyle = '#fff'; cx.rotate(-0.6); ell(-30, -262, 170, 30); cx.fill(); cx.restore();
-      for (const [c, w] of [['#8d949c', 34], ['#f2f5f8', 22], ['#b4bbc3', 9]]) { cx.strokeStyle = c; cx.lineWidth = w; ell(0, 0, Rr + 8, Rr + 8); cx.stroke(); }
+  roots(t, beat) {
+    cx.save(); { const p = new Path2D(); p.moveTo(200, 1700); for (let x = 200; x <= 900; x += 20) p.lineTo(x, 1100 + 5 * Math.sin(x / 31)); p.lineTo(900, 1700); cx.clip(p); } // everything stays behind the lip of the gum
+    ROOT.forEach((r, n) => {
+      const gone = t > OUT[n], sore = 1 - ss(OUT[n] + 0.1, OUT[n] + 0.8, t), full = canal(r, 1.12); cx.save(); cx.shadowColor = `rgba(255,0,20,${0.95 * sore})`; cx.shadowBlur = (26 + 40 * beat) * C.z; cx.fillStyle = sore > 0.5 ? '#6d0a16' : '#6b4024'; cx.fill(full); if (sore > 0.2) cx.fill(full); cx.restore();
+      cx.save(); cx.clip(full); const [x0] = at(r, 0.3), g = cx.createLinearGradient(x0 - 46, 0, x0 + 46, 0); for (const [o, c] of sore > 0.5 ? [[0, '#3a040b'], [0.5, '#96192a'], [1, '#4b0710']] : [[0, '#3f2210'], [0.5, '#a06a40'], [1, '#54301a']]) g.addColorStop(o, c); cx.fillStyle = g; cx.fillRect(0, 1000, 1152, 600);
+      if (t > 9.75 && t < 11) for (let i = 0; i < 22; i++) { const v = (t * 1.4 + rand(i + n * 40)) % 1, [x, y, w] = at(r, 1 - v); bubble(x + (rand(i + 4) - 0.5) * w * 1.6, y, 3.5 + 6 * rand(i + 8), ss(9.75, 9.95, t) * (1 - ss(10.6, 10.95, t))); }
+      const f = ss(10.8 + 0.25 * n, 11.75 + 0.15 * n, t); if (f > 0) { const p = canal(r, 1.12, 1 - f, 1), h = cx.createLinearGradient(x0 - 44, 0, x0 + 44, 0); for (const [o, c] of [[0, '#c65432'], [0.35, '#ffb89c'], [0.6, '#fb8f6c'], [1, '#b8472b']]) h.addColorStop(o, c); cx.fillStyle = h; cx.fill(p); const [x, y, w] = at(r, 1 - f); cx.fillStyle = '#ffcdb8'; ell(x, y, w * 1.12, 8); cx.fill(); }
+      const sides = new Path2D(); for (const q of [-1, 1]) for (let i = 1; i <= 30; i++) { const [x, y, w] = at(r, i / 30); sides[i > 1 ? 'lineTo' : 'moveTo'](x + q * w * 1.12, y); } cx.strokeStyle = 'rgba(30,8,0,.45)'; cx.lineWidth = 7; cx.stroke(sides); cx.restore(); cx.strokeStyle = 'rgba(255,238,205,.5)'; cx.lineWidth = 2; cx.stroke(sides); // no line across the open top
+      if (!gone) this.worm(t, r, n, beat);
     });
-    if (t < 6.3) THROB.filter((p) => p > 2.4).forEach((p, j) => { bolts(t, p, X + (j % 2 ? 190 : -190), Y - 60, 3, 0.95, j + 8); });
-    if (t >= OUT_AT) { const u = t - OUT_AT; if (u < 1.15) { this.nerve(540 + 330 * u, 1330 - 1500 * u + 1050 * u * u, 1 + 1.3 * u, t, u * 7, true); impact(540, 1000, pop(u, 0.3) * (1 - ss(0.35, 0.6, u)) * 1.7, 5); } }
-    if (t > 11.9) twinkle(t, X, Y, 250 * k, 10);
+    { const g = cx.createLinearGradient(0, 1094, 0, 1150); g.addColorStop(0, 'rgba(50,4,4,.75)'); g.addColorStop(1, 'rgba(50,4,4,0)'); cx.fillStyle = g; for (const r of ROOT) cx.fill(canal(r, 1.12)); } cx.restore();
   },
-  nerve(x, y, k, t, a = 0, free = false) { // the sore nerve, with roots that wriggle
-    at2(x, y, a, k, () => {
-      const scared = t > 6.6, wr = (s, l, w, ph) => { cx.lineWidth = w; cx.beginPath(); cx.moveTo(s * 14, 40); for (let i = 1; i <= 8; i++) cx.lineTo(s * (14 + 9 * i * 0.4) + (6 + i * 1.4) * Math.sin(t * 9 + i * 0.9 + ph), 40 + l * i / 8); cx.stroke(); }; cx.lineCap = cx.lineJoin = 'round'; cx.save(); cx.shadowColor = 'rgba(255,40,50,.95)'; cx.shadowBlur = 34;
-      for (const [c, d] of [['#8f0f1f', 0], ['#ff5a62', -5]]) { cx.strokeStyle = c; for (const [s, l, w, ph] of [[-1, 190, 17, 0], [1, 200, 17, 2], [0, 235, 19, 4]]) wr(s, l, w + d * 1.6, ph); if (!free) { cx.lineWidth = 26 + d * 2; cx.beginPath(); cx.moveTo(0, -40); cx.quadraticCurveTo(14 * Math.sin(t * 8), -170, 0, -330); cx.stroke(); } } cx.restore();
-      shadow(20, 8); cx.fillStyle = lit(66, '#ffb0a8', '#f7424f', '#a80f24'); cx.beginPath(); for (let i = 0; i <= 40; i++) { const n = i / 40 * 6.283, r = 62 + 3.5 * Math.sin(n * 5 + t * 7); cx.lineTo(Math.cos(n) * r, Math.sin(n) * r * 1.08); } cx.fill(); noShadow(); cx.save(); cx.translate(0, -4); cx.scale(0.86, 0.86); drawFace(scared ? mood('fear', { tear: 1, mh: 20, eye: 1.2, wob: 5 }) : mood('push', { mh: 15, mw: 18, sm: -4, grit: 1, wob: 4, bt: -0.6 }), t, 4); cx.restore();
-    });
-  },
+  worm(t, r, n, beat = 0) { // a nerve: tapering body with little branches, and a face at the top
+    const tug = r && t > 7.4 && ((n === 0 && t < 8.65) || (n === 1 && t > 8.8)) ? pulses(t, TUG, 6) : 0, pts = []; for (let i = 0; i <= 22; i++) { const u = 0.2 + 0.78 * i / 22, wv = Math.sin(t * 9 + i * 0.7 + n * 2); if (r) { const [x, y, w] = at(r, u - 0.12 * tug * (1 - i / 30)); pts.push([x + wv * w * 0.22, y, w * 0.62 * (1 + 0.16 * beat)]); } else pts.push([wv * (3 + i * 0.9), i * 11, lerp(20, 4, i / 22)]); }
+    const body = (k) => { const p = new Path2D(); pts.forEach(([x, y, w], i) => p[i ? 'lineTo' : 'moveTo'](x - w * k, y)); for (let i = pts.length - 1; i >= 0; i--) p.lineTo(pts[i][0] + pts[i][2] * k, pts[i][1]); p.closePath(); return p; };
+    cx.save(); cx.lineCap = cx.lineJoin = 'round'; cx.shadowColor = 'rgba(255,50,60,.9)'; cx.shadowBlur = 18 * C.z; cx.fillStyle = '#c4142a'; cx.fill(body(1)); cx.shadowBlur = 0; cx.fillStyle = '#ff6a6e'; cx.save(); cx.translate(-3, 0); cx.fill(body(0.45)); cx.restore(); cx.strokeStyle = 'rgba(255,205,190,.7)'; cx.lineWidth = 2.4; cx.beginPath(); pts.forEach(([x, y], i) => cx[i ? 'lineTo' : 'moveTo'](x + 3 * Math.sin(i * 1.7), y)); cx.stroke();
+    const [hx, hy] = pts[0], q = (r ? r.r : 46) * (1 + 0.1 * beat), sc = t > 6.6; cx.translate(hx, hy); for (const s of [-1, 1]) { cx.strokeStyle = '#c4142a'; cx.lineWidth = 9; cx.beginPath(); cx.moveTo(s * q * 0.8, 4); cx.quadraticCurveTo(s * q * 1.35, sc ? -20 : 14, s * q * 1.4, (sc ? -38 : -8) + 6 * Math.sin(t * 14 + s)); cx.stroke(); }
+    shadow(12, 6); cx.fillStyle = lit(q, '#ffb9b0', '#f5434f', '#a30d22'); cx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, e = q * (1 + 0.05 * Math.sin(a * 5 + t * 7)); cx.lineTo(Math.cos(a) * e, Math.sin(a) * e); } cx.fill(); noShadow(); cx.scale(q / 74, q / 74); cx.translate(0, -4); drawFace(sc ? mood('fear', { tear: 1, mh: 20, eye: 1.2, wob: 5 }) : mood('push', { mh: 15, mw: 20, sm: n ? 8 : -4, grit: n ? 0 : 1, wob: 4, bt: -0.7 }), t, 4 + n); cx.restore(); },
+  file(x, y, t, n, a, k) { cx.save(); cx.translate(x + 2.5 * Math.sin(t * 40), y); cx.rotate(a); cx.scale(k, k); const s = cx.createLinearGradient(-15, 0, 15, 0); for (const [o, c] of [[0, '#50565d'], [0.35, '#ffffff'], [0.7, '#98a0a8'], [1, '#41464c']]) s.addColorStop(o, c); shadow(14, 6); cx.fillStyle = s; cx.beginPath(); cx.moveTo(-15, -330); cx.lineTo(15, -330); cx.lineTo(5, -10); cx.lineTo(0, 4); cx.lineTo(-5, -10); cx.fill(); noShadow(); cx.strokeStyle = 'rgba(40,46,52,.75)'; cx.lineWidth = 3.5; for (let i = 0; i < 13; i++) { const v = -325 + ((i * 25 + t * 160) % 318), w = lerp(15, 5, (v + 330) / 325); cx.beginPath(); cx.moveTo(-w, v + 8); cx.lineTo(w, v - 8); cx.stroke(); }
+    if (k === 1) { shadow(20, 12); const g = cx.createLinearGradient(-46, 0, 46, 0), c = n ? ['#8a1420', '#ff6a72', '#c91d30'] : ['#0b4f8c', '#6fc6ff', '#1f7fd0']; g.addColorStop(0, c[0]); g.addColorStop(0.35, c[1]); g.addColorStop(1, c[2]); cx.fillStyle = g; cx.beginPath(); cx.roundRect(-44, -520, 88, 200, 24); cx.fill(); noShadow(); cx.fillStyle = 'rgba(0,0,0,.22)'; for (let i = 0; i < 6; i++) cx.fillRect(-44, -500 + i * 28, 88, 9); cx.fillStyle = 'rgba(255,255,255,.5)'; cx.fillRect(-28, -505, 9, 165); } cx.restore(); },
 };
 function renderAt(t) { scene(t, SCENE); }

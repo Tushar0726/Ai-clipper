@@ -1,9 +1,10 @@
-// Reel 5: sugar germs dig a hole; it is drilled clean, filled and hardened with blue light.
-T[R].f = [727, 1086]; T[R].s = 0.98; // room for the hole above the face
-const DIG = [0.35, 0.75, 1.15, 1.5, 1.8, 2.05, 2.3], HX = 730, HY = 982, hole = () => S(...D(R, HX, HY)), CURE = [9.7, 11.0];
+// plates: molar-top.jpg molar-top.jpg
+// Reel 5: sugar germs dig a hole in a molar's chewing surface; it is drilled clean, filled and hardened with blue light.
+molars({ [L]: { f: [80, 1060], s: 1.15, x: 60, w: 150, top: 720, gum: 1180 }, [R]: { f: [545, 1150], s: 1.5, x: 541, w: 298, top: 673, gum: 1305 }, 6: { f: [1040, 1150], s: 1.15, x: 1020, w: 145, top: 735, gum: 1330 } });
+const DIG = [0.35, 0.75, 1.15, 1.5, 1.8, 2.05, 2.3], HX = 528, HY = 880, hole = () => S(...D(R, HX, HY)), CURE = [9.7, 11.0];
 const SCENE = {
-  end: 12.9, marks: [2.6, 4.7, 5.6, 7.9, 8.5, 9.7, 11.0, 12.0],
-  cam: { z: [[0, 1.8], [0.3, 2.2], [2.4, 2.35], [2.8, 1.95], [4.6, 1.9], [5.5, 2.0], [7.7, 2.5], [8.0, 2.05], [9.6, 2.1], [10.9, 2.25], [11.3, 1.9], [12.6, 1.95]], x: [[0, 690], [12, 700]], y: [[0, 1065], [2.4, 1045], [2.8, 1060], [5.6, 1040], [7.7, 1035], [8.2, 1050], [12, 1060]] },
+  end: 12.9, ownWire: true, wide: [560, 560, 0.96, 1.0, 960], marks: [2.6, 4.7, 5.6, 7.9, 8.5, 9.7, 11.0, 12.0],
+  cam: { z: [[0, 1.0], [0.3, 1.2], [2.4, 1.32], [2.8, 1.1], [4.6, 1.12], [5.5, 1.15], [7.7, 1.5], [8.0, 1.2], [9.6, 1.25], [10.9, 1.35], [11.3, 1.1], [12.6, 1.14]], x: [[0, 545], [12, 550]], y: [[0, 960], [2.4, 950], [2.8, 960], [5.6, 940], [7.7, 920], [8.2, 940], [12, 970]] },
   shake: (t) => 9 * pulses(t, DIG) + (t > 5.65 && t < 7.75 ? 3.4 : 0) + 8 * pulses(t, [8.5]),
   feel(t, i) {
     const y = idle(t, i), n = off(i, R), hero = i === R, look = i < R ? 1 : -1; let m;
@@ -18,8 +19,8 @@ const SCENE = {
     return { m, y };
   },
   fx(t) {
-    const [X, Y] = hole(), k = C.z, grow = t < 2.6 ? DIG.reduce((s, d) => s + pop(t - d, 0.25), 0) / DIG.length : 1, clean = ss(5.8, 7.6, t), full = pop(t - 8.5, 0.45), a = T[R].f && -0.12 + C.r;
-    if (grow > 0.02) at2(X, Y, a, k * (0.25 + 0.75 * grow), () => { // brown rim, dark pit, then clean dentine, then filling
+    const [X, Y] = hole(), k = C.z * 1.75, grow = t < 2.6 ? DIG.reduce((s, d) => s + pop(t - d, 0.25), 0) / DIG.length : 1, clean = ss(5.8, 7.6, t), full = pop(t - 8.5, 0.45), a = C.r;
+    if (grow > 0.02) at2(X, Y, a, k * 1.15 * (0.25 + 0.75 * grow), () => { cx.scale(1.15, 0.82); // brown rim, dark pit, then clean dentine, then filling
       const rim = cx.createRadialGradient(0, 0, 16, 0, 0, 54); rim.addColorStop(0, `rgba(70,34,8,${0.85 * (1 - clean)})`); rim.addColorStop(0.5, `rgba(120,72,20,${0.45 * (1 - clean)})`); rim.addColorStop(1, 'rgba(120,72,20,0)'); cx.fillStyle = rim; ell(0, 0, 54, 46); cx.fill();
       const p = new Path2D(); for (let i = 0; i <= 40; i++) { const n = i / 40 * 6.283, r = 1 + (0.13 * Math.sin(n * 3 + 1) + 0.08 * Math.sin(n * 7)) * (1 - 0.7 * clean); p.lineTo(Math.cos(n) * 31 * r, Math.sin(n) * 24 * r); } p.closePath();
       if (full < 1) { cx.fillStyle = '#1a0a04'; cx.fill(p); cx.globalAlpha = clean; cx.fillStyle = '#d8a869'; cx.fill(p); cx.globalAlpha = 1; cx.save(); cx.clip(p); const g = cx.createLinearGradient(0, -24, 0, 26); g.addColorStop(0, 'rgba(20,6,0,.85)'); g.addColorStop(0.55, 'rgba(60,24,4,.25)'); g.addColorStop(1, clean > 0.5 ? 'rgba(255,238,205,.7)' : 'rgba(150,90,40,.35)'); cx.fillStyle = g; cx.fillRect(-50, -40, 100, 80); cx.restore(); cx.strokeStyle = 'rgba(255,250,238,.6)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 28, 0.5, 2.6); cx.stroke(); }

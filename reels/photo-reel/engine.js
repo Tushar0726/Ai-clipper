@@ -48,7 +48,7 @@ float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 vec3 photo(vec2 q){
   vec2 uv = q / vec2(${PW}., ${PH}.); float k = 0., f = 0.;
   for (int i=0;i<10;i++){ float d = length((q-br[i].xy)*vec2(1.,1.25)); k = max(k, br[i].z*(1.-smoothstep(60.*rad,74.*rad,d))); f += br[i].w*exp(-d*d/2600.); }
-  if (br[0].z > 1.5) k = 1.; // the whole row already wears the pink rings
+  if (br[0].z > 3.) k = br[0].z-3.; else if (br[0].z > 1.5) k = 1.; // the whole second plate; 3 to 4 dissolves into it
   vec3 c = clamp(mix(cubic(bare, uv).rgb, cubic(chain, uv).rgb, k), 0., 1.);
   for (int i=0;i<10;i++) if (tint[i].w > 0.) { float w = tint[i].w*(1.-smoothstep(66.,76.,length((q-br[i].xy)*vec2(1.,1.25))))*smoothstep(.05,.16,c.b-c.g)*smoothstep(.25,.45,c.r); c = mix(c, clamp(tint[i].rgb*(.25+c.r*.82) + smoothstep(.55,.95,c.g)*.55, 0., 1.), w); }
   return c + f*vec3(1.,.55,.8)*.7;
@@ -94,7 +94,7 @@ for (const [ty, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { co
 gl.linkProgram(prog); gl.useProgram(prog);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
 const U = (n) => gl.getUniformLocation(prog, n), tex = (unit, name) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.uniform1i(U(name), unit); };
-tex(2, 'edges'); { const e = new Float32Array(PH * 4); for (let y = 0; y < PH; y++) { e[y * 4] = edge(y, 1); e[y * 4 + 1] = edge(y, 2); } gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 1, PH, 0, gl.RGBA, gl.FLOAT, e); }
+tex(2, 'edges'); { const e = new Float32Array(PH * 4); for (let y = 0; y < PH; y++) { e[y * 4] = window.ASSETS.molar ? -5000 : edge(y, 1); e[y * 4 + 1] = window.ASSETS.molar ? -5000 : edge(y, 2); } gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 1, PH, 0, gl.RGBA, gl.FLOAT, e); }
 const load = async (unit, name) => { const im = new Image(); im.src = window.ASSETS[name]; await im.decode(); tex(unit, name); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); return im; };
 
 // ---------- faces, drawn in the photo's own style ----------
