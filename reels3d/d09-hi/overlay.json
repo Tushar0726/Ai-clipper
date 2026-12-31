@@ -638,5 +638,8 @@
   "hosp": "street"
  },
  "level": 1,
- "pro": 1
+ "pro": 1,
+ "subY": {
+  "hook": 640
+ }
 }

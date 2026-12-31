@@ -552,5 +552,20 @@
  },
  "level": 1,
  "hookAt": 3.9,
- "pro": 1
+ "pro": 1,
+ "subY": {
+  "hook": 640,
+  "dots": 640,
+  "brush": 640,
+  "breath": 640,
+  "repeat": 640,
+  "rotate": 640,
+  "notall": 640,
+  "symp": 640,
+  "fever": 640,
+  "pin": 640,
+  "care": 640,
+  "fresh": 640,
+  "end": 640
+ }
 }
