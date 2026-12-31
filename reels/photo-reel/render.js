@@ -6,9 +6,9 @@ const { chromium } = require('playwright');
 const FPS = 60, WORKERS = 4, [STORY, ...ARGS] = process.argv.slice(2), OUT = path.join(__dirname, 'out', STORY);
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const js = ['engine.js', `stories/${STORY}.js`].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
+  const js = ['engine.js', 'props.js', `stories/${STORY}.js`].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
   const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f)));
-  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64('bare.jpg'), chain: b64('chain.jpg'), mouth: read('mouth.json'), clock: read('clock.json') };
+  const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'), assets = { bare: b64((js.match(/^\/\/ plate: (\S+)/m) || [])[1] || 'bare.jpg'), chain: b64('chain.jpg'), mouth: read('mouth.json'), clock: read('clock.json') };
   const DURATION = (assets.clock.length - 1) / FPS;
   // One browser per worker: pages in a single browser share one software-GL process.
   const browsers = [], launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

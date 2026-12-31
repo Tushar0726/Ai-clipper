@@ -46,6 +46,25 @@ def note(at, m, g=.1, kind='pluck', d=None):
 def tune(at, step, ms, g=.1, kind='pluck'):
     for i, m in enumerate(ms):
         if m: note(at+i*step, m, g, kind)
+# ---------- pieces the stories share ----------
+def cut(name, a=0, b=None, speed=1., fi=.004, fo=.06): x = W[name][int(a*SR):int(b*SR) if b else None]; return fade(bend(x, speed if isinstance(speed, (list, tuple)) else [speed]*2), fi, fo)
+def fx(at, name, g=.4, a=0, b=None, speed=1., fi=.004, fo=.06, pan=0., kind='accents'): put(kind, at, cut(name, a, b, speed, fi, fo), g, pan)
+def voices(*v):
+    for q in v: tooth(*q)
+def laughs(t, n=8):
+    for i in range(n): popp(t+.13*i, .3, 1.2+.07*i)
+def ending(E): # joyful hops, a shine, then the follow button is tapped
+    voices((E+.05, 'babylaugh', 0, 1.3, .5), (E+.4, 'childgiggle', 1, 1.2, .44), (E+.85, 'excited', 2, 1.3, .38), (E+2.0, 'childgiggle', 0, 1.25, .42), (E+2.95, 'babylaugh', 1, 1.35, .46), (E+3.6, 'small', 0, 1.35, .34)); fx(E+.5, 'chime', .26, fi=.05, fo=1.)
+    popp(E+1.35, .7, 1.1); tooth(E+1.6, 'oh', 1, 1.35, .4); snap(E+2.63, .8); fx(E+2.67, 'ding', .28, 0, .9, fo=.5)
+def bed(a, b, key=0, feel=0): # music: sad until a, curious and hopeful until b, happy to the end; key and feel make each reel its own tune
+    k = key; end = DUR; sad = (((45, (57, 60, 64)), (41, (57, 60, 65)), (40, (56, 59, 64))), ((45, (57, 60, 64)), (38, (57, 62, 65)), (40, (56, 59, 64))))[feel % 2]
+    lines = ((76, None, 72, 71), (69, None, 72, 71), (68, None, 71, None)) if feel % 2 == 0 else ((69, 72, 76, None), (74, None, 72, 69), (71, None, 68, None)); t = 0; i = 0
+    while t < a-.3: r, c = sad[i % 3]; [note(t, m+k, .02, 'pad', 2.5) for m in c]; note(t, r+k, .05, 'bass', 1.2); tune(t, .5, [m and m+k for m in lines[i % 3]][:int((a-t)*2+.5)], .05, 'piano'); t += 2; i += 1
+    mid = (((60, 64, 67), (72, None, 76, 79, None, 76, None, 74)), ((57, 60, 65), (72, None, 77, 81, None, 77, 76, None)), ((59, 62, 67), (74, None, 79, 83, None, 79, None, 74))); t = a; i = 0
+    while t < b-.3: c, l = mid[(i+feel) % 3]; [note(t, m+k, .018, 'pad', 2.4) for m in c]; tune(t, .25, [m and m+k for m in l][:int((b-t)*4)], .058, ('pluck', 'piano')[(i+feel) % 2]); t += 2; i += 1
+    prog = ((48, (72, 76, 79, 84)), (43, (71, 74, 79, 83)), (45, (72, 76, 81, 84)), (41, (72, 77, 81, 84))); order = ((0, 1, 2, 3), (0, 3, 1, 0), (3, 1, 0, 2))[feel % 3]; arp = ((0, 1, 2, 3), (0, 2, 1, 3), (3, 1, 2, 0))[feel % 3]; t = b; i = 0
+    while t < end-1.0: r, c = prog[order[(i//2) % 4]]; note(t, r+k, .08, 'bass'); [note(t+.125*j, c[m]+k, .055) for j, m in enumerate(arp)]; [note(t, m-12+k, .012, 'pad', 1.) for m in c[:3]] if i % 2 == 0 else None; t += .5; i += 1
+    tune(t, .2, [m+k for m in (84, 79, 76, 72)][:max(0, int((end-t)/.2)-1)], .055)
 cues()
 # a small dry room so everything sits in one place
 ir = rng.standard_normal((int(.14*SR), 2))*np.exp(-np.arange(int(.14*SR))/SR*38)[:, None]; ir /= np.sqrt((ir**2).sum(0)); wet = np.stack([hp(fftconvolve(mixb[:, c], ir[:, c])[:N], 350) for c in (0, 1)], 1)

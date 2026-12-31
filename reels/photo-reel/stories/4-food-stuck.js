@@ -1,0 +1,41 @@
+// Reel 4: food is stuck in the braces; an interdental brush and a rinse get it out.
+const BITS = [{ at: [345, 1212], out: 6.7, d: 'leaf', k: 0.62, i: 2 }, { at: [484, 1222], out: 7.6, d: 'corn', k: 1, i: 3 }, { at: [803, 1178], out: 8.8, d: 'chilli', k: 1, i: 6 }, { at: [905, 1122], out: 9.6, d: 'crumb', k: 0.9, i: 6 }, { at: [643, 1190], out: 11.7, d: 'leaf', k: 1.25, i: L }];
+const PULLS = [10.3, 10.85, 11.3], wipe = (t) => [keys(t, [[5.6, 345], [6.75, 345], [7.0, 484], [7.7, 484], [8.1, 803], [8.85, 803], [9.05, 905], [9.65, 905], [10.0, 643], [11.7, 643]]), keys(t, [[5.6, 1212], [6.75, 1212], [7.0, 1222], [7.7, 1222], [8.1, 1178], [8.85, 1178], [9.05, 1122], [9.65, 1122], [10.0, 1195], [11.7, 1195]])];
+const SCENE = {
+  end: 13.7, marks: [2.0, 3.7, 5.1, 5.9, 10.1, 11.7, 12.3, 13.1],
+  cam: { z: [[0, 1.75], [0.3, 2.1], [1.9, 2.2], [2.2, 1.7], [3.7, 1.75], [5.0, 1.6], [6, 1.72], [9.7, 1.75], [10.2, 2.15], [11.65, 2.4], [11.85, 1.65], [13.2, 1.7]], x: [[0, 645], [5.4, 640], [6, 470], [6.9, 520], [8.1, 740], [9.6, 790], [10.1, 645]], y: [[0, 1125], [5, 1110], [13, 1100]] },
+  shake: (t) => (t > 5.9 && t < 11.7 ? 1.6 : 0) + 9 * pulses(t, PULLS) + 15 * pulses(t, [11.7], 5) + 5 * pulses(t, [0.1]),
+  gap: (t) => -3.2 + 7 * pulses(t, PULLS, 4) + (t > 11.7 ? 6 * Math.exp(-5 * (t - 11.7)) : 0),
+  feel(t, i) {
+    const y = idle(t, i), sd = inward(i), px = wipe(t)[0], d = Math.abs(T[i].x - px); let m;
+    if (t < 2) { m = mood(isHero(i) || i === 6 ? 'yuck' : 'fear', { lx: sd * 0.7, ly: 0.8, tongue: isHero(i) ? 0.7 + 0.3 * Math.sin(t * 9 + i) : 0.0001 }); y.lean -= isHero(i) ? sd * 5 : 0; y.warm = isHero(i) ? -0.45 : 0; }
+    else if (t < 3.7) { const s = Math.sin((t - 2) * 21) * ss(2, 2.2, t) * (1 - ss(3.45, 3.7, t)); m = mood(Math.abs(s) > 0.5 ? 'strain' : 'wince', { mw: 22 }); y.lean += 26 * s; y.sq = 0.04 * Math.abs(s); y.lift += 10 * Math.abs(s); }
+    else if (t < 5.1) { m = mood('fear', { tear: isHero(i) ? 1 : 0, lx: sd * 0.6 * Math.sin(t * 4), ly: 0.4 }); y.lean += 1.6 * Math.sin(t * 61 + i); }
+    else if (t < 5.9) { m = mood('look', { lx: 0.7, ly: 0.2 }); y.lift += 10 * pop(t - 5.1, 0.5); }
+    else if (t < 10.1) { const tick = d < 95; m = tick ? mood(Math.sin(t * 9) > -0.3 ? 'joy' : 'wince', { mh: 16 }) : mood('smile', { lx: Math.sign(px - T[i].x) * 0.95, ly: 0.5 }); if (tick) { y.lean += 7 * Math.sin(t * 44); y.lift += 5 * Math.abs(Math.sin(t * 22)); } }
+    else if (t < 11.7) { const h = pulses(t, PULLS, 4); m = isHero(i) ? mood(h > 0.4 ? 'wince' : 'strain', { lx: sd * 0.9, mw: 25, mh: 17, sm: -5, blush: 1.6 }) : mood('ooh', { lx: sd * 0.95 }); if (isHero(i)) { y.lean -= sd * 13 * h; y.lift += 30 * h; y.lean += 2 * Math.sin(t * 77); y.warm = 0.4 + 0.6 * h; } }
+    else if (t < 12.3) { m = mood('grin', { eye: 1.2, mh: 22 }); y.lift += 22 * Math.exp(-3 * (t - 11.7)) * Math.abs(Math.sin((t - 11.7) * 12)); }
+    else if (t < 13.1) { m = mood(i % 2 ? 'scream' : 'joy', { mh: 14 }); y.lean += 8 * Math.sin(t * 5) + 2 * Math.sin(t * 60 + i); }
+    else return joyHop(t, i);
+    return { m, y };
+  },
+  draw: {
+    leaf(t, s) { const p = new Path2D(); for (let i = 0; i <= 36; i++) { const n = i / 36 * 6.283, r = 1 + 0.14 * Math.sin(n * 5 + s) + 0.1 * Math.sin(n * 9 + s * 2); p[i ? 'lineTo' : 'moveTo'](Math.cos(n) * 33 * r, Math.sin(n) * 24 * r); } shadow(12, 7); cx.fillStyle = lit(34, '#8fd05a', '#3c8a2c', '#154a1a'); cx.fill(p); noShadow(); cx.save(); cx.clip(p); cx.strokeStyle = 'rgba(190,232,140,.75)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-33, 7); cx.quadraticCurveTo(0, -5, 33, -4); for (const x of [-18, -5, 8, 20]) { cx.moveTo(x, 1); cx.lineTo(x + 9, -20); cx.moveTo(x, 1); cx.lineTo(x + 11, 20); } cx.stroke(); cx.fillStyle = 'rgba(8,46,14,.45)'; ell(18, 17, 26, 9); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.7)'; cx.rotate(-0.4); ell(-10, -14, 12, 3); cx.fill(); cx.restore(); },
+    corn() { shadow(12, 7); cx.fillStyle = lit(24, '#fff3a8', '#ffc928', '#c87a05'); cx.beginPath(); cx.moveTo(-6, 24); cx.bezierCurveTo(-28, 12, -26, -20, 0, -24); cx.bezierCurveTo(26, -20, 28, 12, 6, 24); cx.quadraticCurveTo(0, 29, -6, 24); cx.fill(); noShadow(); cx.fillStyle = '#fff6d8'; ell(0, 21, 6, 5); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.85)'; ell(-8, -11, 6, 4); cx.fill(); },
+    chilli() { const p = new Path2D('M-34 10 Q-6 -16 32 -10'); cx.lineCap = 'round'; shadow(12, 7); cx.strokeStyle = '#8e0b12'; cx.lineWidth = 19; cx.stroke(p); noShadow(); cx.strokeStyle = '#e3222a'; cx.lineWidth = 14; cx.stroke(p); cx.translate(0, -3); cx.strokeStyle = 'rgba(255,190,180,.85)'; cx.lineWidth = 3; cx.stroke(p); },
+    crumb() { shadow(12, 7); cx.fillStyle = lit(24, '#f3cd8c', '#c98a45', '#7a4618'); cx.fill(spiky(9, 25, 20, 3)); noShadow(); for (let i = 0; i < 12; i++) { cx.fillStyle = i % 2 ? 'rgba(90,48,14,.55)' : 'rgba(255,232,184,.8)'; ell((rand(i) - 0.5) * 32, (rand(i + 30) - 0.5) * 28, 2.4, 2); cx.fill(); } },
+  },
+  fx(t) {
+    BITS.forEach((b, n) => { const [X, Y] = S(...D(b.i, ...b.at)), shake = t > 2 && t < 3.7 ? 0.35 * Math.sin(t * 21 - 1) : 0, rub = Math.abs(wipe(t)[0] - b.at[0]) < 20 && t > 5.9 ? 0.16 * Math.sin(t * 40) : 0, h = n === 4 ? pulses(t, PULLS, 4) : 0;
+      if (t < b.out) { if (t > 0.1) at2(X, Y + 34 * h * C.z, 0.3 * n + shake + rub, b.k * C.z * pop(t - 0.05 - 0.05 * n, 0.4) * (1 + 0.25 * h), () => this.draw[b.d](t, n)); } else { fling(t, b.out, X, Y, n * 7 + 5, () => { cx.scale(b.k * C.z * 1.5, b.k * C.z * 1.5); this.draw[b.d](t, n); }, 1.05); impact(X, Y, pop(t - b.out, 0.28) * (1 - ss(0.3, 0.5, t - b.out)) * (n === 4 ? 1.7 : 0.75), n); } });
+    for (let i = 0; i < 3 && t < 2; i++) { const v = (t * 0.6 + i / 3) % 1, [X, Y] = S(645 + (i - 1) * 88, 1130 - 210 * v), p = new Path2D(); for (let j = 0; j <= 20; j++) p[j ? 'lineTo' : 'moveTo'](X + 16 * Math.sin(j * 0.5 + t * 6), Y + j * 6); cx.save(); cx.globalAlpha = 0.6 * Math.sin(v * Math.PI); cx.strokeStyle = '#a6d84a'; cx.lineWidth = 11; cx.lineCap = 'round'; cx.stroke(p); cx.restore(); }
+    [[484, 1166, 7.5, 3], [803, 1122, 8.7, 6], [645, 1120, 11.7, L]].forEach(([x, y, out, i], j) => { const u = t - 3.75 - j * 0.16; if (u < 0) return; const [X, Y] = S(...D(i, x, y - 14 * Math.abs(Math.sin(t * 7 + j)))), scared = t > 5.15; if (t < out) germ(X, Y, pop(u, 0.4) * C.z * 0.72, t, scared ? 'panic' : 'evil', j, scared ? 0.12 * Math.sin(t * 50) : 0.15 * Math.sin(t * 9)); else fling(t, out, X, Y, j * 5 + 40, () => germ(0, 0, C.z * 0.8, t, 'panic', j), 1.05, 1.2); });
+    foam(t, 5.9, 11.6, 12.45, wipe, 150, 46);
+    if (t > 5.1 && t < 12.1) { const [px, py] = wipe(t), inn = (1 - pop(t - 5.1, 0.5)) + ss(11.75, 12.05, t), st = t > 5.9 ? (t < 10.1 ? 15 * Math.sin(t * 38) : 7 * Math.sin(t * 38) + 42 * pulses(t, PULLS, 4)) : 0, a = 0.86, [X, Y] = S(px - 34 + Math.cos(a) * (st + 520 * inn), py - 36 + Math.sin(a) * (st + 520 * inn)); this.brush(X, Y, a, C.z * 0.9); if (t < 5.95) twinkle(t, X + 110, Y + 120, 170, 8); }
+    PULLS.forEach((p, j) => bolts(t, p, ...S(645, 990), 3, 0.7, j)); water(t, 12.3, 1.0);
+  },
+  brush(x, y, a, k) { at2(x, y, a, k, () => { // interdental brush: twisted wire, tapered bristles, soft grip
+    shadow(22, 16, 0.5); cx.fillStyle = steel(-4, 4); cx.fillRect(0, -3.5, 210, 7); noShadow(); for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 74; i++) { const u = i / 73, h = 15 + 25 * u, s = i % 2 ? 1 : -1, bx = 8 + 128 * u; cx.strokeStyle = pass ? (i % 3 ? '#ffffff' : '#bfe6ff') : '#7fa9c9'; cx.lineWidth = pass ? 2.2 : 3.4; cx.beginPath(); cx.moveTo(bx, 0); cx.quadraticCurveTo(bx + 5, s * h * 0.6, bx + 9 + 5 * rand(i), s * h * (0.88 + 0.16 * rand(i + 40))); cx.stroke(); }
+    shadow(24, 18, 0.55); const g = cx.createLinearGradient(0, -34, 0, 34); g.addColorStop(0, '#8ff0e0'); g.addColorStop(0.35, '#2fc4b2'); g.addColorStop(1, '#0c6f66'); cx.fillStyle = g; cx.beginPath(); cx.moveTo(196, -9); cx.bezierCurveTo(230, -14, 250, -34, 300, -34); cx.lineTo(1700, -40); cx.lineTo(1700, 40); cx.lineTo(300, 34); cx.bezierCurveTo(250, 34, 230, 14, 196, 9); cx.fill(); noShadow(); cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath(); cx.roundRect(290, -24, 900, 9, 5); cx.fill(); cx.fillStyle = 'rgba(6,80,74,.55)'; for (let i = 0; i < 7; i++) { cx.beginPath(); cx.roundRect(330 + i * 30, -20, 12, 40, 6); cx.fill(); } }); },
+};
+function renderAt(t) { scene(t, SCENE); }

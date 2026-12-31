@@ -33,9 +33,10 @@ const VS = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const FS = `#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D bare, chain, edges; uniform vec4 cam; uniform float rot, gap, sweep, flashAll, glow;
-uniform vec4 tA[10]; uniform vec4 tB[10]; uniform vec4 br[10]; out vec4 o;
+uniform sampler2D bare, chain, edges; uniform vec4 cam; uniform float rot, gap, sweep, flashAll, glow, rad;
+uniform vec4 tA[10]; uniform vec4 tB[10]; uniform vec4 br[10]; uniform vec4 tint[10]; uniform vec4 ext[10]; out vec4 o;
 // tA: centre x, half width, top, gum   tB: lean, lift, squash, warmth   br: x, y, chain amount, flash
+// tint: ring colour and amount   ext: tea stain, cold
 vec4 cubic(sampler2D s, vec2 uv){ // sharp Catmull-Rom filtering, so close-ups stay crisp
   vec2 sz = vec2(textureSize(s, 0)), p = uv * sz, c = floor(p - .5) + .5, f = p - c;
   vec2 w0 = f*(-.5+f*(1.-.5*f)), w1 = 1.+f*f*(-2.5+1.5*f), w2 = f*(.5+f*(2.-1.5*f)), w3 = f*f*(-.5+.5*f), w12 = w1+w2, o12 = w2/w12;
@@ -46,18 +47,19 @@ vec4 cubic(sampler2D s, vec2 uv){ // sharp Catmull-Rom filtering, so close-ups s
 float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 vec3 photo(vec2 q){
   vec2 uv = q / vec2(${PW}., ${PH}.); float k = 0., f = 0.;
-  for (int i=0;i<10;i++){ float d = length((q-br[i].xy)*vec2(1.,1.25)); k = max(k, br[i].z*(1.-smoothstep(60.,74.,d))); f += br[i].w*exp(-d*d/2600.); }
+  for (int i=0;i<10;i++){ float d = length((q-br[i].xy)*vec2(1.,1.25)); k = max(k, br[i].z*(1.-smoothstep(60.*rad,74.*rad,d))); f += br[i].w*exp(-d*d/2600.); }
   if (br[0].z > 1.5) k = 1.; // the whole row already wears the pink rings
   vec3 c = clamp(mix(cubic(bare, uv).rgb, cubic(chain, uv).rgb, k), 0., 1.);
+  for (int i=0;i<10;i++) if (tint[i].w > 0.) { float w = tint[i].w*(1.-smoothstep(66.,76.,length((q-br[i].xy)*vec2(1.,1.25))))*smoothstep(.05,.16,c.b-c.g)*smoothstep(.25,.45,c.r); c = mix(c, clamp(tint[i].rgb*(.25+c.r*.82) + smoothstep(.55,.95,c.g)*.55, 0., 1.), w); }
   return c + f*vec3(1.,.55,.8)*.7;
 }
 void main(){
   vec2 s = vec2(gl_FragCoord.x, ${H}.-gl_FragCoord.y) - vec2(540., 950.);
-  float cr = cos(rot), sr = sin(rot); vec2 p = cam.xy + mat2(cr,-sr,sr,cr)*s/cam.z, d = vec2(0.); float warm = 0., tot = 0.;
+  float cr = cos(rot), sr = sin(rot); vec2 p = cam.xy + mat2(cr,-sr,sr,cr)*s/cam.z, d = vec2(0.); float warm = 0., tot = 0.; vec2 ex = vec2(0.);
   for (int i=0;i<10;i++){
     vec4 a = tA[i], b = tB[i]; float dx = p.x-a.x, wx = 1.-smoothstep(a.y-3., a.y+16., abs(dx));
     float h = (a.w-p.y)/(a.w-a.z), v = clamp(h,0.,1.)*(1.-smoothstep(1.02,1.42,h)); v = v*v*(3.-2.*v)*.4+v*.6;
-    d += wx*vec2(b.x*v + dx*b.z*sin(clamp(h,0.,1.)*3.14159), -b.y*v); warm += wx*b.w*smoothstep(0.,.25,h)*(1.-smoothstep(.72,1.,h)); tot += wx;
+    d += wx*vec2(b.x*v + dx*b.z*sin(clamp(h,0.,1.)*3.14159), -b.y*v); warm += wx*b.w*smoothstep(0.,.25,h)*(1.-smoothstep(.72,1.,h)); tot += wx; ex += wx*ext[i].xy*smoothstep(-.12,.02,h)*(1.-smoothstep(1.02,1.06,h));
   }
   d /= max(1., tot); warm /= max(1., tot); // where two teeth touch they share the movement
   vec2 q = p - d; vec4 e = texture(edges, vec2(.5, q.y/${PH}.)); float xl = e.r, xr = e.g;
@@ -78,6 +80,8 @@ void main(){
     float px = 1.1; c = mix(photo(vec2(xl,q.y)), c, smoothstep(0.,px,q.x-a)); c = mix(photo(vec2(xr,q.y)), c, smoothstep(0.,px,b-q.x));
   }
   float hi = max(c.r,max(c.g,c.b)), lo = min(c.r,min(c.g,c.b)), en = smoothstep(.46,.66,lo)*(1.-smoothstep(.30,.42,hi-lo));
+  ex /= max(1., tot); if (ex.x+ex.y > .001) { float e2 = smoothstep(.30,.50,lo)*(1.-smoothstep(.34,.46,hi-lo))*smoothstep(.02,.10,hi-lo+.06);
+    c = mix(c, c*vec3(.90,.70,.36), e2*ex.x*(.72+.28*h21(floor(q/9.))*0.+.28*sin(q.y*.05+q.x*.03))); c = mix(c, c*vec3(.66,.88,1.10)+vec3(0.,.02,.06), e2*ex.y); }
   c += en*warm*vec3(.035,-.075,-.06);
   float sd = (q.x + (q.y-1100.)*.35 - sweep); c += (.10*smoothstep(.2,.45,hi)+en*.36)*exp(-sd*sd/2200.)*vec3(1.,.98,.94) + en*.25*exp(-pow((sd+70.)/18.,2.));
   c *= 1.+glow*.04; c += flashAll;
@@ -103,6 +107,7 @@ const F = {
   hope: { by: -5, mw: 19, sm: 8, blush: 1.2 }, smile: { by: -5, mw: 19, mh: 15, sm: 8 }, grin: { eye: 1.04, by: -8, mw: 22, mh: 20, sm: 9, blush: 1.1 }, joy: { happy: 1, by: -9, mw: 23, mh: 21, sm: 9, blush: 1.4 }, hold: { eye: 1.12, by: -8, bt: 0.2, mw: 9, sm: 1, puff: 0.9 },
 };
 Object.assign(F, { scream: { squeeze: 1, bt: 0.35, by: -3, mw: 21, mh: 27, sm: -4, blush: 1.4, wob: 3, crease: 1 }, relief: { happy: 1, by: -6, bt: 0.2, mw: 13, mh: 6, sm: 6, blush: 1.5 } });
+Object.assign(BASE, { tongue: 0 }); Object.assign(F, { yuck: { eye: 0.62, bt: 0.3, by: 1, mw: 17, mh: 13, sm: -7, tongue: 1, crease: 1, wob: 1.5 }, smug: { eye: 0.72, by: -7, mw: 21, sm: 9, blush: 1.1 }, shiver: { eye: 1.1, by: -4, bt: 0.45, mw: 20, mh: 13, sm: -3, grit: 1, wob: 5, crease: 1 } });
 const mood = (n, o = {}) => ({ ...BASE, ...F[n], ...o });
 const ell = (x, y, a, b) => { cx.beginPath(); cx.ellipse(x, y, Math.max(0.01, a), Math.max(0.01, b), 0, 0, 7); };
 const EX = 23.5, RX = 22, RY = 27; // eye spacing and size
@@ -150,6 +155,7 @@ function drawFace(m, t, seed) {
     cx.strokeStyle = '#5a2519'; cx.lineWidth = 3.6; cx.beginPath(); cx.moveTo(-w, y - sm * 0.6 + wb); cx.quadraticCurveTo(0, y + sm * 1.15, w, y - sm * 0.6 - wb); cx.stroke();
     if (sm > 3) { cx.globalAlpha = 0.5; cx.strokeStyle = '#f0837c'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-w * 0.5, y + sm * 0.5 + 2.6); cx.quadraticCurveTo(0, y + sm * 0.95 + 2.6, w * 0.5, y + sm * 0.5 + 2.6); cx.stroke(); cx.globalAlpha = 1; }
   }
+  if (m.tongue > 0.2) { cx.save(); cx.translate(3, y + h * 0.3); cx.scale(1, m.tongue); const g = cx.createLinearGradient(0, 0, 0, 24); g.addColorStop(0, '#d64a55'); g.addColorStop(1, '#ff8b8f'); cx.fillStyle = g; cx.strokeStyle = '#8d2430'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-9, 0); cx.lineTo(-9, 13); cx.arc(0, 13, 9, Math.PI, 0, true); cx.lineTo(9, 0); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(0, 2); cx.lineTo(0, 13); cx.stroke(); cx.restore(); }
   // tears
   if (m.tear > 0.05) for (const s of [-1, 1]) {
     const v = ((t * 0.75 + seed * 0.31 + (s > 0 ? 0.45 : 0)) % 1), yy = 27 + 60 * v * v, r = 6.2 * m.tear * Math.min(1, v * 6) * (1 - ss(0.85, 1, v));
@@ -173,10 +179,11 @@ const S = (x, y) => { const cr = Math.cos(C.r), sr = Math.sin(C.r), a = (x - C.x
 // Same displacement as the shader, for things attached to tooth i.
 const D = (i, x, y) => { const q = T[i], a = A[i].y, h = (q.gum - y) / (q.gum - q.top); let v = clamp(h); v = v * v * (3 - 2 * v) * 0.4 + v * 0.6; return [x + shift(i) + a.lean * v + (x - q.x) * a.sq * Math.sin(clamp(h) * Math.PI), y - a.lift * v]; };
 // Draws the photo with its moving teeth, then the faces.
-function paint(t, { ring = () => 1, glint = () => 0, sweep = -9999, flash = 0, glow = 0 }) {
+function paint(t, { ring = () => 1, glint = () => 0, sweep = -9999, flash = 0, glow = 0, tint = () => [0, 0, 0, 0], ext = () => [0, 0], rad = 1 }) {
   gl.viewport(0, 0, W, H); gl.uniform4f(U('cam'), C.x, C.y, C.z, 0); gl.uniform1f(U('rot'), C.r); gl.uniform1f(U('gap'), G);
   gl.uniform1f(U('sweep'), sweep); gl.uniform1f(U('flashAll'), flash); gl.uniform1f(U('glow'), glow);
   gl.uniform4fv(U('tA'), T.flatMap((q, i) => [q.x + shift(i), q.w, q.top, q.gum])); gl.uniform4fv(U('tB'), A.flatMap(({ y }) => [y.lean, y.lift, y.sq, y.warm])); gl.uniform4fv(U('br'), T.flatMap((q, i) => [q.b[0], q.b[1], ring(i), glint(i)]));
+  gl.uniform1f(U('rad'), rad); gl.uniform4fv(U('tint'), T.flatMap((_, i) => tint(i))); gl.uniform4fv(U('ext'), T.flatMap((_, i) => [...ext(i), 0, 0]));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.drawImage(glc, 0, 0);
 

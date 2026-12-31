@@ -38,3 +38,9 @@ All are CC0 (public domain dedication) from Freesound, via the FSD50K dataset. T
 | abrasive.wav | 172892 | Abrasive Squelch.aif | candlegravity |
 | squeak.wav | 343937 | pathetic squeak.wav | Reitanna |
 | squeak2.wav | 344067 | double squeak.wav | Reitanna |
+| brushing.wav | 382644 | Brushing Teeth Toothbrush.wav | bbrocer |
+| splash.wav | 398038 | water splash 1 | swordofkings128 |
+| splash2.wav | 391948 | small splash | ssierra1202 |
+| motor.wav | 190579 | electric toothbrush.wav | conradts |
+| motor2.wav | 51143 | Electric Toothbrush.wav | RutgerMuller |
+| bubbles.wav | 184802 | bubbles.wav | kultkat |
