@@ -1,0 +1,555 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Pareshani ho to ENT doctor se milo.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "dots": [
+   "",
+   ""
+  ],
+  "brush": [
+   "",
+   ""
+  ],
+  "reveal": [
+   "",
+   ""
+  ],
+  "myth": [
+   "",
+   ""
+  ],
+  "party": [
+   "",
+   ""
+  ],
+  "pocket": [
+   "",
+   ""
+  ],
+  "hard": [
+   "",
+   ""
+  ],
+  "breath": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "repeat": [
+   "",
+   ""
+  ],
+  "deep": [
+   "",
+   ""
+  ],
+  "rotate": [
+   "",
+   ""
+  ],
+  "notall": [
+   "",
+   ""
+  ],
+  "symp": [
+   "",
+   ""
+  ],
+  "fever": [
+   "",
+   ""
+  ],
+  "pin": [
+   "",
+   ""
+  ],
+  "care": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "fresh": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "BRUSH:0.35 KE:0.73 BAAD:1.11 | BHI:1.49 *BADBOO?:1.87",
+  "dots": "DIKKAT:3.35 *GALE:3.83 | MEIN:4.30 HAI?:4.78",
+  "brush": "*BRUSH:6.35 SE:6.82 | NAHI:7.30 JAYEGA:7.77",
+  "reveal": "YE:9.35 HAIN:9.90 | *TONSIL:10.45 *STONES:11.00",
+  "myth": "KHANA:12.85 *PHASA:13.40 | YA:13.95 INFECTION?:14.50",
+  "party": "TEENO:16.35 MILKE:17.08 | *PARTY!:17.82",
+  "pocket": "GADDHON:19.85 MEIN:20.40 | *JAMTA:20.95 HAI:21.50",
+  "hard": "PHIR:23.35 *SAKHT:23.79 | DANA:24.23 BANTA:24.67 HAI:25.11",
+  "breath": "*SAANS:26.85 *KHARAB:27.40 | CHUPKE:27.95 SE:28.50",
+  "paper": "*RESEARCH:30.35 | KYA:30.90 KEHTI:31.45 HAI?:32.00",
+  "city": "*ENT:33.85 *DOCTORS:34.29 | KYA:34.73 KEHTE:35.17 HAIN:35.61",
+  "repeat": "BAAR:37.85 BAAR:38.58 | *INFECTION:39.32",
+  "deep": "GEHRE:41.35 GADDHE:41.90 | *ZYADA:42.45 *STONES:43.00",
+  "rotate": "*TONSIL:44.85 | ANDAR:45.40 SE:45.95 DEKHO:46.50",
+  "notall": "HAR:48.35 SAFED:48.79 NISHAN:49.23 | *STONE:49.67 *NAHI:50.11",
+  "symp": "YE:51.85 *LAKSHAN:52.40 | DHYAN:52.95 DO:53.50",
+  "fever": "*BUKHAAR:55.35 YA:55.90 | TEZ:56.45 DARD?:57.00",
+  "pin": "*KHOON:58.85 AUR:59.29 | *INFECTION:59.73 KA:60.17 KHATRA:60.61",
+  "care": "GALE:62.35 KE:62.79 SAATH:63.23 | *EXPERIMENT:63.67 *NAHI:64.11",
+  "check": "*CHECKLIST:65.85 | YAAD:66.58 RAKHO:67.32",
+  "fresh": "*FRESH:72.85 SAANS:73.58 | WAPAS!:74.32",
+  "end": "*FOLLOW:76.35 *KARO:77.08 | @avyukt.clips:77.82"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.05,
+    "fizz",
+    0.6
+   ],
+   [
+    1.31,
+    "pop",
+    1.4
+   ],
+   [
+    2.31,
+    "boom",
+    1.0
+   ],
+   [
+    3.0,
+    "pop"
+   ],
+   [
+    3.45,
+    "pop"
+   ],
+   [
+    3.9,
+    "pop"
+   ]
+  ],
+  "dots": [
+   [
+    0.9,
+    "scan",
+    0.7
+   ],
+   [
+    1.0,
+    "pop"
+   ]
+  ],
+  "brush": [
+   [
+    0.1,
+    "fizz",
+    0.7
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.7,
+    "boom",
+    1.2
+   ],
+   [
+    1.75,
+    "crack"
+   ]
+  ],
+  "reveal": [
+   [
+    0.35,
+    "boom"
+   ],
+   [
+    0.8,
+    "boom",
+    0.7
+   ]
+  ],
+  "myth": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.1,
+    "pop"
+   ]
+  ],
+  "party": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.9,
+    "chord",
+    0.6
+   ]
+  ],
+  "pocket": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.0,
+    "tick"
+   ],
+   [
+    1.5,
+    "tick"
+   ],
+   [
+    2.0,
+    "tick"
+   ],
+   [
+    2.5,
+    "tick"
+   ]
+  ],
+  "hard": [
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.0,
+    "crack",
+    0.7
+   ],
+   [
+    1.9,
+    "boom"
+   ]
+  ],
+  "breath": [
+   [
+    0.2,
+    "fizz",
+    0.5
+   ],
+   [
+    0.6,
+    "pop"
+   ]
+  ],
+  "paper": [
+   [
+    0.3,
+    "ticks",
+    1
+   ],
+   [
+    1.15,
+    "boom",
+    1
+   ],
+   [
+    1.3,
+    "chord",
+    0.8
+   ]
+  ],
+  "repeat": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.67,
+    "paper"
+   ],
+   [
+    1.33,
+    "paper"
+   ],
+   [
+    2.0,
+    "paper"
+   ],
+   [
+    2.67,
+    "paper"
+   ]
+  ],
+  "deep": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop",
+    0.6
+   ],
+   [
+    1.42,
+    "pop",
+    0.6
+   ],
+   [
+    1.64,
+    "pop",
+    0.6
+   ],
+   [
+    1.86,
+    "pop",
+    0.6
+   ],
+   [
+    2.08,
+    "pop",
+    0.6
+   ]
+  ],
+  "rotate": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.6,
+    "scan",
+    0.6
+   ],
+   [
+    1.2,
+    "pop"
+   ]
+  ],
+  "notall": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.4,
+    "boom"
+   ],
+   [
+    1.5,
+    "alarm"
+   ]
+  ],
+  "symp": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.3,
+    "pop"
+   ],
+   [
+    2.4,
+    "pop"
+   ],
+   [
+    2.5,
+    "alarm",
+    0.5
+   ]
+  ],
+  "fever": [
+   [
+    0.3,
+    "alarm"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    2.2,
+    "boom",
+    1.1
+   ]
+  ],
+  "pin": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.6,
+    "boom",
+    1.2
+   ],
+   [
+    1.65,
+    "alarm"
+   ]
+  ],
+  "care": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.4,
+    "chord",
+    0.8
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.2,
+    "ding"
+   ],
+   [
+    2.2,
+    "ding"
+   ],
+   [
+    3.9,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.7,
+    "boom"
+   ]
+  ],
+  "fresh": [
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    0.8,
+    "chord",
+    0.8
+   ],
+   [
+    1.9,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ]
+ },
+ "cuts": false,
+ "theme": {
+  "bg": "#0f6a8a",
+  "floor": [
+   ".30,.42,.46",
+   ".40,.54,.58"
+  ]
+ },
+ "board": {
+  "bg": "#dff4fa",
+  "ink": "#0b4a66",
+  "bar": "#19b0d8",
+  "box": "#19b0d8",
+  "frame": "#ffffff",
+  "hi": "SAAF GALA",
+  "en": "CLEAN THROAT"
+ },
+ "pal": {
+  "bath": {
+   "acc": "#ffb02a"
+  },
+  "clinic": {
+   "low": "#40a8cc",
+   "up": "#eaf8fc",
+   "acc": "#ffb02a",
+   "cur": "#a0e0f0",
+   "tile": [
+    "#a8ccd8",
+    "#98bcc8"
+   ]
+  },
+  "kitchen": {
+   "door": "#3a9ab8"
+  },
+  "body": {
+   "col": "#4a1424"
+  }
+ },
+ "place": {
+  "hook": "bath:p",
+  "dots": "bath:p",
+  "brush": "bath:p",
+  "reveal": "body",
+  "myth": "bath:m",
+  "party": "kitchen:p",
+  "pocket": "body",
+  "hard": "body",
+  "breath": "bath:f",
+  "paper": "bath:p:-1.9",
+  "repeat": "clinic:p",
+  "deep": "body",
+  "notall": "bath:p",
+  "symp": "clinic:f",
+  "fever": "clinic:p",
+  "pin": "bath:p",
+  "care": "clinic:p",
+  "check": "bath:p",
+  "fresh": "park:f",
+  "end": "bath:p"
+ },
+ "level": 1,
+ "hookAt": 3.9,
+ "pro": 1
+}

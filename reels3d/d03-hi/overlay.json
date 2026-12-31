@@ -1,0 +1,656 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Pathri ka shak ho to doctor ko dikhao.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "plug": [
+   "",
+   ""
+  ],
+  "food": [
+   "",
+   ""
+  ],
+  "acid": [
+   "",
+   ""
+  ],
+  "travel": [
+   "",
+   ""
+  ],
+  "vomit": [
+   "",
+   ""
+  ],
+  "attack": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "bile": [
+   "",
+   ""
+  ],
+  "thick": [
+   "",
+   ""
+  ],
+  "stone": [
+   "",
+   ""
+  ],
+  "tank": [
+   "",
+   ""
+  ],
+  "fever": [
+   "",
+   ""
+  ],
+  "eye": [
+   "",
+   ""
+  ],
+  "doctor": [
+   "",
+   ""
+  ],
+  "totke": [
+   "",
+   ""
+  ],
+  "silent": [
+   "",
+   ""
+  ],
+  "ultra": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "nomed": [
+   "",
+   ""
+  ],
+  "safe": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "TALA:0.35 KHATE:0.82 | HI:1.30 *DARD?:1.77",
+  "plug": "*PATHRI:3.35 | HO:3.83 SAKTI:4.30 HAI:4.78",
+  "food": "RIGHT:6.35 SIDE:6.90 | UPAR:7.45 *DARD!:8.00",
+  "acid": "ACIDITY:9.85 HAI:10.32 | YA:10.80 *GAS?:11.27",
+  "travel": "DARD:12.85 *KANDHE:13.23 | YA:13.61 *PEETH:13.99 TAK:14.37",
+  "vomit": "ULTI:15.85 | *AAYE:16.55",
+  "attack": "YE:18.35 HAI:18.79 *PATHRI:19.23 | KA:19.67 *ATTACK!:20.11",
+  "paper": "*RESEARCH:21.85 | KYA:22.40 KEHTI:22.95 HAI?:23.50",
+  "city": "ULTRASOUND:25.85 MEIN:26.29 | *ROZ:26.73 DIKHTA:27.17 HAI:27.61",
+  "bile": "PITTA:30.35 RAKHTA:30.67 HAI:30.98 | *PACHANE:31.30 KA:31.62 RAS:31.93",
+  "thick": "JAB:33.35 RAS:33.83 | *GAADHA:34.30 HO...:34.77",
+  "stone": "JAM:36.35 KE:36.90 BANI:37.45 | *PATHRI!:38.00",
+  "tank": "TANK:39.85 MEIN:40.23 KACHRA:40.61 | *PIPE:40.99 *BAND!:41.37",
+  "fever": "*5:42.85 GHANTE:43.23 DARD:43.61 | +:43.99 *BUKHAAR:44.37",
+  "eye": "YA:45.85 AANKHEIN:46.58 | *PEELI?:47.32",
+  "doctor": "GHAR:49.35 PE:49.62 MAT:49.89 RUKO:50.16 | *DOCTOR:50.44 KO:50.71 DIKHAO:50.98",
+  "totke": "*TOTKE:52.35 PE:52.79 | BHAROSA:53.23 MAT:53.67 KARO:54.11",
+  "silent": "BINA:55.85 DARD:56.12 KE:56.40 BHI:56.68 | *PATHRI:56.95 HO:57.23 SAKTI:57.50 HAI:57.77",
+  "ultra": "*ULTRASOUND:59.35 | SAHI:59.90 RAASTA:60.45 BATAYEGA:61.00",
+  "check": "*CHECKLIST:62.85 | SAVE:63.40 KAR:63.95 LO:64.50",
+  "nomed": "KHUD:69.85 SE:70.22 ILAAJ:70.58 | *MAT:70.95 SHURU:71.32 KARO:71.68",
+  "safe": "TIME:73.35 PE:73.79 PATA:74.23 | *TOH:74.67 SAFE!:75.11",
+  "end": "*FOLLOW:76.85 *KARO:77.58 | @avyukt.clips:78.32"
+ },
+ "sfx": {
+  "hook": [
+   [
+    1.3,
+    "crack",
+    0.7
+   ],
+   [
+    1.59,
+    "crack",
+    0.4
+   ],
+   [
+    2.06,
+    "crack",
+    0.4
+   ],
+   [
+    2.51,
+    "crack",
+    0.4
+   ],
+   [
+    3.3,
+    "boom",
+    1.2
+   ],
+   [
+    3.33,
+    "alarm",
+    0.8
+   ],
+   [
+    4.6,
+    "pop"
+   ],
+   [
+    4.8999999999999995,
+    "pop"
+   ],
+   [
+    5.199999999999999,
+    "pop"
+   ],
+   [
+    5.5,
+    "pop"
+   ],
+   [
+    5.8,
+    "pop"
+   ],
+   [
+    6.1,
+    "pop"
+   ]
+  ],
+  "plug": [
+   [
+    1.0,
+    "boom",
+    1.1
+   ],
+   [
+    1.02,
+    "crack"
+   ],
+   [
+    1.1,
+    "alarm"
+   ],
+   [
+    1.3,
+    "heart"
+   ]
+  ],
+  "food": [
+   [
+    0.33,
+    "boom",
+    0.6
+   ],
+   [
+    0.4,
+    "fizz",
+    0.7
+   ],
+   [
+    0.6,
+    "pop"
+   ]
+  ],
+  "acid": [
+   [
+    0.1,
+    "fizz"
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.1,
+    "ding",
+    0.7
+   ]
+  ],
+  "travel": [
+   [
+    0.5,
+    "pop",
+    0.6
+   ],
+   [
+    0.8,
+    "pop",
+    0.6
+   ],
+   [
+    1.1,
+    "pop",
+    0.6
+   ],
+   [
+    1.4,
+    "pop",
+    0.6
+   ],
+   [
+    1.7,
+    "boom"
+   ],
+   [
+    1.8,
+    "pop"
+   ]
+  ],
+  "vomit": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.36,
+    "boom",
+    0.6
+   ],
+   [
+    0.86,
+    "boom",
+    0.5
+   ],
+   [
+    1.46,
+    "boom",
+    0.5
+   ]
+  ],
+  "attack": [
+   [
+    0.1,
+    "heart"
+   ],
+   [
+    0.3,
+    "alarm"
+   ],
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.7,
+    "boom",
+    0.7
+   ],
+   [
+    2.0,
+    "heart"
+   ]
+  ],
+  "paper": [
+   [
+    0.3,
+    "ticks",
+    1
+   ],
+   [
+    1.15,
+    "boom",
+    1
+   ],
+   [
+    1.3,
+    "chord",
+    0.8
+   ]
+  ],
+  "bile": [
+   [
+    0.35,
+    "pop"
+   ],
+   [
+    1.0,
+    "fizz",
+    0.6
+   ],
+   [
+    1.75,
+    "pop"
+   ]
+  ],
+  "thick": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.3,
+    "pop"
+   ],
+   [
+    1.6,
+    "ding",
+    0.4
+   ],
+   [
+    2.1,
+    "ding",
+    0.4
+   ]
+  ],
+  "stone": [
+   [
+    1.4,
+    "boom",
+    1.1
+   ],
+   [
+    1.42,
+    "crack"
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.95,
+    "pop"
+   ],
+   [
+    2.1,
+    "pop"
+   ],
+   [
+    2.3,
+    "pop"
+   ]
+  ],
+  "tank": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.95,
+    "crack"
+   ],
+   [
+    1.2,
+    "crack"
+   ],
+   [
+    1.4,
+    "boom"
+   ],
+   [
+    1.45,
+    "pop"
+   ]
+  ],
+  "fever": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.3,
+    "ticks"
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.7,
+    "alarm"
+   ]
+  ],
+  "eye": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    1.2,
+    "boom",
+    0.6
+   ],
+   [
+    2.0,
+    "alarm"
+   ]
+  ],
+  "doctor": [
+   [
+    0.6,
+    "pop"
+   ],
+   [
+    0.3,
+    "ticks",
+    0.5
+   ]
+  ],
+  "totke": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.65,
+    "fizz",
+    0.8
+   ],
+   [
+    1.15,
+    "pop"
+   ],
+   [
+    2.0,
+    "boom",
+    1.2
+   ],
+   [
+    2.1,
+    "alarm"
+   ]
+  ],
+  "silent": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.4,
+    "ding"
+   ]
+  ],
+  "ultra": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    0.9,
+    "scan"
+   ],
+   [
+    2.3,
+    "ding"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.4,
+    "ding"
+   ],
+   [
+    3.7,
+    "ding"
+   ],
+   [
+    4.3,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.6,
+    "boom"
+   ]
+  ],
+  "nomed": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.75,
+    "ding"
+   ],
+   [
+    0.9,
+    "pop"
+   ],
+   [
+    1.7,
+    "boom",
+    1.1
+   ]
+  ],
+  "safe": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.7,
+    "chord",
+    0.9
+   ],
+   [
+    0.75,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ]
+ },
+ "cuts": false,
+ "theme": {
+  "bg": "#4a3a12",
+  "floor": [
+   ".22,.14,.05",
+   ".34,.23,.09"
+  ]
+ },
+ "board": {
+  "bg": "#1f3a2c",
+  "ink": "#f4f6ea",
+  "bar": "#ffc23a",
+  "box": "#ffc23a",
+  "frame": "#8a5a2a",
+  "hi": "YE SIGN?",
+  "en": "THE SIGNS"
+ },
+ "pal": {
+  "kitchen": {
+   "door": "#e0b040",
+   "wood": "#8a5a20"
+  },
+  "living": {
+   "low": "#7a8a2f",
+   "up": "#f2e2b0",
+   "acc": "#c8662a"
+  },
+  "clinic": {
+   "low": "#c8a040",
+   "up": "#f4ecd0",
+   "acc": "#8a9a3a",
+   "cur": "#e8cf80",
+   "tile": [
+    "#b8a070",
+    "#a89060"
+   ]
+  },
+  "body": {
+   "col": "#3c2a0e",
+   "l1": "#ffc050",
+   "l2": "#a0c030"
+  }
+ },
+ "place": {
+  "hook": "body",
+  "plug": "body",
+  "food": "kitchen:t",
+  "acid": "body",
+  "travel": "living:w",
+  "vomit": "body",
+  "attack": "body",
+  "paper": "kitchen:t",
+  "bile": "body",
+  "thick": "body",
+  "stone": "body",
+  "tank": "kitchen:p",
+  "fever": "living:p",
+  "eye": "clinic:p",
+  "totke": "kitchen:t",
+  "silent": "body",
+  "ultra": "clinic:p",
+  "check": "kitchen:p",
+  "nomed": "clinic:p",
+  "safe": "kitchen:t",
+  "end": "living:w",
+  "doctor": "street"
+ },
+ "level": 1,
+ "hookAt": 5.5,
+ "pro": 1
+}

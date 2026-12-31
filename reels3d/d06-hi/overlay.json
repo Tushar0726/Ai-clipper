@@ -1,0 +1,588 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Lakshan hon to doctor se salah lo.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "hope": [
+   "",
+   ""
+  ],
+  "stop": [
+   "",
+   ""
+  ],
+  "signal": [
+   "",
+   ""
+  ],
+  "myth": [
+   "",
+   ""
+  ],
+  "press": [
+   "",
+   ""
+  ],
+  "swell": [
+   "",
+   ""
+  ],
+  "symp": [
+   "",
+   ""
+  ],
+  "shame": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "risk1": [
+   "",
+   ""
+  ],
+  "risk2": [
+   "",
+   ""
+  ],
+  "good": [
+   "",
+   ""
+  ],
+  "notall": [
+   "",
+   ""
+  ],
+  "strain": [
+   "",
+   ""
+  ],
+  "burn": [
+   "",
+   ""
+  ],
+  "lump": [
+   "",
+   ""
+  ],
+  "red1": [
+   "",
+   ""
+  ],
+  "red2": [
+   "",
+   ""
+  ],
+  "health": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "TOILET:0.35 MEIN:0.98 | *KHOON?:1.62",
+  "hope": "*CHHUPAO:3.35 | *MAT!:4.30",
+  "stop": "*RUKO!:6.35",
+  "signal": "YE:9.35 *BAWASEER:9.79 | HO:10.23 SAKTA:10.67 HAI:11.11",
+  "myth": "SIRF:12.85 *GAANTH:13.40 | HOTI:13.95 HAI?:14.50",
+  "press": "ANDAR:16.35 KI:16.79 NAS:17.23 PAR:17.67 | *PRESSURE:18.11",
+  "swell": "NASEIN:19.85 | *PHOOL:20.40 *JAATI:20.95 HAIN:21.50",
+  "symp": "*DARD:23.35 KHUJLI:23.90 | YA:24.45 *KHOON:25.00",
+  "shame": "LOG:26.85 *SHARAM:27.29 SE:27.73 | BATATE:28.17 NAHI:28.61",
+  "paper": "*RESEARCH:30.35 | KYA:30.90 KEHTI:31.45 HAI?:32.00",
+  "city": "DOCTORS:33.85 EK:34.22 HI:34.58 | *BAAT:34.95 BOLTE:35.32 HAIN:35.68",
+  "risk1": "*KABZ:37.85 AUR:38.40 | *ZOR:38.95 LAGANA:39.50",
+  "risk2": "BAITHNA:41.35 AUR:41.90 | *KAM:42.45 *FIBER:43.00",
+  "good": "FIBER:44.85 PAANI:45.40 | AUR:45.95 *CHALNA:46.50",
+  "notall": "HAR:48.35 KHOON:48.90 | *BAWASEER:49.45 *NAHI:50.00",
+  "strain": "ZOR:51.85 LAGAYA:52.40 | *NAS:52.95 *DABI:53.50",
+  "burn": "*JALAN:55.35 AUR:55.98 | *SUJAN:56.62",
+  "lump": "GAANTH:58.35 | *WAPAS:58.90 *NAHI:59.45 *JAATI:60.00",
+  "red1": "KHOON:61.85 | *BAAR:62.40 *BAAR:62.95 *AAYE?:63.50",
+  "red2": "KAALA:65.35 STOOL?:65.90 | *DOCTOR:66.45 *DIKHAO!:67.00",
+  "health": "YE:68.85 *SEHAT:69.29 KI:69.73 | BAAT:70.17 HAI:70.61",
+  "check": "*CHECKLIST:72.35 | AAJ:72.90 SE:73.45 SHURU:74.00",
+  "end": "*FOLLOW:79.35 *KARO:80.08 | @avyukt.clips:80.82"
+ },
+ "sfx": {
+  "hook": [
+   [
+    0.84,
+    "pop",
+    1.2
+   ],
+   [
+    0.88,
+    "boom",
+    0.8
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    2.2,
+    "pop"
+   ],
+   [
+    3.5,
+    "boom",
+    1.1
+   ],
+   [
+    3.55,
+    "alarm"
+   ]
+  ],
+  "hope": [
+   [
+    0.0,
+    "pop"
+   ],
+   [
+    0.5,
+    "paper"
+   ],
+   [
+    1.0,
+    "paper"
+   ],
+   [
+    1.55,
+    "paper"
+   ],
+   [
+    2.1,
+    "paper"
+   ]
+  ],
+  "stop": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.3,
+    "boom",
+    1.3
+   ],
+   [
+    0.35,
+    "alarm"
+   ]
+  ],
+  "signal": [
+   [
+    0.1,
+    "heart"
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.6,
+    "boom",
+    0.7
+   ]
+  ],
+  "myth": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.2,
+    "ding",
+    0.7
+   ],
+   [
+    1.6,
+    "ding",
+    0.6
+   ]
+  ],
+  "press": [
+   [
+    0.4,
+    "boom",
+    0.7
+   ],
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.5,
+    "heart"
+   ]
+  ],
+  "swell": [
+   [
+    0.45,
+    "pop"
+   ],
+   [
+    1.15,
+    "pop"
+   ],
+   [
+    1.85,
+    "pop"
+   ],
+   [
+    2.0,
+    "boom",
+    0.8
+   ]
+  ],
+  "symp": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    1.0,
+    "pop"
+   ],
+   [
+    1.7,
+    "pop"
+   ]
+  ],
+  "shame": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    1.2,
+    "pop",
+    0.7
+   ]
+  ],
+  "paper": [
+   [
+    0.3,
+    "ticks",
+    1
+   ],
+   [
+    1.15,
+    "boom",
+    1
+   ],
+   [
+    1.3,
+    "chord",
+    0.8
+   ]
+  ],
+  "risk1": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.8,
+    "heart"
+   ],
+   [
+    1.4,
+    "boom",
+    0.8
+   ]
+  ],
+  "risk2": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.4,
+    "ticks",
+    0.7
+   ],
+   [
+    1.3,
+    "pop"
+   ],
+   [
+    2.6,
+    "alarm",
+    0.6
+   ]
+  ],
+  "good": [
+   [
+    0.2,
+    "ding"
+   ],
+   [
+    1.0,
+    "ding"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "notall": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.7,
+    "pop"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "strain": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.1,
+    "boom"
+   ],
+   [
+    2.7,
+    "boom",
+    0.8
+   ]
+  ],
+  "burn": [
+   [
+    0.2,
+    "fizz",
+    0.7
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.1,
+    "pop"
+   ]
+  ],
+  "lump": [
+   [
+    0.6,
+    "pop"
+   ],
+   [
+    1.4,
+    "boom",
+    0.7
+   ],
+   [
+    1.9,
+    "crack"
+   ]
+  ],
+  "red1": [
+   [
+    0.2,
+    "pop"
+   ],
+   [
+    0.48,
+    "pop"
+   ],
+   [
+    0.76,
+    "pop"
+   ],
+   [
+    1.04,
+    "pop"
+   ],
+   [
+    1.32,
+    "pop"
+   ],
+   [
+    1.8,
+    "boom"
+   ]
+  ],
+  "red2": [
+   [
+    0.0,
+    "pop"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.0,
+    "fizz",
+    0.6
+   ],
+   [
+    1.8,
+    "boom"
+   ],
+   [
+    1.85,
+    "alarm"
+   ]
+  ],
+  "health": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.9,
+    "chord",
+    0.8
+   ],
+   [
+    1.6,
+    "ding"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.4,
+    "ding"
+   ],
+   [
+    2.4,
+    "ding"
+   ],
+   [
+    3.8,
+    "ding"
+   ],
+   [
+    4.9,
+    "ding"
+   ],
+   [
+    5.6,
+    "boom"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ]
+ },
+ "cuts": false,
+ "theme": {
+  "bg": "#5a2a5c",
+  "floor": [
+   ".30,.20,.28",
+   ".40,.28,.36"
+  ]
+ },
+ "board": {
+  "bg": "#fff6fa",
+  "ink": "#5a1a48",
+  "bar": "#ff5a9a",
+  "box": "#ff5a9a",
+  "frame": "#ffd0e2",
+  "hi": "4 AADATEIN",
+  "en": "4 HABITS"
+ },
+ "pal": {
+  "bath": {
+   "low": "#e88ab0",
+   "up": "#fdf0f4",
+   "acc": "#7a4ad0",
+   "fl": "#d8a0b8",
+   "wood": "#c89060"
+  },
+  "office": {
+   "low": "#8a4a80",
+   "up": "#f2e4ee",
+   "acc": "#ff5a9a"
+  },
+  "clinic": {
+   "low": "#d080b0",
+   "up": "#fbeef4",
+   "acc": "#a04a90",
+   "cur": "#f0b0d0",
+   "tile": [
+    "#d8b8cc",
+    "#caa8be"
+   ]
+  },
+  "kitchen": {
+   "door": "#c87aa8"
+  },
+  "body": {
+   "col": "#4a1030",
+   "l1": "#ff80a0",
+   "l2": "#a050ff"
+  }
+ },
+ "place": {
+  "hook": "none",
+  "hope": "bath:p",
+  "stop": "park:p",
+  "signal": "body",
+  "myth": "office:m",
+  "press": "body",
+  "swell": "body",
+  "symp": "office:m",
+  "shame": "clinic:m",
+  "paper": "bath:p:-1.9",
+  "risk1": "bath:m",
+  "risk2": "office:p",
+  "good": "kitchen:p",
+  "notall": "clinic:p",
+  "strain": "body",
+  "burn": "body",
+  "lump": "body",
+  "red1": "bath:p",
+  "red2": "clinic:p",
+  "health": "clinic:m",
+  "check": "bath:p",
+  "end": "body"
+ },
+ "level": 1,
+ "hookAt": 3.9,
+ "pro": 1
+}

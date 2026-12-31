@@ -1,7 +1,7 @@
 # python3 subs3.py <topic-dir> <NN> <out.mp4> [from_sec to_sec] : frames + mix.wav + big keyword subtitles (subs/NN.txt, timed by words.json)
 import json,sys,subprocess,os
 from PIL import Image
-R=os.path.dirname(os.path.abspath(__file__)); T,NN,OUT=sys.argv[1:4]; LG='en' if NN.endswith('-en') else 'hi'; FPS=60; H=520
+R=os.path.dirname(os.path.abspath(__file__)); T,NN,OUT=sys.argv[1:4]; LG='en' if NN.endswith('-en') else 'hi'; FPS=int(os.environ.get('FPS',60)); H=520
 SC=[];a=0
 for k,d in json.load(open(f'{T}/timeline.json'))['all']: SC.append((k,a,d)); a+=d
 D=a; t0,t1=(float(sys.argv[4]),float(sys.argv[5])) if len(sys.argv)>5 else (0,D)

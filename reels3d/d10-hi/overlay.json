@@ -1,0 +1,613 @@
+{
+ "lang": "hi",
+ "disclaimer": "Sirf jaankari ke liye. Baar-baar ho to sleep doctor se milo.",
+ "scenes": {
+  "hook": [
+   "",
+   ""
+  ],
+  "frozen": [
+   "",
+   ""
+  ],
+  "ghost": [
+   "",
+   ""
+  ],
+  "myth": [
+   "",
+   ""
+  ],
+  "awake": [
+   "",
+   ""
+  ],
+  "locked": [
+   "",
+   ""
+  ],
+  "senses": [
+   "",
+   ""
+  ],
+  "presence": [
+   "",
+   ""
+  ],
+  "paper": [
+   "",
+   ""
+  ],
+  "risk1": [
+   "",
+   ""
+  ],
+  "risk2": [
+   "",
+   ""
+  ],
+  "split": [
+   "",
+   ""
+  ],
+  "long": [
+   "",
+   ""
+  ],
+  "fear": [
+   "",
+   ""
+  ],
+  "warn": [
+   "",
+   ""
+  ],
+  "doc": [
+   "",
+   ""
+  ],
+  "calm": [
+   "",
+   ""
+  ],
+  "check": [
+   "",
+   ""
+  ],
+  "peace": [
+   "",
+   ""
+  ],
+  "cta": [
+   "",
+   ""
+  ],
+  "edu": [
+   "",
+   ""
+  ],
+  "visit": [
+   "",
+   ""
+  ],
+  "end": [
+   "",
+   ""
+  ]
+ },
+ "captions": {
+  "hook": "AANKH:0.35 KHULI:0.70 | *HILE:1.05 *NAHI?:1.40",
+  "frozen": "KAMRE:2.85 MEIN:3.33 | *KOI:3.80 HAI?:4.28",
+  "ghost": "YE:5.85 *BHOOT:6.32 | *NAHI:6.80 HAI:7.27",
+  "myth": "KYA:8.85 SACH:9.23 MEIN:9.61 | *KOI:9.99 HAI?:10.37",
+  "awake": "DIMAAG:11.85 | *JAAG:12.40 JATA:12.95 HAI:13.50",
+  "locked": "PAR:15.35 BODY:15.79 | *BAND:16.23 REHTI:16.67 HAI:17.11",
+  "senses": "SAB:18.85 *PATA:19.17 HAI:19.48 | PAR:19.80 *BODY:20.12 *OFF:20.43",
+  "presence": "KISI:21.85 KA:22.48 | *SAAYA?:23.12",
+  "paper": "*RESEARCH:24.85 | KYA:25.40 KEHTI:25.95 HAI?:26.50",
+  "city": "*SLEEP:28.35 *DOCTORS:28.79 | YAHI:29.23 SAMJHATE:29.67 HAIN:30.11",
+  "risk1": "YE:31.85 BADHATE:32.40 HAIN:32.95 | *RISK:33.50",
+  "risk2": "ISSE:35.35 BHI:35.73 | *RISK:36.11 BADHTA:36.49 HAI:36.87",
+  "split": "DIMAAG:38.35 *ON:38.83 | BODY:39.30 *OFF:39.77",
+  "long": "PHIR:41.35 SAB:41.73 | *KHUL:42.11 JATA:42.49 HAI:42.87",
+  "fear": "*DARR:44.35 SE:44.73 | LAMBA:45.11 LAGTA:45.49 HAI:45.87",
+  "warn": "YE:47.35 HO:47.72 TOH:48.08 | *IGNORE:48.45 *MAT:48.82 KARO:49.18",
+  "doc": "DOOSRI:50.85 BIMARI:51.12 KA:51.39 | *SIGNAL:51.66 HO:51.94 SAKTA:52.21 HAI:52.48",
+  "calm": "SAMJHOGE:53.85 TOH:54.29 | *DARR:54.73 KAM:55.17 HOGA:55.61",
+  "check": "*CHECKLIST:57.35 | AAJ:57.90 RAAT:58.45 SE:59.00",
+  "peace": "*CHECKLIST:64.35 | SAVE:65.08 KARO:65.82",
+  "cta": "*FOLLOW:67.85 *KARO:68.58 | @avyukt.clips:69.32",
+  "edu": "YE:71.85 SIRF:72.40 | *JAANKARI:72.95 HAI:73.50",
+  "visit": "*DOCTOR:75.35 SE:75.90 | SALAH:76.45 LO:77.00",
+  "end": "*SAVE:78.85 KARO:79.40 | *SHARE:79.95 KARO:80.50"
+ },
+ "sfx": {
+  "hook": [
+   [
+    1.22,
+    "boom",
+    0.8
+   ],
+   [
+    2.11,
+    "boom",
+    1
+   ],
+   [
+    2.84,
+    "boom",
+    1.2
+   ],
+   [
+    3.7,
+    "heart"
+   ]
+  ],
+  "frozen": [
+   [
+    0.2,
+    "heart"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.1,
+    "heart"
+   ],
+   [
+    2.0,
+    "heart"
+   ]
+  ],
+  "ghost": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.0,
+    "fizz",
+    0.8
+   ],
+   [
+    1.5,
+    "boom",
+    1.1
+   ]
+  ],
+  "myth": [
+   [
+    0.2,
+    "heart"
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.1,
+    "ding",
+    0.7
+   ],
+   [
+    1.8,
+    "heart"
+   ]
+  ],
+  "awake": [
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.6,
+    "chord",
+    0.8
+   ]
+  ],
+  "locked": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.68,
+    "crack",
+    0.7
+   ],
+   [
+    1.18,
+    "crack",
+    0.7
+   ],
+   [
+    1.68,
+    "crack",
+    0.7
+   ],
+   [
+    2.18,
+    "crack",
+    0.7
+   ]
+  ],
+  "senses": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.5,
+    "crack",
+    0.5
+   ],
+   [
+    1.6,
+    "pop"
+   ],
+   [
+    1.8,
+    "crack",
+    0.5
+   ]
+  ],
+  "presence": [
+   [
+    0.3,
+    "heart"
+   ],
+   [
+    0.8,
+    "pop"
+   ],
+   [
+    1.4,
+    "heart"
+   ],
+   [
+    2.3,
+    "heart"
+   ]
+  ],
+  "paper": [
+   [
+    0.3,
+    "ticks",
+    1
+   ],
+   [
+    1.15,
+    "boom",
+    1
+   ],
+   [
+    1.3,
+    "chord",
+    0.8
+   ]
+  ],
+  "risk1": [
+   [
+    0.2,
+    "horn",
+    0.5
+   ],
+   [
+    1.1,
+    "pop"
+   ],
+   [
+    1.3,
+    "paper"
+   ],
+   [
+    2.0,
+    "boom",
+    0.7
+   ]
+  ],
+  "risk2": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    0.6,
+    "ticks",
+    0.8
+   ],
+   [
+    1.2,
+    "pop"
+   ]
+  ],
+  "split": [
+   [
+    0.4,
+    "scan",
+    0.7
+   ],
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.3,
+    "pop"
+   ]
+  ],
+  "long": [
+   [
+    0.0,
+    "ticks",
+    0.7
+   ],
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.6,
+    "ding",
+    0.6
+   ],
+   [
+    1.85,
+    "ding",
+    0.6
+   ],
+   [
+    2.1,
+    "ding",
+    0.6
+   ],
+   [
+    2.35,
+    "ding",
+    0.7
+   ]
+  ],
+  "fear": [
+   [
+    0.1,
+    "heart"
+   ],
+   [
+    0.3,
+    "pop"
+   ],
+   [
+    0.9,
+    "heart"
+   ],
+   [
+    1.5,
+    "heart"
+   ],
+   [
+    2.0,
+    "heart"
+   ],
+   [
+    2.5,
+    "heart"
+   ]
+  ],
+  "warn": [
+   [
+    0.4,
+    "alarm",
+    0.8
+   ],
+   [
+    1.5,
+    "pop"
+   ],
+   [
+    1.9,
+    "boom",
+    1.1
+   ],
+   [
+    2.2,
+    "pop"
+   ]
+  ],
+  "doc": [
+   [
+    0.05,
+    "pop"
+   ],
+   [
+    0.5,
+    "ding"
+   ]
+  ],
+  "calm": [
+   [
+    0.3,
+    "tick"
+   ],
+   [
+    0.8,
+    "chord",
+    0.8
+   ],
+   [
+    1.0,
+    "pop"
+   ]
+  ],
+  "check": [
+   [
+    0.1,
+    "pop"
+   ],
+   [
+    1.0,
+    "ding"
+   ],
+   [
+    2.2,
+    "ding"
+   ],
+   [
+    3.8,
+    "ding"
+   ],
+   [
+    5.0,
+    "ding"
+   ],
+   [
+    5.8,
+    "boom"
+   ]
+  ],
+  "peace": [
+   [
+    0.3,
+    "chord",
+    0.7
+   ],
+   [
+    1.2,
+    "pop"
+   ],
+   [
+    1.6,
+    "ding"
+   ]
+  ],
+  "cta": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.8,
+    "tick",
+    4
+   ],
+   [
+    1.85,
+    "chord",
+    1.3
+   ],
+   [
+    1.9,
+    "coin"
+   ]
+  ],
+  "edu": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    1.4,
+    "pop"
+   ]
+  ],
+  "visit": [
+   [
+    0.5,
+    "pop"
+   ],
+   [
+    1.0,
+    "paper"
+   ],
+   [
+    1.8,
+    "ding"
+   ]
+  ],
+  "end": [
+   [
+    0.4,
+    "pop"
+   ],
+   [
+    0.5,
+    "chord",
+    0.7
+   ]
+  ]
+ },
+ "cuts": false,
+ "theme": {
+  "bg": "#0e1a4a",
+  "floor": [
+   ".05,.07,.20",
+   ".09,.12,.30"
+  ]
+ },
+ "board": {
+  "bg": "#0b1440",
+  "ink": "#ffe9b0",
+  "bar": "#ffc23a",
+  "box": "#ffc23a",
+  "frame": "#2a3a90",
+  "hi": "NEEND PLAN",
+  "en": "SLEEP PLAN"
+ },
+ "pal": {
+  "bed": {
+   "low": "#1f2a66",
+   "up": "#4a5aa0",
+   "acc": "#3a5ad0",
+   "cur": "#2a3580",
+   "nobed": 1,
+   "tile": [
+    "#4a3a4a",
+    "#40324a"
+   ]
+  },
+  "clinic": {
+   "low": "#3a4a9a",
+   "up": "#d8def4",
+   "acc": "#ffc23a",
+   "cur": "#a0b0f0",
+   "tile": [
+    "#8a94c0",
+    "#7c86b2"
+   ]
+  },
+  "office": {
+   "low": "#2a3a80",
+   "up": "#c8d0ec",
+   "acc": "#ffc23a"
+  },
+  "nerves": {
+   "col": "#081040",
+   "a": "#4a7aff",
+   "b": "#ffc23a"
+  }
+ },
+ "place": {
+  "ghost": "nerves",
+  "awake": "nerves",
+  "locked": "bed:p:-1.3",
+  "senses": "bed:m",
+  "risk1": "bed:p:-1.3",
+  "risk2": "bed:p:-1.3",
+  "split": "bed:p:-1.3",
+  "long": "bed:p:-1.3",
+  "fear": "nerves",
+  "warn": "office:p",
+  "check": "bed:p",
+  "cta": "nerves",
+  "visit": "clinic:m",
+  "doc": "street"
+ },
+ "level": 1,
+ "hookAt": 4.7,
+ "pro": 1
+}

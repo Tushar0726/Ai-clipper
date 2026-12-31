@@ -1,15 +1,16 @@
 # align.align(lines, heard): give every word of the written script its time in the recording.
 # lines = [str], heard = [[start, end, word]] from the transcriber (its spelling is unreliable, so words are matched by sound-alike letters)
-import re,difflib
+import re,difflib,functools
 EQ=str.maketrans({'श':'स','ष':'स','ण':'न','ञ':'न','ङ':'न','ध':'द','ढ':'द','ड':'द','ठ':'ट','थ':'त','ट':'त','भ':'ब','फ':'प','घ':'ग','ख':'क','छ':'च','झ':'ज','ई':'इ','ऊ':'उ','ी':'ि','ू':'ु','ै':'े','ौ':'ो','ॉ':'ो','ऑ':'ओ'})
 def nk(w): return re.sub(r'[^\u0900-\u097f\w]|[़्ंँ]','',w).lower().translate(EQ) or '-'
 def align(lines,heard):
     W=[(i,w) for i,l in enumerate(lines) for w in l.split()]; A=[nk(w) for _,w in W]; B=[nk(h[2]) for h in heard]; n,m=len(A),len(B)
-    sim=lambda a,b:difflib.SequenceMatcher(None,a,b,False).ratio()
+    sim=functools.lru_cache(None)(lambda a,b:difflib.SequenceMatcher(None,a,b,False).ratio())
     G=-.35; F=[[0]*(m+1) for _ in range(n+1)]; P=[[None]*(m+1) for _ in range(n+1)]
     for i in range(n+1):
         for j in range(m+1):
             if not i and not j: continue
+            if n>500 and abs(i/n-j/m)>.06: F[i][j]=-1e9; P[i][j]=(1,1) if i and j else (1,0) if i else (0,1); continue  # a long recording: only look near the diagonal
             c=[]
             if i and j: c.append((F[i-1][j-1]+1.6*sim(A[i-1],B[j-1])-.6,(1,1)))
             if i: c.append((F[i-1][j]+G,(1,0)))
