@@ -6,7 +6,7 @@ L=[re.sub(r'\[\w+\] ','',x) for x in open(f'voice_scripts/{n}-{slug}{"-en" if LG
 src=open('voice_scripts/build.py').read(); b=src.split(f"D['{n}',")[1].split("'''")[1]; K=[x.split('|')[0].strip('*') for x in b.split('\n') if x.split('|')[2]]
 W,g=align(L,json.load(open(hf))); assert g>.9,g
 # [moment in the voice, moment of the opening action] : the action lands on its word
-HK={'03hi':[[1.6,1.30],[3.1,3.30],[4.4,4.40]],'04hi':[[3.0,2.83],[4.5,4.60]],'05hi':[[2.5,2.05],[3.75,3.75]],'06hi':[[1.25,.84],[2.75,2.90]],'07hi':[[1.8,1.31],[3.1,2.62]],'08hi':[[.95,1.15],[1.95,2.30],[3.4,3.45],[4.75,4.10]],'09hi':[[.2,.37],[.62,1.10],[1.1,1.80]],'10hi':[[3.5,3.70]]}.get(n+LG)
+HK={'03hi':[[1.6,1.30],[3.1,3.30],[4.4,4.40]],'04hi':[[3.0,2.83],[4.5,4.60]],'05hi':[[2.5,2.05],[3.75,3.75]],'06hi':[[1.25,.84],[2.75,2.90]],'07hi':[[1.05,1.10],[2.05,2.06],[3.05,3.05]],'08hi':[[.95,1.15],[1.95,2.30],[3.4,3.45],[4.75,4.10]],'09hi':[[.2,.37],[.62,1.10],[1.1,1.80]],'10hi':[[3.5,3.70]]}.get(n+LG)
 if HK:  # half a second of breath after the opening line
     c=(max(w[3] for w in W if w[0]==0)+min(w[2] for w in W if w[0]==1))/2; P=.5; import numpy as np
     y=np.abs(np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',vo,'-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout,np.int16).astype(float)); m=min(range(int((c-.35)*16000),int((c+.35)*16000),80),key=lambda i:y[i:i+1600].mean()); c=round(m/16000+.05,3); print('  pause at',c,'level',round(y[m:m+1600].mean())); v2=f'{T}/voice_p.mp3'

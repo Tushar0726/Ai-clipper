@@ -114,30 +114,30 @@
  "sfx": {
   "hook": [
    [
-    0.05,
+    1.35,
     "fizz",
     0.6
    ],
    [
-    1.31,
+    2.06,
     "pop",
     1.4
    ],
    [
-    2.31,
+    3.05,
     "boom",
-    1.0
+    0.8
    ],
    [
-    3.0,
+    3.33,
     "pop"
    ],
    [
-    3.45,
+    3.85,
     "pop"
    ],
    [
-    3.9,
+    4.37,
     "pop"
    ]
   ],
@@ -528,9 +528,9 @@
   }
  },
  "place": {
-  "hook": "bath:p",
-  "dots": "bath:p",
-  "brush": "bath:p",
+  "hook": "none",
+  "dots": "none",
+  "brush": "none",
   "reveal": "body",
   "myth": "bath:m",
   "party": "kitchen:p",
@@ -538,16 +538,17 @@
   "hard": "body",
   "breath": "bath:f",
   "paper": "bath:p:-1.9",
-  "repeat": "clinic:p",
+  "repeat": "none",
   "deep": "body",
-  "notall": "bath:p",
+  "notall": "none",
   "symp": "clinic:f",
-  "fever": "clinic:p",
-  "pin": "bath:p",
-  "care": "clinic:p",
+  "fever": "none",
+  "pin": "none",
+  "care": "none",
   "check": "bath:p",
   "fresh": "park:f",
-  "end": "bath:p"
+  "end": "bath:f",
+  "rotate": "none"
  },
  "level": 1,
  "hookAt": 3.9,
