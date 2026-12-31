@@ -609,5 +609,9 @@
  },
  "level": 1,
  "hookAt": 4.7,
- "pro": 1
+ "pro": 1,
+ "subY": {
+  "awake": 620,
+  "cta": 560
+ }
 }
